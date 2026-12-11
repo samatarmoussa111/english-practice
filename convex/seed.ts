@@ -1,6 +1,7 @@
 import { internalMutation } from "./_generated/server"
 import kitchen from "../data/vocab/kitchen.json"
 import subjects from "../data/writing/subjects.json"
+import pictures from "../data/pictures/pictures.json"
 
 // Source des données : les fichiers de data/vocab/. Ajouter un thème ici.
 const THEMES = [kitchen]
@@ -57,6 +58,16 @@ export const run = internalMutation({
       }
     }
 
-    return `${THEMES.length} thème(s) importé(s), ${added} sujet(s) ajouté(s)`
+    // Photos à décrire : mises à jour ou ajoutées
+    for (const picture of pictures) {
+      const old = await ctx.db
+        .query("pictures")
+        .withIndex("by_slug", (q) => q.eq("slug", picture.slug))
+        .unique()
+      if (old) await ctx.db.replace(old._id, picture)
+      else await ctx.db.insert("pictures", picture)
+    }
+
+    return `${THEMES.length} thème(s) importé(s), ${added} sujet(s) ajouté(s), ${pictures.length} photo(s)`
   },
 })

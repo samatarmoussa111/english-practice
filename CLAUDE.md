@@ -14,6 +14,7 @@ L'utilisateur écrit sur le site (`/writing`) un texte en anglais mêlé de fran
    - `translation` : chaque passage écrit en français, traduit de la façon la plus naturelle.
    - `mistake` : fautes d'orthographe, de grammaire, de ponctuation.
    - `natural` : phrases correctes mais maladroites, reformulées comme un anglophone le dirait.
+   - `detail` (descriptions de photo uniquement, voir plus bas) : ce qui se voit sur la photo et que l'utilisateur n'a pas décrit. `original` = `""`, `corrected` = une phrase simple à ajouter.
    Le texte final (`finalText`) est 100 % anglais, simple et naturel, garde le sens et le ton de l'utilisateur, et ses paragraphes. Ne pas l'enrichir ni le rendre plus soutenu.
 3. Chaque changement : `{ type, original, corrected, explanation }`. `original` = le passage exact tel qu'écrit, `corrected` = sa version dans le texte final, `explanation` = **une phrase courte en anglais**, simple, qui explique la règle ou la raison. Un changement par erreur (ne pas regrouper plusieurs fautes différentes dans un même changement).
 4. Écrire le JSON dans un fichier du scratchpad (jamais dans le projet), puis :
@@ -23,7 +24,15 @@ L'utilisateur écrit sur le site (`/writing`) un texte en anglais mêlé de fran
    avec `{ "id": "...", "finalText": "...", "changes": [...] }`. `saveCorrection` ne touche jamais aux notes de l'utilisateur.
 5. Relire avec `npx convex run writings:get '{"id":"..."}' --prod` puis donner à l'utilisateur le lien `https://english-practice-sage.vercel.app/writing/<id>`.
 
+## Descriptions de photo (page `/picture`)
+
+Ce sont des writings avec un champ `picture` ; `listPending` renvoie alors `pictureFile` (ex. `public/pictures/cafe.jpg`). **Toujours ouvrir l'image avec Read avant de corriger.** En plus des 3 couches :
+- un objet mal nommé (mauvais mot) → `mistake`, avec le bon mot ;
+- 2 à 6 changements `detail` pour les objets, actions, couleurs, ambiance ou sentiments importants qui manquent (`original: ""`). Ils ne sont **pas** ajoutés au `finalText`, qui reste la description de l'utilisateur corrigée.
+
 # Données
+
+- Photos à décrire : `data/pictures/pictures.json` + `public/pictures/`.
 
 - Vocabulaire : `data/vocab/<thème>.json` + photos dans `public/vocab/<thème>/`, déclarés dans `convex/seed.ts`.
 - Sujets de writing : `data/writing/subjects.json`.

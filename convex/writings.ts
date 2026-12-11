@@ -12,7 +12,8 @@ const changeValidator = v.object({
   type: v.union(
     v.literal("translation"),
     v.literal("mistake"),
-    v.literal("natural")
+    v.literal("natural"),
+    v.literal("detail")
   ),
   original: v.string(),
   corrected: v.string(),
@@ -48,6 +49,35 @@ export const create = mutation({
   },
 })
 
+export const listPictures = query({
+  args: {},
+  handler: async (ctx) => {
+    const pictures = await ctx.db.query("pictures").take(500)
+    return pictures.map(({ slug, title, image }) => ({ slug, title, image }))
+  },
+})
+
+export const createPicture = mutation({
+  args: { slug: v.string(), original: v.string() },
+  handler: async (ctx, { slug, original }) => {
+    original = original.trim()
+    if (!original) throw new Error("Please write something first.")
+    if (original.length > MAX_LENGTH) throw new Error("Your text is too long.")
+    const picture = await ctx.db
+      .query("pictures")
+      .withIndex("by_slug", (q) => q.eq("slug", slug))
+      .unique()
+    if (!picture) throw new Error("Picture not found.")
+    return await ctx.db.insert("writings", {
+      subject: picture.title,
+      picture: { slug: picture.slug, title: picture.title, image: picture.image },
+      original,
+      status: "pending",
+      notes: "",
+    })
+  },
+})
+
 export const list = query({
   args: {},
   handler: async (ctx) => {
@@ -56,6 +86,7 @@ export const list = query({
       _id: w._id,
       _creationTime: w._creationTime,
       subject: w.subject,
+      image: w.picture?.image ?? null,
       status: w.status,
       hasNotes: (w.noteItems?.length ?? 0) > 0,
     }))
@@ -132,6 +163,8 @@ export const listPending = internalQuery({
     return pending.map((w) => ({
       id: w._id,
       subject: w.subject,
+      // Pour une description de photo : le fichier à regarder avant de corriger
+      pictureFile: w.picture ? `public${w.picture.image}` : null,
       original: w.original,
     }))
   },

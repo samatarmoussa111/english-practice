@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { useMutation, useQuery } from "convex/react"
 import {
@@ -61,6 +62,12 @@ const CHANGE_TYPES: Record<
     className:
       "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200",
   },
+  detail: {
+    label: "Missing detail",
+    description: "Things in the picture you could also have described.",
+    className:
+      "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200",
+  },
 }
 
 export function WritingResult({ id }: { id: string }) {
@@ -75,12 +82,21 @@ export function WritingResult({ id }: { id: string }) {
         >
           <ArrowLeft className="size-4" /> History
         </Link>
-        <Link
-          href="/writing"
-          className="text-sm text-muted-foreground hover:text-foreground"
-        >
-          New writing
-        </Link>
+        {writing?.picture ? (
+          <Link
+            href="/picture"
+            className="text-sm text-muted-foreground hover:text-foreground"
+          >
+            New picture
+          </Link>
+        ) : (
+          <Link
+            href="/writing"
+            className="text-sm text-muted-foreground hover:text-foreground"
+          >
+            New writing
+          </Link>
+        )}
       </div>
 
       {writing === undefined ? (
@@ -119,6 +135,21 @@ function Result({ writing }: { writing: Doc<"writings"> }) {
           {writing.subject}
         </h1>
       </header>
+
+      {writing.picture && (
+        <Card className="gap-0 overflow-hidden py-0">
+          <div className="relative aspect-[3/2] bg-muted">
+            <Image
+              src={writing.picture.image}
+              alt={writing.picture.title}
+              fill
+              priority
+              sizes="(min-width: 896px) 864px, 100vw"
+              className="object-contain"
+            />
+          </div>
+        </Card>
+      )}
 
       {!corrected && (
         <Card>
@@ -302,6 +333,15 @@ function TypePill({ type }: { type: Change["type"] }) {
 }
 
 function ChangeLine({ change }: { change: Change }) {
+  // Détail manquant : rien à barrer, seulement la phrase à ajouter
+  if (!change.original.trim()) {
+    return (
+      <div className="flex items-start gap-2 text-base">
+        <Plus className="mt-1 size-4 shrink-0 text-muted-foreground" />
+        <span className="font-medium">{change.corrected}</span>
+      </div>
+    )
+  }
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base">
       <span className="text-muted-foreground line-through decoration-1">

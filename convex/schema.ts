@@ -26,10 +26,22 @@ export default defineSchema({
     category: v.string(),
   }).index("by_text", ["text"]),
 
+  // Photos à décrire (page Describe a picture), source : data/pictures/
+  pictures: defineTable({
+    slug: v.string(),
+    title: v.string(),
+    image: v.string(),
+    imageSource: v.string(),
+  }).index("by_slug", ["slug"]),
+
   // Un writing : texte original (anglais + français), puis la correction
   // faite par Claude dans une conversation, puis les notes de l'utilisateur.
   writings: defineTable({
     subject: v.string(),
+    // Présent si c'est une description de photo (page Describe a picture)
+    picture: v.optional(
+      v.object({ slug: v.string(), title: v.string(), image: v.string() })
+    ),
     original: v.string(),
     status: v.union(v.literal("pending"), v.literal("corrected")),
     finalText: v.optional(v.string()),
@@ -39,7 +51,8 @@ export default defineSchema({
           type: v.union(
             v.literal("translation"),
             v.literal("mistake"),
-            v.literal("natural")
+            v.literal("natural"),
+            v.literal("detail")
           ),
           original: v.string(),
           corrected: v.string(),

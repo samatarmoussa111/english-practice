@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { BookOpen, ChevronRight, PenLine } from "lucide-react"
+import { BookOpen, ChevronRight, Image as ImageIcon, PenLine } from "lucide-react"
 
 import {
   Card,
@@ -10,7 +10,7 @@ import {
 
 export default function HomePage() {
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-3xl flex-col gap-8 px-4 py-12">
+    <main className="mx-auto flex min-h-svh w-full max-w-5xl flex-col gap-8 px-4 py-12">
       <header className="flex flex-col gap-2">
         <h1 className="text-3xl font-semibold tracking-tight">
           English Practice
@@ -20,7 +20,7 @@ export default function HomePage() {
         </p>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Link
           href="/vocab"
           className="rounded-xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
@@ -54,6 +54,24 @@ export default function HomePage() {
               <CardDescription>
                 Write about a subject, mixing in French when you&apos;re stuck,
                 and get a natural English version back.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        </Link>
+        <Link
+          href="/picture"
+          className="rounded-xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          <Card className="h-full transition-colors hover:bg-muted/50">
+            <CardHeader>
+              <ImageIcon className="mb-2 size-6 text-primary" />
+              <CardTitle className="flex items-center justify-between text-lg">
+                Describe a picture
+                <ChevronRight className="size-4 text-muted-foreground" />
+              </CardTitle>
+              <CardDescription>
+                Describe everything you see in a photo, in as much detail as you
+                can, and get it corrected.
               </CardDescription>
             </CardHeader>
           </Card>
