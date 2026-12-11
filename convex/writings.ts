@@ -11,11 +11,20 @@ const MAX_LENGTH = 10_000
 
 // ---- Utilisé par le site ----
 
+// Sujets pas encore écrits (un sujet déjà utilisé n'est plus proposé)
 export const listSubjects = query({
   args: {},
   handler: async (ctx) => {
     const subjects = await ctx.db.query("subjects").take(1000)
-    return subjects.map((s) => s.text)
+    const available: string[] = []
+    for (const s of subjects) {
+      const used = await ctx.db
+        .query("writings")
+        .withIndex("by_subject", (q) => q.eq("subject", s.text))
+        .first()
+      if (!used) available.push(s.text)
+    }
+    return available
   },
 })
 

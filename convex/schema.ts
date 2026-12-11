@@ -73,5 +73,7 @@ export default defineSchema({
     // Anciens formats, convertis en noteItems par notes:migrate
     savedChanges: v.optional(v.array(v.number())),
     notes: v.string(),
-  }).index("by_status", ["status"]),
+  })
+    .index("by_status", ["status"])
+    .index("by_subject", ["subject"]),
 })

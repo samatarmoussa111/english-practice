@@ -1,102 +1,602 @@
 [
-  { "category": "daily life", "text": "Describe your morning routine, from the moment you wake up until you leave home." },
-  { "category": "daily life", "text": "What did you do last weekend? Tell the story of your Saturday or Sunday." },
-  { "category": "daily life", "text": "Describe the place where you live: your home, your street and your neighbourhood." },
-  { "category": "daily life", "text": "Write about a typical evening at home after a long day." },
-  { "category": "daily life", "text": "How do you usually do your grocery shopping? Describe your last trip to the supermarket." },
-  { "category": "daily life", "text": "Describe your favourite room in your home and explain why you like it." },
-  { "category": "daily life", "text": "What household chores do you enjoy, and which ones do you hate? Why?" },
-  { "category": "daily life", "text": "Describe a normal day in your week, hour by hour." },
-  { "category": "daily life", "text": "How do you get to work or school? Describe the journey." },
-  { "category": "daily life", "text": "Write about a small problem you had this week and how you solved it." },
-  { "category": "food", "text": "Describe your favourite dish and explain how to cook it." },
-  { "category": "food", "text": "Write about a memorable meal you had at a restaurant." },
-  { "category": "food", "text": "What did you eat yesterday? Describe all your meals of the day." },
-  { "category": "food", "text": "Describe a traditional dish from your country to someone who has never tried it." },
-  { "category": "food", "text": "Do you prefer cooking at home or eating out? Give your reasons." },
-  { "category": "food", "text": "Write about a food you hated as a child but like now, or the opposite." },
-  { "category": "food", "text": "Plan a dinner party for six friends: the menu, the drinks and the preparation." },
-  { "category": "food", "text": "Describe the kitchen of your childhood home." },
-  { "category": "food", "text": "Is it important to eat healthy food? Explain what you do to eat well." },
-  { "category": "food", "text": "Write a review of a café or restaurant you know well." },
-  { "category": "work and studies", "text": "Describe your job or your studies to someone you have just met." },
-  { "category": "work and studies", "text": "What is the best job you could imagine? Describe a day in that job." },
-  { "category": "work and studies", "text": "Write about a teacher or a boss who had a big influence on you." },
-  { "category": "work and studies", "text": "Describe a difficult day at work or school and what you learned from it." },
-  { "category": "work and studies", "text": "What skills would you like to learn in the next year, and why?" },
-  { "category": "work and studies", "text": "Do you prefer working alone or in a team? Give examples." },
-  { "category": "work and studies", "text": "Write about your first job or your first day at a new school." },
-  { "category": "work and studies", "text": "Is working from home a good idea? Give the advantages and disadvantages." },
-  { "category": "work and studies", "text": "Describe a project you are proud of." },
-  { "category": "work and studies", "text": "How do you organise your time when you have a lot of things to do?" },
-  { "category": "travel", "text": "Tell the story of the best trip you have ever taken." },
-  { "category": "travel", "text": "Describe a city you would love to visit and what you would do there." },
-  { "category": "travel", "text": "Write about a problem you had while travelling: a lost bag, a missed train, a wrong hotel…" },
-  { "category": "travel", "text": "Do you prefer holidays at the beach, in the mountains or in a big city? Why?" },
-  { "category": "travel", "text": "Describe how you prepare and pack for a trip." },
-  { "category": "travel", "text": "Give advice to a tourist visiting your city for the first time." },
-  { "category": "travel", "text": "Write about a place in your country that everyone should see." },
-  { "category": "travel", "text": "Describe a long journey you took by plane, train, bus or car." },
-  { "category": "travel", "text": "Would you like to live abroad one day? Where, and why?" },
-  { "category": "travel", "text": "Describe the perfect weekend away with friends." },
-  { "category": "people and relationships", "text": "Describe your best friend: how you met and why you get along." },
-  { "category": "people and relationships", "text": "Write about a person in your family you admire." },
-  { "category": "people and relationships", "text": "Describe someone you met recently who made a strong impression on you." },
-  { "category": "people and relationships", "text": "What makes a good friend? Give examples from your life." },
-  { "category": "people and relationships", "text": "Write about a disagreement you had with someone and how it ended." },
-  { "category": "people and relationships", "text": "Describe a family celebration you remember well." },
-  { "category": "people and relationships", "text": "How do you stay in touch with friends and family who live far away?" },
-  { "category": "people and relationships", "text": "Describe your neighbours and your relationship with them." },
-  { "category": "people and relationships", "text": "Write about a time when someone helped you when you really needed it." },
-  { "category": "people and relationships", "text": "What is the best advice anyone has ever given you?" },
-  { "category": "hobbies and free time", "text": "Describe your favourite hobby and how you started it." },
-  { "category": "hobbies and free time", "text": "Write about a film or a series you watched recently. Would you recommend it?" },
-  { "category": "hobbies and free time", "text": "Describe a book that you loved and explain why." },
-  { "category": "hobbies and free time", "text": "Do you play a sport or do any exercise? Describe a typical session." },
-  { "category": "hobbies and free time", "text": "What kind of music do you listen to, and when?" },
-  { "category": "hobbies and free time", "text": "Describe a perfect lazy Sunday." },
-  { "category": "hobbies and free time", "text": "Write about a new activity you would like to try and why." },
-  { "category": "hobbies and free time", "text": "Describe a concert, a match or a show you went to." },
-  { "category": "hobbies and free time", "text": "How much time do you spend on your phone? Is it too much?" },
-  { "category": "hobbies and free time", "text": "Describe a game you loved playing as a child." },
-  { "category": "memories", "text": "Write about your earliest childhood memory." },
-  { "category": "memories", "text": "Describe the house or the town where you grew up." },
-  { "category": "memories", "text": "Tell the story of a day that changed your life." },
-  { "category": "memories", "text": "Write about a time when you were really scared." },
-  { "category": "memories", "text": "Describe the best birthday you have ever had." },
-  { "category": "memories", "text": "Write about a mistake you made and what it taught you." },
-  { "category": "memories", "text": "Describe a summer holiday from your childhood." },
-  { "category": "memories", "text": "Tell the story of a time you laughed so much you couldn't stop." },
-  { "category": "memories", "text": "Write about an object you have kept for many years and why it matters to you." },
-  { "category": "memories", "text": "Describe a moment when you felt very proud of yourself." },
-  { "category": "opinions", "text": "Are social networks good or bad for people? Give your opinion with examples." },
-  { "category": "opinions", "text": "Should children have a smartphone before the age of 12? Explain your view." },
-  { "category": "opinions", "text": "Is it better to live in a big city or in the countryside?" },
-  { "category": "opinions", "text": "Should everyone learn a second language? Why or why not?" },
-  { "category": "opinions", "text": "Is money the key to happiness? Explain what you think." },
-  { "category": "opinions", "text": "What can each person do to protect the environment?" },
-  { "category": "opinions", "text": "Are video games a waste of time or a useful activity?" },
-  { "category": "opinions", "text": "Should public transport be free for everyone?" },
-  { "category": "opinions", "text": "Is it better to buy things new or second-hand?" },
-  { "category": "opinions", "text": "What is the most important invention of the last 100 years, in your opinion?" },
-  { "category": "future and plans", "text": "Where do you see yourself in five years?" },
-  { "category": "future and plans", "text": "Describe your plans for next weekend." },
-  { "category": "future and plans", "text": "If you won a lot of money, what would you do with it?" },
-  { "category": "future and plans", "text": "What are your goals for learning English, and how will you reach them?" },
-  { "category": "future and plans", "text": "Describe your dream house in detail." },
-  { "category": "future and plans", "text": "How do you think people will live in 2050?" },
-  { "category": "future and plans", "text": "If you could change one thing in your life tomorrow, what would it be?" },
-  { "category": "future and plans", "text": "Write a letter to yourself in ten years." },
-  { "category": "future and plans", "text": "Describe a trip you are planning or would like to plan." },
-  { "category": "future and plans", "text": "What new habit would you like to start, and how will you keep it?" },
-  { "category": "messages", "text": "Write an email to a friend to invite them to your birthday party." },
-  { "category": "messages", "text": "Write a message to your landlord about something broken in your flat." },
-  { "category": "messages", "text": "Write an email to a hotel to ask about prices and availability for your holiday." },
-  { "category": "messages", "text": "Write a thank-you message to someone who gave you a present." },
-  { "category": "messages", "text": "Write an email to your boss or teacher to explain why you were absent." },
-  { "category": "messages", "text": "Write a complaint to a shop about a product that doesn't work." },
-  { "category": "messages", "text": "Write a message to a new neighbour to introduce yourself." },
-  { "category": "messages", "text": "Write an email to apply for a job you would like." },
-  { "category": "messages", "text": "Write a message to a friend to apologise for missing their party." },
-  { "category": "messages", "text": "Write a review of a product you bought online recently." }
+  {
+    "category": "daily life",
+    "text": "Describe your morning routine, from the moment you wake up until you leave home."
+  },
+  {
+    "category": "daily life",
+    "text": "What did you do last weekend? Tell the story of your Saturday or Sunday."
+  },
+  {
+    "category": "daily life",
+    "text": "Describe the place where you live: your home, your street and your neighbourhood."
+  },
+  {
+    "category": "daily life",
+    "text": "Write about a typical evening at home after a long day."
+  },
+  {
+    "category": "daily life",
+    "text": "How do you usually do your grocery shopping? Describe your last trip to the supermarket."
+  },
+  {
+    "category": "daily life",
+    "text": "Describe your favourite room in your home and explain why you like it."
+  },
+  {
+    "category": "daily life",
+    "text": "What household chores do you enjoy, and which ones do you hate? Why?"
+  },
+  {
+    "category": "daily life",
+    "text": "Describe a normal day in your week, hour by hour."
+  },
+  {
+    "category": "daily life",
+    "text": "How do you get to work or school? Describe the journey."
+  },
+  {
+    "category": "daily life",
+    "text": "Write about a small problem you had this week and how you solved it."
+  },
+  {
+    "category": "food",
+    "text": "Describe your favourite dish and explain how to cook it."
+  },
+  {
+    "category": "food",
+    "text": "Write about a memorable meal you had at a restaurant."
+  },
+  {
+    "category": "food",
+    "text": "What did you eat yesterday? Describe all your meals of the day."
+  },
+  {
+    "category": "food",
+    "text": "Describe a traditional dish from your country to someone who has never tried it."
+  },
+  {
+    "category": "food",
+    "text": "Do you prefer cooking at home or eating out? Give your reasons."
+  },
+  {
+    "category": "food",
+    "text": "Write about a food you hated as a child but like now, or the opposite."
+  },
+  {
+    "category": "food",
+    "text": "Plan a dinner party for six friends: the menu, the drinks and the preparation."
+  },
+  {
+    "category": "food",
+    "text": "Describe the kitchen of your childhood home."
+  },
+  {
+    "category": "food",
+    "text": "Is it important to eat healthy food? Explain what you do to eat well."
+  },
+  {
+    "category": "food",
+    "text": "Write a review of a café or restaurant you know well."
+  },
+  {
+    "category": "work and studies",
+    "text": "Describe your job or your studies to someone you have just met."
+  },
+  {
+    "category": "work and studies",
+    "text": "What is the best job you could imagine? Describe a day in that job."
+  },
+  {
+    "category": "work and studies",
+    "text": "Write about a teacher or a boss who had a big influence on you."
+  },
+  {
+    "category": "work and studies",
+    "text": "Describe a difficult day at work or school and what you learned from it."
+  },
+  {
+    "category": "work and studies",
+    "text": "What skills would you like to learn in the next year, and why?"
+  },
+  {
+    "category": "work and studies",
+    "text": "Do you prefer working alone or in a team? Give examples."
+  },
+  {
+    "category": "work and studies",
+    "text": "Write about your first job or your first day at a new school."
+  },
+  {
+    "category": "work and studies",
+    "text": "Is working from home a good idea? Give the advantages and disadvantages."
+  },
+  {
+    "category": "work and studies",
+    "text": "Describe a project you are proud of."
+  },
+  {
+    "category": "work and studies",
+    "text": "How do you organise your time when you have a lot of things to do?"
+  },
+  {
+    "category": "travel",
+    "text": "Tell the story of the best trip you have ever taken."
+  },
+  {
+    "category": "travel",
+    "text": "Describe a city you would love to visit and what you would do there."
+  },
+  {
+    "category": "travel",
+    "text": "Write about a problem you had while travelling: a lost bag, a missed train, a wrong hotel…"
+  },
+  {
+    "category": "travel",
+    "text": "Do you prefer holidays at the beach, in the mountains or in a big city? Why?"
+  },
+  {
+    "category": "travel",
+    "text": "Describe how you prepare and pack for a trip."
+  },
+  {
+    "category": "travel",
+    "text": "Give advice to a tourist visiting your city for the first time."
+  },
+  {
+    "category": "travel",
+    "text": "Write about a place in your country that everyone should see."
+  },
+  {
+    "category": "travel",
+    "text": "Describe a long journey you took by plane, train, bus or car."
+  },
+  {
+    "category": "travel",
+    "text": "Would you like to live abroad one day? Where, and why?"
+  },
+  {
+    "category": "travel",
+    "text": "Describe the perfect weekend away with friends."
+  },
+  {
+    "category": "people and relationships",
+    "text": "Describe your best friend: how you met and why you get along."
+  },
+  {
+    "category": "people and relationships",
+    "text": "Write about a person in your family you admire."
+  },
+  {
+    "category": "people and relationships",
+    "text": "Describe someone you met recently who made a strong impression on you."
+  },
+  {
+    "category": "people and relationships",
+    "text": "What makes a good friend? Give examples from your life."
+  },
+  {
+    "category": "people and relationships",
+    "text": "Write about a disagreement you had with someone and how it ended."
+  },
+  {
+    "category": "people and relationships",
+    "text": "Describe a family celebration you remember well."
+  },
+  {
+    "category": "people and relationships",
+    "text": "How do you stay in touch with friends and family who live far away?"
+  },
+  {
+    "category": "people and relationships",
+    "text": "Describe your neighbours and your relationship with them."
+  },
+  {
+    "category": "people and relationships",
+    "text": "Write about a time when someone helped you when you really needed it."
+  },
+  {
+    "category": "people and relationships",
+    "text": "What is the best advice anyone has ever given you?"
+  },
+  {
+    "category": "hobbies and free time",
+    "text": "Describe your favourite hobby and how you started it."
+  },
+  {
+    "category": "hobbies and free time",
+    "text": "Write about a film or a series you watched recently. Would you recommend it?"
+  },
+  {
+    "category": "hobbies and free time",
+    "text": "Describe a book that you loved and explain why."
+  },
+  {
+    "category": "hobbies and free time",
+    "text": "Do you play a sport or do any exercise? Describe a typical session."
+  },
+  {
+    "category": "hobbies and free time",
+    "text": "What kind of music do you listen to, and when?"
+  },
+  {
+    "category": "hobbies and free time",
+    "text": "Describe a perfect lazy Sunday."
+  },
+  {
+    "category": "hobbies and free time",
+    "text": "Write about a new activity you would like to try and why."
+  },
+  {
+    "category": "hobbies and free time",
+    "text": "Describe a concert, a match or a show you went to."
+  },
+  {
+    "category": "hobbies and free time",
+    "text": "How much time do you spend on your phone? Is it too much?"
+  },
+  {
+    "category": "hobbies and free time",
+    "text": "Describe a game you loved playing as a child."
+  },
+  {
+    "category": "memories",
+    "text": "Write about your earliest childhood memory."
+  },
+  {
+    "category": "memories",
+    "text": "Describe the house or the town where you grew up."
+  },
+  {
+    "category": "memories",
+    "text": "Tell the story of a day that changed your life."
+  },
+  {
+    "category": "memories",
+    "text": "Write about a time when you were really scared."
+  },
+  {
+    "category": "memories",
+    "text": "Describe the best birthday you have ever had."
+  },
+  {
+    "category": "memories",
+    "text": "Write about a mistake you made and what it taught you."
+  },
+  {
+    "category": "memories",
+    "text": "Describe a summer holiday from your childhood."
+  },
+  {
+    "category": "memories",
+    "text": "Tell the story of a time you laughed so much you couldn't stop."
+  },
+  {
+    "category": "memories",
+    "text": "Write about an object you have kept for many years and why it matters to you."
+  },
+  {
+    "category": "memories",
+    "text": "Describe a moment when you felt very proud of yourself."
+  },
+  {
+    "category": "opinions",
+    "text": "Are social networks good or bad for people? Give your opinion with examples."
+  },
+  {
+    "category": "opinions",
+    "text": "Should children have a smartphone before the age of 12? Explain your view."
+  },
+  {
+    "category": "opinions",
+    "text": "Is it better to live in a big city or in the countryside?"
+  },
+  {
+    "category": "opinions",
+    "text": "Should everyone learn a second language? Why or why not?"
+  },
+  {
+    "category": "opinions",
+    "text": "Is money the key to happiness? Explain what you think."
+  },
+  {
+    "category": "opinions",
+    "text": "What can each person do to protect the environment?"
+  },
+  {
+    "category": "opinions",
+    "text": "Are video games a waste of time or a useful activity?"
+  },
+  {
+    "category": "opinions",
+    "text": "Should public transport be free for everyone?"
+  },
+  {
+    "category": "opinions",
+    "text": "Is it better to buy things new or second-hand?"
+  },
+  {
+    "category": "opinions",
+    "text": "What is the most important invention of the last 100 years, in your opinion?"
+  },
+  {
+    "category": "future and plans",
+    "text": "Where do you see yourself in five years?"
+  },
+  {
+    "category": "future and plans",
+    "text": "Describe your plans for next weekend."
+  },
+  {
+    "category": "future and plans",
+    "text": "If you won a lot of money, what would you do with it?"
+  },
+  {
+    "category": "future and plans",
+    "text": "What are your goals for learning English, and how will you reach them?"
+  },
+  {
+    "category": "future and plans",
+    "text": "Describe your dream house in detail."
+  },
+  {
+    "category": "future and plans",
+    "text": "How do you think people will live in 2050?"
+  },
+  {
+    "category": "future and plans",
+    "text": "If you could change one thing in your life tomorrow, what would it be?"
+  },
+  {
+    "category": "future and plans",
+    "text": "Write a letter to yourself in ten years."
+  },
+  {
+    "category": "future and plans",
+    "text": "Describe a trip you are planning or would like to plan."
+  },
+  {
+    "category": "future and plans",
+    "text": "What new habit would you like to start, and how will you keep it?"
+  },
+  {
+    "category": "messages",
+    "text": "Write an email to a friend to invite them to your birthday party."
+  },
+  {
+    "category": "messages",
+    "text": "Write a message to your landlord about something broken in your flat."
+  },
+  {
+    "category": "messages",
+    "text": "Write an email to a hotel to ask about prices and availability for your holiday."
+  },
+  {
+    "category": "messages",
+    "text": "Write a thank-you message to someone who gave you a present."
+  },
+  {
+    "category": "messages",
+    "text": "Write an email to your boss or teacher to explain why you were absent."
+  },
+  {
+    "category": "messages",
+    "text": "Write a complaint to a shop about a product that doesn't work."
+  },
+  {
+    "category": "messages",
+    "text": "Write a message to a new neighbour to introduce yourself."
+  },
+  {
+    "category": "messages",
+    "text": "Write an email to apply for a job you would like."
+  },
+  {
+    "category": "messages",
+    "text": "Write a message to a friend to apologise for missing their party."
+  },
+  {
+    "category": "messages",
+    "text": "Write a review of a product you bought online recently."
+  },
+  {
+    "category": "health and sport",
+    "text": "Describe your favourite sport and explain why you like it."
+  },
+  {
+    "category": "health and sport",
+    "text": "What do you do to stay healthy? Talk about food, sleep and exercise."
+  },
+  {
+    "category": "health and sport",
+    "text": "Tell the story of a time you were ill or hurt. What happened and how did you get better?"
+  },
+  {
+    "category": "health and sport",
+    "text": "Describe a visit to the doctor, the dentist or the hospital."
+  },
+  {
+    "category": "health and sport",
+    "text": "Write about a big sports event you watched: a match, a race or a tournament."
+  },
+  {
+    "category": "health and sport",
+    "text": "Is it easy to sleep well? Describe your night and give tips for better sleep."
+  },
+  {
+    "category": "health and sport",
+    "text": "Write about a bad habit you want to stop and how you plan to do it."
+  },
+  {
+    "category": "health and sport",
+    "text": "Describe your perfect day for your body and your mind."
+  },
+  {
+    "category": "health and sport",
+    "text": "Do you prefer playing sport alone or in a team? Explain why."
+  },
+  {
+    "category": "health and sport",
+    "text": "Give advice to a friend who wants to start running or going to the gym."
+  },
+  {
+    "category": "technology",
+    "text": "Describe how you use your phone during a normal day."
+  },
+  {
+    "category": "technology",
+    "text": "Which app or website could you not live without? Explain why."
+  },
+  {
+    "category": "technology",
+    "text": "Write about the first phone or computer you ever had."
+  },
+  {
+    "category": "technology",
+    "text": "Could you live one week without the internet? What would be difficult?"
+  },
+  {
+    "category": "technology",
+    "text": "Explain to an old person how to send a video message to their family."
+  },
+  {
+    "category": "technology",
+    "text": "What are the good and bad sides of social media?"
+  },
+  {
+    "category": "technology",
+    "text": "Describe a piece of technology that changed your life."
+  },
+  {
+    "category": "technology",
+    "text": "Imagine your home in 2050. What machines and technology are inside?"
+  },
+  {
+    "category": "technology",
+    "text": "Write about a time technology let you down: a broken phone, a lost file, no Wi-Fi…"
+  },
+  {
+    "category": "technology",
+    "text": "Do you think robots will do most of our jobs one day? Give your opinion."
+  },
+  {
+    "category": "culture and traditions",
+    "text": "Describe an important celebration in your country and how people prepare for it."
+  },
+  {
+    "category": "culture and traditions",
+    "text": "Write about a wedding you went to. What did you see, eat and hear?"
+  },
+  {
+    "category": "culture and traditions",
+    "text": "Explain how people greet each other in your country: words, gestures and habits."
+  },
+  {
+    "category": "culture and traditions",
+    "text": "Explain a tradition from your family that you want to keep."
+  },
+  {
+    "category": "culture and traditions",
+    "text": "Write about a song, a film or a book that is important to you."
+  },
+  {
+    "category": "culture and traditions",
+    "text": "Describe the clothes people wear for special occasions in your country."
+  },
+  {
+    "category": "culture and traditions",
+    "text": "What surprised you about the culture of another country?"
+  },
+  {
+    "category": "culture and traditions",
+    "text": "Describe a typical market in your city: the sounds, the smells and the people."
+  },
+  {
+    "category": "culture and traditions",
+    "text": "Write about a famous person from your country and why people admire them."
+  },
+  {
+    "category": "culture and traditions",
+    "text": "Explain the rules of a game people play in your country."
+  },
+  {
+    "category": "imagine",
+    "text": "Imagine you win a lot of money tomorrow. What do you do first?"
+  },
+  {
+    "category": "imagine",
+    "text": "If you could live in any period of history, which one would you choose and why?"
+  },
+  {
+    "category": "imagine",
+    "text": "Imagine you can speak to animals for one day. Tell the story."
+  },
+  {
+    "category": "imagine",
+    "text": "You are invisible for 24 hours. What do you do?"
+  },
+  {
+    "category": "imagine",
+    "text": "If you could have dinner with any person, alive or dead, who would it be?"
+  },
+  {
+    "category": "imagine",
+    "text": "Imagine you wake up and you are ten years old again. Describe your day."
+  },
+  {
+    "category": "imagine",
+    "text": "You can change one thing in your city. What do you change and why?"
+  },
+  {
+    "category": "imagine",
+    "text": "Imagine you are the boss of a big company for one week."
+  },
+  {
+    "category": "imagine",
+    "text": "You find a door in your home that you have never seen before. Open it and tell the story."
+  },
+  {
+    "category": "imagine",
+    "text": "If you could learn any skill in one night, what would you choose?"
+  },
+  {
+    "category": "problems and solutions",
+    "text": "Write an email to a hotel to complain about a problem in your room."
+  },
+  {
+    "category": "problems and solutions",
+    "text": "Your neighbour is very noisy at night. Write a polite message to them."
+  },
+  {
+    "category": "problems and solutions",
+    "text": "Tell the story of a time you got lost. How did you find your way?"
+  },
+  {
+    "category": "problems and solutions",
+    "text": "Describe a mistake you made at work or at school and what you learned."
+  },
+  {
+    "category": "problems and solutions",
+    "text": "You missed an important appointment. Write a message to apologise and explain."
+  },
+  {
+    "category": "problems and solutions",
+    "text": "A friend asks you for money, but you can't help. Write your answer."
+  },
+  {
+    "category": "problems and solutions",
+    "text": "Describe a problem in your city and suggest a solution."
+  },
+  {
+    "category": "problems and solutions",
+    "text": "Tell the story of a day when everything went wrong."
+  },
+  {
+    "category": "problems and solutions",
+    "text": "You bought something online and it arrived broken. Write to the shop."
+  },
+  {
+    "category": "problems and solutions",
+    "text": "Give advice to someone who feels stressed before an exam or a job interview."
+  }
 ]
