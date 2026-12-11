@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { TranslateChat } from "@/components/translate-chat"
 import { StatusBadge } from "@/components/writing-status-badge"
 import { formatDate } from "@/lib/format"
 import { speak } from "@/lib/speech"
@@ -65,7 +66,7 @@ export function WritingResult({ id }: { id: string }) {
   const writing = useQuery(api.writings.get, { id })
 
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-4xl flex-col gap-8 px-4 py-12">
+    <main className="mx-auto flex min-h-svh w-full max-w-4xl flex-col gap-8 px-4 pt-12 pb-28">
       <div className="flex items-center justify-between">
         <Link
           href="/writing/history"
@@ -88,6 +89,7 @@ export function WritingResult({ id }: { id: string }) {
       ) : (
         <Result writing={writing} />
       )}
+      <TranslateChat />
     </main>
   )
 }

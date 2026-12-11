@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { TranslateChat } from "@/components/translate-chat"
 
 export default function WritingPage() {
   const router = useRouter()
@@ -45,7 +46,7 @@ export default function WritingPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-2xl flex-col gap-8 px-4 py-12">
+    <main className="mx-auto flex min-h-svh w-full max-w-2xl flex-col gap-8 px-4 pt-12 pb-28">
       <header className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <Link
@@ -122,6 +123,7 @@ export default function WritingPage() {
           {sending ? "Sending…" : "Submit for correction"}
         </Button>
       </form>
+      <TranslateChat />
     </main>
   )
 }
