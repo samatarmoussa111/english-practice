@@ -1,5 +1,6 @@
 import { internalMutation } from "./_generated/server"
 import kitchen from "../data/vocab/kitchen.json"
+import subjects from "../data/writing/subjects.json"
 
 // Source des données : les fichiers de data/vocab/. Ajouter un thème ici.
 const THEMES = [kitchen]
@@ -43,6 +44,19 @@ export const run = internalMutation({
         else await ctx.db.insert("words", doc)
       }
     }
-    return `${THEMES.length} thème(s) importé(s)`
+    // Sujets de writing : on ajoute seulement ceux qui n'existent pas encore
+    let added = 0
+    for (const subject of subjects) {
+      const exists = await ctx.db
+        .query("subjects")
+        .withIndex("by_text", (q) => q.eq("text", subject.text))
+        .unique()
+      if (!exists) {
+        await ctx.db.insert("subjects", subject)
+        added++
+      }
+    }
+
+    return `${THEMES.length} thème(s) importé(s), ${added} sujet(s) ajouté(s)`
   },
 })

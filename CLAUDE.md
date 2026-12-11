@@ -1,1 +1,30 @@
 @AGENTS.md
+
+# Correction des writings (fait par Claude, sans API)
+
+L'utilisateur écrit sur le site (`/writing`) un texte en anglais mêlé de français. Le writing est enregistré dans Convex avec `status: "pending"`. Quand il demande de « corriger ses writings », Claude les corrige ici, dans la conversation, et enregistre la correction en base. Il n'y a **pas** d'appel à l'API Claude dans l'appli.
+
+**Toujours travailler sur la production** (`--prod`) : c'est là que le site en ligne écrit.
+
+1. Lire les writings en attente :
+   ```bash
+   npx convex run writings:listPending --prod
+   ```
+2. Pour chacun, corriger en 3 couches :
+   - `translation` : chaque passage écrit en français, traduit de la façon la plus naturelle.
+   - `mistake` : fautes d'orthographe, de grammaire, de ponctuation.
+   - `natural` : phrases correctes mais maladroites, reformulées comme un anglophone le dirait.
+   Le texte final (`finalText`) est 100 % anglais, simple et naturel, garde le sens et le ton de l'utilisateur, et ses paragraphes. Ne pas l'enrichir ni le rendre plus soutenu.
+3. Chaque changement : `{ type, original, corrected, explanation }`. `original` = le passage exact tel qu'écrit, `corrected` = sa version dans le texte final, `explanation` = **une phrase courte en anglais**, simple, qui explique la règle ou la raison. Un changement par erreur (ne pas regrouper plusieurs fautes différentes dans un même changement).
+4. Écrire le JSON dans un fichier du scratchpad (jamais dans le projet), puis :
+   ```bash
+   npx convex run writings:saveCorrection "$(cat /chemin/vers/correction.json)" --prod
+   ```
+   avec `{ "id": "...", "finalText": "...", "changes": [...] }`. `saveCorrection` ne touche jamais aux notes de l'utilisateur.
+5. Relire avec `npx convex run writings:get '{"id":"..."}' --prod` puis donner à l'utilisateur le lien `https://english-practice-sage.vercel.app/writing/<id>`.
+
+# Données
+
+- Vocabulaire : `data/vocab/<thème>.json` + photos dans `public/vocab/<thème>/`, déclarés dans `convex/seed.ts`.
+- Sujets de writing : `data/writing/subjects.json`.
+- Après tout ajout : `npx convex run seed:run` (dev) puis `npx convex run seed:run --prod`.

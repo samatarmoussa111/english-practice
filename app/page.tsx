@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { BookOpen, ChevronRight, PenLine } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import {
   Card,
   CardDescription,
@@ -17,7 +16,7 @@ export default function HomePage() {
           English Practice
         </h1>
         <p className="text-muted-foreground">
-          Learn and remember everyday English words.
+          Learn, remember and use everyday English.
         </p>
       </header>
 
@@ -41,16 +40,24 @@ export default function HomePage() {
           </Card>
         </Link>
 
-        <Card className="h-full opacity-60">
-          <CardHeader>
-            <PenLine className="mb-2 size-6 text-muted-foreground" />
-            <CardTitle className="flex items-center justify-between text-lg">
-              Writing
-              <Badge variant="secondary">Coming soon</Badge>
-            </CardTitle>
-            <CardDescription>Practise writing in English.</CardDescription>
-          </CardHeader>
-        </Card>
+        <Link
+          href="/writing"
+          className="rounded-xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          <Card className="h-full transition-colors hover:bg-muted/50">
+            <CardHeader>
+              <PenLine className="mb-2 size-6 text-primary" />
+              <CardTitle className="flex items-center justify-between text-lg">
+                Writing
+                <ChevronRight className="size-4 text-muted-foreground" />
+              </CardTitle>
+              <CardDescription>
+                Write about a subject, mixing in French when you&apos;re stuck,
+                and get a natural English version back.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        </Link>
       </div>
     </main>
   )

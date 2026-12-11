@@ -19,4 +19,35 @@ export default defineSchema({
     image: v.string(),
     imageSource: v.string(),
   }).index("by_theme_and_slug", ["themeId", "slug"]),
+
+  // Banque de sujets pour le bouton « Generate writing subject »
+  subjects: defineTable({
+    text: v.string(),
+    category: v.string(),
+  }).index("by_text", ["text"]),
+
+  // Un writing : texte original (anglais + français), puis la correction
+  // faite par Claude dans une conversation, puis les notes de l'utilisateur.
+  writings: defineTable({
+    subject: v.string(),
+    original: v.string(),
+    status: v.union(v.literal("pending"), v.literal("corrected")),
+    finalText: v.optional(v.string()),
+    changes: v.optional(
+      v.array(
+        v.object({
+          type: v.union(
+            v.literal("translation"),
+            v.literal("mistake"),
+            v.literal("natural")
+          ),
+          original: v.string(),
+          corrected: v.string(),
+          explanation: v.string(),
+        })
+      )
+    ),
+    correctedAt: v.optional(v.number()),
+    notes: v.string(),
+  }).index("by_status", ["status"]),
 })

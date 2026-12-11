@@ -10,6 +10,7 @@
 
 import type * as seed from "../seed.js";
 import type * as vocab from "../vocab.js";
+import type * as writings from "../writings.js";
 
 import type {
   ApiFromModules,
@@ -20,6 +21,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   seed: typeof seed;
   vocab: typeof vocab;
+  writings: typeof writings;
 }>;
 
 /**

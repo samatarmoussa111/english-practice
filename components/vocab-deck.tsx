@@ -7,6 +7,7 @@ import { useQuery } from "convex/react"
 import { ArrowLeft, Eye, Shuffle, Volume2 } from "lucide-react"
 
 import { api } from "@/convex/_generated/api"
+import { speak } from "@/lib/speech"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 
@@ -79,19 +80,6 @@ function Deck({ words }: { words: Word[] }) {
       setPosition(0)
     }
     setStep(0)
-  }
-
-  function speak(text: string) {
-    if (!("speechSynthesis" in window)) return
-    window.speechSynthesis.cancel()
-    const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = "en-US"
-    utterance.rate = 0.9
-    const voice = window.speechSynthesis
-      .getVoices()
-      .find((v) => v.lang === "en-US")
-    if (voice) utterance.voice = voice
-    window.speechSynthesis.speak(utterance)
   }
 
   return (
