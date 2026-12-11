@@ -1,12 +1,13 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useMutation, useQuery } from "convex/react"
 import {
   ArrowLeft,
   ArrowRight,
   Check,
+  ChevronDown,
   Clock,
   NotebookPen,
   Plus,
@@ -131,12 +132,10 @@ function Result({ writing }: { writing: Doc<"writings"> }) {
         </Card>
       )}
 
-      <div className={cn("grid gap-4", corrected && "md:grid-cols-2")}>
-        <TextCard title="Your original" text={writing.original} muted={corrected} />
-        {corrected && writing.finalText && (
-          <TextCard title="Final version" text={writing.finalText} canListen />
-        )}
-      </div>
+      <Texts
+        original={writing.original}
+        finalText={corrected ? writing.finalText : undefined}
+      />
 
       {corrected && (
         <Changes changes={changes} saved={saved} onToggle={toggle} />
@@ -165,21 +164,99 @@ function Result({ writing }: { writing: Doc<"writings"> }) {
   )
 }
 
+// Hauteur maximale des textes repliés (en px), environ 12 lignes
+const COLLAPSED_HEIGHT = 320
+
+function Texts({
+  original,
+  finalText,
+}: {
+  original: string
+  finalText?: string
+}) {
+  const [expanded, setExpanded] = useState(false)
+  const [overflowing, setOverflowing] = useState<Record<string, boolean>>({})
+  const canExpand = Object.values(overflowing).some(Boolean)
+  const collapsed = canExpand && !expanded
+  const report = (key: string) => (value: boolean) =>
+    setOverflowing((prev) => (prev[key] === value ? prev : { ...prev, [key]: value }))
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className={cn("grid items-start gap-4", finalText && "md:grid-cols-2")}>
+        <TextCard
+          title="Your original"
+          text={original}
+          muted={!!finalText}
+          collapsed={collapsed}
+          onOverflowChange={report("original")}
+        />
+        {finalText && (
+          <TextCard
+            title="Final version"
+            text={finalText}
+            canListen
+            collapsed={collapsed}
+            onOverflowChange={report("final")}
+          />
+        )}
+      </div>
+      {canExpand && (
+        <Button
+          variant="outline"
+          className="w-fit self-center"
+          onClick={() => setExpanded((e) => !e)}
+          aria-expanded={expanded}
+        >
+          <ChevronDown
+            data-icon="inline-start"
+            className={cn("transition-transform", expanded && "rotate-180")}
+          />
+          {expanded ? "Show less" : "Show the full texts"}
+        </Button>
+      )}
+    </div>
+  )
+}
+
 function TextCard({
   title,
   text,
   muted,
   canListen,
+  collapsed,
+  onOverflowChange,
 }: {
   title: string
   text: string
   muted?: boolean
   canListen?: boolean
+  collapsed: boolean
+  onOverflowChange: (overflowing: boolean) => void
 }) {
+  const textRef = useRef<HTMLParagraphElement>(null)
+  const words = text.trim().split(/\s+/).length
+
+  // Le texte dépasse-t-il la hauteur repliée ? (recalculé si la largeur change)
+  useEffect(() => {
+    const el = textRef.current
+    if (!el) return
+    const observer = new ResizeObserver(() =>
+      onOverflowChange(el.scrollHeight > COLLAPSED_HEIGHT + 24)
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [onOverflowChange])
+
   return (
     <Card>
       <CardHeader className="flex items-center justify-between">
-        <CardTitle>{title}</CardTitle>
+        <CardTitle className="flex items-baseline gap-2">
+          {title}
+          <span className="text-xs font-normal text-muted-foreground">
+            {words} words
+          </span>
+        </CardTitle>
         {canListen && (
           <Button
             variant="ghost"
@@ -193,14 +270,23 @@ function TextCard({
         )}
       </CardHeader>
       <CardContent>
-        <p
-          className={cn(
-            "text-base leading-relaxed whitespace-pre-wrap",
-            muted && "text-muted-foreground"
-          )}
+        <div
+          className={cn("relative", collapsed && "overflow-hidden")}
+          style={collapsed ? { maxHeight: COLLAPSED_HEIGHT } : undefined}
         >
-          {text}
-        </p>
+          <p
+            ref={textRef}
+            className={cn(
+              "text-base leading-relaxed wrap-break-word whitespace-pre-wrap",
+              muted && "text-muted-foreground"
+            )}
+          >
+            {text}
+          </p>
+          {collapsed && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-card to-transparent" />
+          )}
+        </div>
       </CardContent>
     </Card>
   )
