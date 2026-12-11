@@ -54,7 +54,9 @@ export default defineSchema({
     changes: v.optional(v.array(descriptionChange)),
     correctedAt: v.optional(v.number()),
     noteItems: v.optional(v.array(noteItem)),
-  }).index("by_status", ["status"]),
+  })
+    .index("by_status", ["status"])
+    .index("by_picture", ["picture.slug"]),
 
   // Un writing : texte original (anglais + français), puis la correction
   // faite par Claude dans une conversation, puis les notes de l'utilisateur.

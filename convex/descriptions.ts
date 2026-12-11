@@ -14,11 +14,22 @@ const MAX_LENGTH = 10_000
 
 // ---- Utilisé par le site ----
 
+// Photos pas encore décrites (une photo décrite n'est plus proposée)
 export const listPictures = query({
   args: {},
   handler: async (ctx) => {
     const pictures = await ctx.db.query("pictures").take(500)
-    return pictures.map(({ slug, title, image }) => ({ slug, title, image }))
+    const available = []
+    for (const p of pictures) {
+      const described = await ctx.db
+        .query("descriptions")
+        .withIndex("by_picture", (q) => q.eq("picture.slug", p.slug))
+        .first()
+      if (!described) {
+        available.push({ slug: p.slug, title: p.title, image: p.image })
+      }
+    }
+    return { available, total: pictures.length }
   },
 })
 
@@ -33,6 +44,11 @@ export const create = mutation({
       .withIndex("by_slug", (q) => q.eq("slug", slug))
       .unique()
     if (!picture) throw new Error("Picture not found.")
+    const described = await ctx.db
+      .query("descriptions")
+      .withIndex("by_picture", (q) => q.eq("picture.slug", slug))
+      .first()
+    if (described) throw new Error("You have already described this picture.")
     return await ctx.db.insert("descriptions", {
       picture: { slug: picture.slug, title: picture.title, image: picture.image },
       original,
