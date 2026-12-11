@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import { useMutation, useQuery } from "convex/react"
 import {
@@ -18,6 +18,16 @@ import { api } from "@/convex/_generated/api"
 import type { Doc, Id } from "@/convex/_generated/dataModel"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { StatusBadge } from "@/components/writing-status-badge"
@@ -85,12 +95,10 @@ export function WritingResult({ id }: { id: string }) {
 function Result({ writing }: { writing: Doc<"writings"> }) {
   const corrected = writing.status === "corrected"
   const changes = writing.changes ?? []
-  const saved = writing.savedChanges ?? []
+  const noteItems = writing.noteItems ?? []
+  const saved = noteItems.flatMap((n) => (n.kind === "change" ? [n.index] : []))
   const toggleSaved = useMutation(api.writings.toggleSavedChange)
-  const notes = useAutosavedNotes(writing._id, writing.notes)
-  const [notesOpen, setNotesOpen] = useState(
-    writing.notes.trim().length > 0 || saved.length > 0
-  )
+  const [notesOpen, setNotesOpen] = useState(noteItems.length > 0)
 
   function toggle(index: number) {
     if (!saved.includes(index)) setNotesOpen(true)
@@ -135,10 +143,10 @@ function Result({ writing }: { writing: Doc<"writings"> }) {
       {corrected &&
         (notesOpen ? (
           <Notes
+            id={writing._id}
             changes={changes}
-            saved={saved}
-            onRemove={toggle}
-            notes={notes}
+            items={noteItems}
+            onRemoveChange={toggle}
           />
         ) : (
           <Button
@@ -294,121 +302,178 @@ function Changes({
   )
 }
 
-// Notes personnelles enregistrées automatiquement, 800 ms après la dernière frappe
-function useAutosavedNotes(id: Id<"writings">, initial: string) {
-  const updateNotes = useMutation(api.writings.updateNotes)
-  const [value, setValue] = useState(initial)
-  const [status, setStatus] = useState<"saved" | "saving" | "error">("saved")
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+type NoteItem = NonNullable<Doc<"writings">["noteItems"]>[number]
 
-  function change(next: string) {
-    setValue(next)
-    setStatus("saving")
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => {
-      updateNotes({ id, notes: next })
-        .then(() => setStatus("saved"))
-        .catch(() => setStatus("error"))
-    }, 800)
-  }
-
-  useEffect(() => () => clearTimeout(timer.current), [])
-
-  return { value, status, change }
-}
+const PERSONAL_PILL =
+  "bg-violet-100 text-violet-900 dark:bg-violet-950 dark:text-violet-200"
 
 function Notes({
+  id,
   changes,
-  saved,
-  onRemove,
-  notes,
+  items,
+  onRemoveChange,
 }: {
+  id: Id<"writings">
   changes: Change[]
-  saved: number[]
-  onRemove: (index: number) => void
-  notes: ReturnType<typeof useAutosavedNotes>
+  items: NoteItem[]
+  onRemoveChange: (index: number) => void
 }) {
-  const savedChanges = saved
-    .filter((index) => changes[index])
-    .map((index) => ({ index, change: changes[index] }))
+  const addPersonalNote = useMutation(api.writings.addPersonalNote)
+  const removePersonalNote = useMutation(api.writings.removePersonalNote)
+  const [draft, setDraft] = useState("")
+  const [adding, setAdding] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [toDelete, setToDelete] = useState<number | null>(null)
+
+  const visible = items.filter((n) => n.kind === "personal" || changes[n.index])
+
+  async function add() {
+    if (!draft.trim() || adding) return
+    setAdding(true)
+    setError(null)
+    try {
+      await addPersonalNote({ id, text: draft })
+      setDraft("")
+    } catch {
+      setError("Your note wasn't saved. Check your connection and try again.")
+    } finally {
+      setAdding(false)
+    }
+  }
 
   return (
     <section className="flex flex-col gap-6 rounded-2xl bg-muted/40 p-4 ring-1 ring-foreground/10 sm:p-6">
       <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
         <NotebookPen className="size-5" /> My notes
+        <span className="text-sm font-normal text-muted-foreground">
+          {visible.length}
+        </span>
       </h2>
 
-      <div className="flex flex-col gap-3">
-        <h3 className="font-medium">
-          Corrections to remember{" "}
-          <span className="text-sm font-normal text-muted-foreground">
-            {savedChanges.length}
-          </span>
-        </h3>
-        {savedChanges.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            Click &ldquo;Add to notes&rdquo; on a correction above to keep it
-            here.
-          </p>
-        ) : (
-          <ul className="flex flex-col gap-2">
-            {savedChanges.map(({ index, change }) => (
-              <li
-                key={index}
-                className="flex items-start gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10"
-              >
-                <div className="flex min-w-0 flex-1 flex-col gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <TypePill type={change.type} />
+      {visible.length === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          Click &ldquo;Add to notes&rdquo; on a correction above, or write your
+          own note below.
+        </p>
+      ) : (
+        <ul className="flex flex-col gap-2">
+          {visible.map((item) => (
+            <li
+              key={`${item.kind}-${item.addedAt}`}
+              className="flex items-start gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10"
+            >
+              {item.kind === "change" ? (
+                <>
+                  <div className="flex min-w-0 flex-1 flex-col gap-2">
+                    <div>
+                      <TypePill type={changes[item.index].type} />
+                    </div>
+                    <ChangeLine change={changes[item.index]} />
+                    <p className="text-sm text-muted-foreground">
+                      {changes[item.index].explanation}
+                    </p>
                   </div>
-                  <ChangeLine change={change} />
-                  <p className="text-sm text-muted-foreground">
-                    {change.explanation}
-                  </p>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  className="shrink-0 text-muted-foreground"
-                  onClick={() => onRemove(index)}
-                  aria-label={`Remove "${change.corrected}" from my notes`}
-                  title="Remove from my notes"
-                >
-                  <X />
-                </Button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    className="shrink-0 text-muted-foreground"
+                    onClick={() => onRemoveChange(item.index)}
+                    aria-label={`Remove "${changes[item.index].corrected}" from my notes`}
+                    title="Remove from my notes"
+                  >
+                    <X />
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <div className="flex min-w-0 flex-1 flex-col gap-2">
+                    <div>
+                      <span
+                        className={cn("rounded-md px-2 py-0.5 text-sm", PERSONAL_PILL)}
+                      >
+                        Personal
+                      </span>
+                    </div>
+                    <p className="text-base leading-relaxed whitespace-pre-wrap">
+                      {item.text}
+                    </p>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    className="shrink-0 text-muted-foreground"
+                    onClick={() => setToDelete(item.addedAt)}
+                    aria-label="Delete this personal note"
+                    title="Delete this note"
+                  >
+                    <X />
+                  </Button>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
 
       <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between">
-          <Label htmlFor="notes" className="font-medium">
-            Personal notes
-          </Label>
-          <span
-            className={cn(
-              "text-sm text-muted-foreground",
-              notes.status === "error" && "text-destructive"
-            )}
-            aria-live="polite"
-          >
-            {notes.status === "saving"
-              ? "Saving…"
-              : notes.status === "error"
-                ? "Not saved. Check your connection."
-                : "Saved"}
-          </span>
-        </div>
+        <Label htmlFor="new-note" className="font-medium">
+          Add a personal note
+        </Label>
         <Textarea
-          id="notes"
-          value={notes.value}
-          onChange={(e) => notes.change(e.target.value)}
+          id="new-note"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+              e.preventDefault()
+              add()
+            }
+          }}
           placeholder="Anything else you want to remember…"
-          className="min-h-32 bg-card text-base leading-relaxed"
+          className="min-h-24 bg-card text-base leading-relaxed"
         />
+        {error && (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs text-muted-foreground">
+            Tip: press ⌘ + Enter to add.
+          </p>
+          <Button onClick={add} disabled={!draft.trim() || adding}>
+            <Plus data-icon="inline-start" />
+            {adding ? "Adding…" : "Add note"}
+          </Button>
+        </div>
       </div>
+
+      <AlertDialog
+        open={toDelete !== null}
+        onOpenChange={(open) => !open && setToDelete(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this note?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This personal note will be deleted for good. Unlike corrections,
+              you won&apos;t be able to add it back.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={() => {
+                if (toDelete !== null) removePersonalNote({ id, addedAt: toDelete })
+                setToDelete(null)
+              }}
+            >
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </section>
   )
 }

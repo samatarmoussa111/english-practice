@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as notes from "../notes.js";
 import type * as seed from "../seed.js";
 import type * as vocab from "../vocab.js";
 import type * as writings from "../writings.js";
@@ -19,6 +20,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  notes: typeof notes;
   seed: typeof seed;
   vocab: typeof vocab;
   writings: typeof writings;

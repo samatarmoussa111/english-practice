@@ -48,9 +48,26 @@ export default defineSchema({
       )
     ),
     correctedAt: v.optional(v.number()),
-    // Corrections ajoutées aux notes (positions dans `changes`, dans l'ordre d'ajout)
+    // Liste de notes, dans l'ordre d'ajout : corrections retenues
+    // (position dans `changes`) et notes personnelles
+    noteItems: v.optional(
+      v.array(
+        v.union(
+          v.object({
+            kind: v.literal("change"),
+            index: v.number(),
+            addedAt: v.number(),
+          }),
+          v.object({
+            kind: v.literal("personal"),
+            text: v.string(),
+            addedAt: v.number(),
+          })
+        )
+      )
+    ),
+    // Anciens formats, convertis en noteItems par notes:migrate
     savedChanges: v.optional(v.array(v.number())),
-    // Notes personnelles libres
     notes: v.string(),
   }).index("by_status", ["status"]),
 })

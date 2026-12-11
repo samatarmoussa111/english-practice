@@ -57,8 +57,7 @@ export const list = query({
       _creationTime: w._creationTime,
       subject: w.subject,
       status: w.status,
-      hasNotes:
-        w.notes.trim().length > 0 || (w.savedChanges?.length ?? 0) > 0,
+      hasNotes: (w.noteItems?.length ?? 0) > 0,
     }))
   },
 })
@@ -72,16 +71,6 @@ export const get = query({
   },
 })
 
-export const updateNotes = mutation({
-  args: { id: v.id("writings"), notes: v.string() },
-  handler: async (ctx, { id, notes }) => {
-    if (notes.length > MAX_LENGTH) throw new Error("Your notes are too long.")
-    const writing = await ctx.db.get(id)
-    if (!writing) throw new Error("Writing not found.")
-    await ctx.db.patch(id, { notes })
-  },
-})
-
 // Ajoute une correction aux notes, ou la retire si elle y est déjà
 export const toggleSavedChange = mutation({
   args: { id: v.id("writings"), index: v.number() },
@@ -91,11 +80,42 @@ export const toggleSavedChange = mutation({
     if (!writing.changes || index < 0 || index >= writing.changes.length) {
       throw new Error("Correction not found.")
     }
-    const saved = writing.savedChanges ?? []
+    const items = writing.noteItems ?? []
+    const isSaved = items.some((n) => n.kind === "change" && n.index === index)
     await ctx.db.patch(id, {
-      savedChanges: saved.includes(index)
-        ? saved.filter((i) => i !== index)
-        : [...saved, index],
+      noteItems: isSaved
+        ? items.filter((n) => !(n.kind === "change" && n.index === index))
+        : [...items, { kind: "change" as const, index, addedAt: Date.now() }],
+    })
+  },
+})
+
+export const addPersonalNote = mutation({
+  args: { id: v.id("writings"), text: v.string() },
+  handler: async (ctx, { id, text }) => {
+    text = text.trim()
+    if (!text) throw new Error("Your note is empty.")
+    if (text.length > 2_000) throw new Error("Your note is too long.")
+    const writing = await ctx.db.get(id)
+    if (!writing) throw new Error("Writing not found.")
+    await ctx.db.patch(id, {
+      noteItems: [
+        ...(writing.noteItems ?? []),
+        { kind: "personal" as const, text, addedAt: Date.now() },
+      ],
+    })
+  },
+})
+
+export const removePersonalNote = mutation({
+  args: { id: v.id("writings"), addedAt: v.number() },
+  handler: async (ctx, { id, addedAt }) => {
+    const writing = await ctx.db.get(id)
+    if (!writing) throw new Error("Writing not found.")
+    await ctx.db.patch(id, {
+      noteItems: (writing.noteItems ?? []).filter(
+        (n) => !(n.kind === "personal" && n.addedAt === addedAt)
+      ),
     })
   },
 })
