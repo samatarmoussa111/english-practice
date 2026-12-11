@@ -1,7 +1,12 @@
 import { defineSchema, defineTable } from "convex/server"
 import { v } from "convex/values"
 
-import { descriptionChange, noteItem, status } from "./validators"
+import {
+  descriptionChange,
+  noteItem,
+  status,
+  writingChange,
+} from "./validators"
 
 export default defineSchema({
   // Un thème = une liste de 20 objets (cuisine, salle de classe…)
@@ -55,47 +60,14 @@ export default defineSchema({
   // faite par Claude dans une conversation, puis les notes de l'utilisateur.
   writings: defineTable({
     subject: v.string(),
-    // Présent si c'est une description de photo (page Describe a picture)
-    picture: v.optional(
-      v.object({ slug: v.string(), title: v.string(), image: v.string() })
-    ),
     original: v.string(),
-    status: v.union(v.literal("pending"), v.literal("corrected")),
+    status,
     finalText: v.optional(v.string()),
-    changes: v.optional(
-      v.array(
-        v.object({
-          type: v.union(
-            v.literal("translation"),
-            v.literal("mistake"),
-            v.literal("natural"),
-            v.literal("detail")
-          ),
-          original: v.string(),
-          corrected: v.string(),
-          explanation: v.string(),
-        })
-      )
-    ),
+    changes: v.optional(v.array(writingChange)),
     correctedAt: v.optional(v.number()),
     // Liste de notes, dans l'ordre d'ajout : corrections retenues
     // (position dans `changes`) et notes personnelles
-    noteItems: v.optional(
-      v.array(
-        v.union(
-          v.object({
-            kind: v.literal("change"),
-            index: v.number(),
-            addedAt: v.number(),
-          }),
-          v.object({
-            kind: v.literal("personal"),
-            text: v.string(),
-            addedAt: v.number(),
-          })
-        )
-      )
-    ),
+    noteItems: v.optional(v.array(noteItem)),
     // Anciens formats, convertis en noteItems par notes:migrate
     savedChanges: v.optional(v.array(v.number())),
     notes: v.string(),

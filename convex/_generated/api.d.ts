@@ -9,7 +9,6 @@
  */
 
 import type * as descriptions from "../descriptions.js";
-import type * as migrations from "../migrations.js";
 import type * as notes from "../notes.js";
 import type * as seed from "../seed.js";
 import type * as validators from "../validators.js";
@@ -24,7 +23,6 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   descriptions: typeof descriptions;
-  migrations: typeof migrations;
   notes: typeof notes;
   seed: typeof seed;
   validators: typeof validators;
