@@ -23,8 +23,8 @@ const TIPS = [
 
 export default function PicturePage() {
   const router = useRouter()
-  const pictures = useQuery(api.writings.listPictures)
-  const create = useMutation(api.writings.createPicture)
+  const pictures = useQuery(api.descriptions.listPictures)
+  const create = useMutation(api.descriptions.create)
 
   // Photo tirée au hasard (nombre entre 0 et 1, converti en position)
   const [seed, setSeed] = useState(() => Math.random())
@@ -50,7 +50,7 @@ export default function PicturePage() {
     setSending(true)
     try {
       const id = await create({ slug: picture.slug, original: text })
-      router.push(`/writing/${id}`)
+      router.push(`/picture/${id}`)
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.")
       setSending(false)
@@ -68,7 +68,7 @@ export default function PicturePage() {
             <ArrowLeft className="size-4" /> Home
           </Link>
           <Link
-            href="/writing/history"
+            href="/picture/history"
             className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
           >
             <History className="size-4" /> History

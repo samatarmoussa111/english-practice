@@ -1,18 +1,11 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { useQuery } from "convex/react"
-import {
-  ArrowLeft,
-  ChevronRight,
-  Image as ImageIcon,
-  NotebookPen,
-  PenLine,
-} from "lucide-react"
+import { ArrowLeft, ChevronRight, NotebookPen, PenLine } from "lucide-react"
 
 import { api } from "@/convex/_generated/api"
-import { StatusBadge } from "@/components/writing-status-badge"
+import { StatusBadge } from "@/components/status-badge"
 import { buttonVariants } from "@/components/ui/button"
 import { formatDate } from "@/lib/format"
 
@@ -32,17 +25,12 @@ export default function HistoryPage() {
           <div className="flex flex-col gap-2">
             <h1 className="text-3xl font-semibold tracking-tight">History</h1>
             <p className="text-muted-foreground">
-              All your writings and picture descriptions, with their corrections and your notes.
+              All your writings, their corrections and your notes.
             </p>
           </div>
-          <div className="flex gap-2">
-            <Link href="/writing" className={buttonVariants({ variant: "outline" })}>
-              <PenLine data-icon="inline-start" /> Writing
-            </Link>
-            <Link href="/picture" className={buttonVariants({ variant: "outline" })}>
-              <ImageIcon data-icon="inline-start" /> Picture
-            </Link>
-          </div>
+          <Link href="/writing" className={buttonVariants()}>
+            <PenLine data-icon="inline-start" /> New
+          </Link>
         </div>
       </header>
 
@@ -68,19 +56,6 @@ export default function HistoryPage() {
                 href={`/writing/${w._id}`}
                 className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-muted/50"
               >
-                {w.image ? (
-                  <Image
-                    src={w.image}
-                    alt=""
-                    width={56}
-                    height={40}
-                    className="h-10 w-14 shrink-0 rounded-md object-cover"
-                  />
-                ) : (
-                  <div className="flex h-10 w-14 shrink-0 items-center justify-center rounded-md bg-muted">
-                    <PenLine className="size-4 text-muted-foreground" />
-                  </div>
-                )}
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <p className="truncate font-medium">{w.subject}</p>
                   <p className="flex items-center gap-2 text-sm text-muted-foreground">

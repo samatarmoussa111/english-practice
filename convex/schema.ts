@@ -1,6 +1,8 @@
 import { defineSchema, defineTable } from "convex/server"
 import { v } from "convex/values"
 
+import { descriptionChange, noteItem, status } from "./validators"
+
 export default defineSchema({
   // Un thème = une liste de 20 objets (cuisine, salle de classe…)
   themes: defineTable({
@@ -33,6 +35,21 @@ export default defineSchema({
     image: v.string(),
     imageSource: v.string(),
   }).index("by_slug", ["slug"]),
+
+  // Description de photo (page Describe a picture), séparée des writings
+  descriptions: defineTable({
+    picture: v.object({
+      slug: v.string(),
+      title: v.string(),
+      image: v.string(),
+    }),
+    original: v.string(),
+    status,
+    finalText: v.optional(v.string()),
+    changes: v.optional(v.array(descriptionChange)),
+    correctedAt: v.optional(v.number()),
+    noteItems: v.optional(v.array(noteItem)),
+  }).index("by_status", ["status"]),
 
   // Un writing : texte original (anglais + français), puis la correction
   // faite par Claude dans une conversation, puis les notes de l'utilisateur.
