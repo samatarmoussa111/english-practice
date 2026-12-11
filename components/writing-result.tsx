@@ -47,14 +47,12 @@ const CHANGE_TYPES: Record<
   translation: {
     label: "Translation",
     description: "What you wrote in French, said naturally in English.",
-    className:
-      "bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-200",
+    className: "bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-200",
   },
   mistake: {
     label: "Mistake",
     description: "Spelling and grammar corrections.",
-    className:
-      "bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-200",
+    className: "bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-200",
   },
   natural: {
     label: "More natural",
@@ -102,7 +100,9 @@ export function WritingResult({ id }: { id: string }) {
       {writing === undefined ? (
         <div className="h-96 animate-pulse rounded-xl bg-muted" />
       ) : writing === null ? (
-        <p className="text-muted-foreground">This writing doesn&apos;t exist.</p>
+        <p className="text-muted-foreground">
+          This writing doesn&apos;t exist.
+        </p>
       ) : (
         <Result writing={writing} />
       )}
@@ -166,6 +166,9 @@ function Result({ writing }: { writing: Doc<"writings"> }) {
       <Texts
         original={writing.original}
         finalText={corrected ? writing.finalText : undefined}
+        highlights={changes
+          .filter((c) => c.type === "detail")
+          .map((c) => c.corrected)}
       />
 
       {corrected && (
@@ -201,20 +204,26 @@ const COLLAPSED_HEIGHT = 320
 function Texts({
   original,
   finalText,
+  highlights = [],
 }: {
   original: string
   finalText?: string
+  highlights?: string[]
 }) {
   const [expanded, setExpanded] = useState(false)
   const [overflowing, setOverflowing] = useState<Record<string, boolean>>({})
   const canExpand = Object.values(overflowing).some(Boolean)
   const collapsed = canExpand && !expanded
   const report = (key: string) => (value: boolean) =>
-    setOverflowing((prev) => (prev[key] === value ? prev : { ...prev, [key]: value }))
+    setOverflowing((prev) =>
+      prev[key] === value ? prev : { ...prev, [key]: value }
+    )
 
   return (
     <div className="flex flex-col gap-3">
-      <div className={cn("grid items-start gap-4", finalText && "md:grid-cols-2")}>
+      <div
+        className={cn("grid items-start gap-4", finalText && "md:grid-cols-2")}
+      >
         <TextCard
           title="Your original"
           text={original}
@@ -226,6 +235,7 @@ function Texts({
           <TextCard
             title="Final version"
             text={finalText}
+            highlights={highlights}
             canListen
             collapsed={collapsed}
             onOverflowChange={report("final")}
@@ -246,6 +256,12 @@ function Texts({
           {expanded ? "Show less" : "Show the full texts"}
         </Button>
       )}
+      {finalText && highlights.length > 0 && (
+        <p className="flex items-center gap-2 text-sm text-muted-foreground">
+          <mark className={cn("rounded px-1.5", HIGHLIGHT)}>Highlighted</mark>
+          Details from the picture you didn&apos;t mention.
+        </p>
+      )}
     </div>
   )
 }
@@ -253,6 +269,7 @@ function Texts({
 function TextCard({
   title,
   text,
+  highlights = [],
   muted,
   canListen,
   collapsed,
@@ -260,6 +277,7 @@ function TextCard({
 }: {
   title: string
   text: string
+  highlights?: string[]
   muted?: boolean
   canListen?: boolean
   collapsed: boolean
@@ -312,7 +330,7 @@ function TextCard({
               muted && "text-muted-foreground"
             )}
           >
-            {text}
+            {highlightText(text, highlights)}
           </p>
           {collapsed && (
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-card to-transparent" />
@@ -353,6 +371,33 @@ function ChangeLine({ change }: { change: Change }) {
   )
 }
 
+const HIGHLIGHT =
+  "bg-amber-100 text-amber-950 dark:bg-amber-950 dark:text-amber-100"
+
+// Surligne dans le texte chaque phrase de `phrases` qui s'y trouve
+function highlightText(text: string, phrases: string[]) {
+  const found = phrases
+    .filter((p) => p.trim())
+    .map((p) => ({ p, at: text.indexOf(p) }))
+    .filter(({ at }) => at >= 0)
+    .sort((a, b) => a.at - b.at)
+  if (found.length === 0) return text
+  const parts: React.ReactNode[] = []
+  let pos = 0
+  for (const { p, at } of found) {
+    if (at < pos) continue
+    parts.push(text.slice(pos, at))
+    parts.push(
+      <mark key={at} className={cn("rounded px-0.5", HIGHLIGHT)}>
+        {p}
+      </mark>
+    )
+    pos = at + p.length
+  }
+  parts.push(text.slice(pos))
+  return parts
+}
+
 function Changes({
   changes,
   saved,
@@ -362,7 +407,9 @@ function Changes({
   saved: number[]
   onToggle: (index: number) => void
 }) {
-  if (changes.length === 0) {
+  // Les détails de photo sont surlignés dans la version finale, pas listés ici
+  const listed = changes.filter((c) => c.type !== "detail").length
+  if (listed === 0) {
     return (
       <p className="text-muted-foreground">Nothing to correct. Well done!</p>
     )
@@ -371,61 +418,63 @@ function Changes({
   return (
     <section className="flex flex-col gap-6">
       <h2 className="text-xl font-semibold tracking-tight">
-        What changed ({changes.length})
+        What changed ({listed})
       </h2>
-      {(Object.keys(CHANGE_TYPES) as Change["type"][]).map((type) => {
-        const ofType = changes
-          .map((change, index) => ({ change, index }))
-          .filter(({ change }) => change.type === type)
-        if (ofType.length === 0) return null
-        return (
-          <div key={type} className="flex flex-col gap-3">
-            <div className="flex flex-col gap-1">
-              <h3 className="flex items-center gap-2 font-medium">
-                <TypePill type={type} />
-                <span className="text-sm text-muted-foreground">
-                  {ofType.length}
-                </span>
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                {CHANGE_TYPES[type].description}
-              </p>
+      {(Object.keys(CHANGE_TYPES) as Change["type"][])
+        .filter((type) => type !== "detail")
+        .map((type) => {
+          const ofType = changes
+            .map((change, index) => ({ change, index }))
+            .filter(({ change }) => change.type === type)
+          if (ofType.length === 0) return null
+          return (
+            <div key={type} className="flex flex-col gap-3">
+              <div className="flex flex-col gap-1">
+                <h3 className="flex items-center gap-2 font-medium">
+                  <TypePill type={type} />
+                  <span className="text-sm text-muted-foreground">
+                    {ofType.length}
+                  </span>
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  {CHANGE_TYPES[type].description}
+                </p>
+              </div>
+              <ul className="flex flex-col gap-2">
+                {ofType.map(({ change, index }) => {
+                  const isSaved = saved.includes(index)
+                  return (
+                    <li
+                      key={index}
+                      className="flex flex-col gap-2 rounded-xl p-4 ring-1 ring-foreground/10"
+                    >
+                      <ChangeLine change={change} />
+                      <div className="flex items-end justify-between gap-2">
+                        <p className="text-sm text-muted-foreground">
+                          {change.explanation}
+                        </p>
+                        <Button
+                          variant={isSaved ? "secondary" : "ghost"}
+                          size="xs"
+                          className="shrink-0"
+                          onClick={() => onToggle(index)}
+                          aria-pressed={isSaved}
+                        >
+                          {isSaved ? (
+                            <Check data-icon="inline-start" />
+                          ) : (
+                            <Plus data-icon="inline-start" />
+                          )}
+                          {isSaved ? "In my notes" : "Add to notes"}
+                        </Button>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
             </div>
-            <ul className="flex flex-col gap-2">
-              {ofType.map(({ change, index }) => {
-                const isSaved = saved.includes(index)
-                return (
-                  <li
-                    key={index}
-                    className="flex flex-col gap-2 rounded-xl p-4 ring-1 ring-foreground/10"
-                  >
-                    <ChangeLine change={change} />
-                    <div className="flex items-end justify-between gap-2">
-                      <p className="text-sm text-muted-foreground">
-                        {change.explanation}
-                      </p>
-                      <Button
-                        variant={isSaved ? "secondary" : "ghost"}
-                        size="xs"
-                        className="shrink-0"
-                        onClick={() => onToggle(index)}
-                        aria-pressed={isSaved}
-                      >
-                        {isSaved ? (
-                          <Check data-icon="inline-start" />
-                        ) : (
-                          <Plus data-icon="inline-start" />
-                        )}
-                        {isSaved ? "In my notes" : "Add to notes"}
-                      </Button>
-                    </div>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-        )
-      })}
+          )
+        })}
     </section>
   )
 }
@@ -517,7 +566,10 @@ function Notes({
                   <div className="flex min-w-0 flex-1 flex-col gap-2">
                     <div>
                       <span
-                        className={cn("rounded-md px-2 py-0.5 text-sm", PERSONAL_PILL)}
+                        className={cn(
+                          "rounded-md px-2 py-0.5 text-sm",
+                          PERSONAL_PILL
+                        )}
                       >
                         Personal
                       </span>
@@ -593,7 +645,8 @@ function Notes({
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
-                if (toDelete !== null) removePersonalNote({ id, addedAt: toDelete })
+                if (toDelete !== null)
+                  removePersonalNote({ id, addedAt: toDelete })
                 setToDelete(null)
               }}
             >
