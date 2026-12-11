@@ -81,10 +81,10 @@ function Deck({ words }: { words: Word[] }) {
     setStep(0)
   }
 
-  function speak() {
+  function speak(text: string) {
     if (!("speechSynthesis" in window)) return
     window.speechSynthesis.cancel()
-    const utterance = new SpeechSynthesisUtterance(current.word)
+    const utterance = new SpeechSynthesisUtterance(text)
     utterance.lang = "en-US"
     utterance.rate = 0.9
     const voice = window.speechSynthesis
@@ -118,7 +118,7 @@ function Deck({ words }: { words: Word[] }) {
               <Button
                 variant="outline"
                 size="icon-lg"
-                onClick={speak}
+                onClick={() => speak(current.word)}
                 aria-label={`Pronounce "${current.word}"`}
               >
                 <Volume2 />
@@ -131,17 +131,29 @@ function Deck({ words }: { words: Word[] }) {
           )}
 
           {step >= 2 && (
-            <p className="text-base leading-relaxed">{current.definition}</p>
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-base leading-relaxed">{current.definition}</p>
+              <SpeakButton
+                label="Listen to the definition"
+                onClick={() => speak(current.definition)}
+              />
+            </div>
           )}
 
           {step >= 3 && (
             <ul className="flex flex-col gap-2 border-t pt-4">
-              {current.examples.map((example) => (
+              {current.examples.map((example, i) => (
                 <li
                   key={example}
-                  className="text-base leading-relaxed text-muted-foreground italic"
+                  className="flex items-start justify-between gap-2"
                 >
-                  “{example}”
+                  <span className="text-base leading-relaxed text-muted-foreground italic">
+                    “{example}”
+                  </span>
+                  <SpeakButton
+                    label={`Listen to example ${i + 1}`}
+                    onClick={() => speak(example)}
+                  />
                 </li>
               ))}
             </ul>
@@ -169,5 +181,26 @@ function Deck({ words }: { words: Word[] }) {
         {seen} / {words.length} seen this round
       </p>
     </div>
+  )
+}
+
+function SpeakButton({
+  label,
+  onClick,
+}: {
+  label: string
+  onClick: () => void
+}) {
+  return (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      className="shrink-0 text-muted-foreground"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+    >
+      <Volume2 />
+    </Button>
   )
 }
