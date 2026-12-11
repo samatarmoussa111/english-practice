@@ -1,0 +1,246 @@
+{
+  "slug": "kitchen",
+  "title": "20 things you find in a kitchen",
+  "words": [
+    {
+      "slug": "refrigerator",
+      "word": "refrigerator",
+      "definition": "A large electric box that keeps food and drinks cold.",
+      "examples": [
+        "Can you put the milk back in the refrigerator?",
+        "There's some leftover pizza in the fridge.",
+        "Our refrigerator is full of vegetables after the market."
+      ],
+      "image": "/vocab/kitchen/refrigerator.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1721613877687-c9099b698faa (Unsplash License)"
+    },
+    {
+      "slug": "oven",
+      "word": "oven",
+      "definition": "A box-shaped appliance that heats food inside it, used for baking and roasting.",
+      "examples": [
+        "Preheat the oven to 180 degrees.",
+        "The cake needs forty minutes in the oven.",
+        "Be careful, the oven door is very hot."
+      ],
+      "image": "/vocab/kitchen/oven.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1623114112815-74a4b9fe505d (Unsplash License)"
+    },
+    {
+      "slug": "microwave",
+      "word": "microwave",
+      "definition": "A small electric oven that heats food very quickly.",
+      "examples": [
+        "Just heat up your soup in the microwave.",
+        "Don't put metal in the microwave.",
+        "I made popcorn in the microwave."
+      ],
+      "image": "/vocab/kitchen/microwave.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1585659722983-3a675dabf23d (Unsplash License)"
+    },
+    {
+      "slug": "kettle",
+      "word": "kettle",
+      "definition": "A container with a handle and a spout, used for boiling water.",
+      "examples": [
+        "I'll put the kettle on and make us some tea.",
+        "The kettle is boiling: can you turn it off?",
+        "We bought a new electric kettle because the old one was too slow."
+      ],
+      "image": "/vocab/kitchen/kettle.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1643114786355-ff9e52736eab (Unsplash License)"
+    },
+    {
+      "slug": "toaster",
+      "word": "toaster",
+      "definition": "A small electric machine that makes slices of bread brown and crispy.",
+      "examples": [
+        "Put two slices of bread in the toaster.",
+        "The toaster burned my toast again.",
+        "Toast pops up out of the toaster when it's ready."
+      ],
+      "image": "/vocab/kitchen/toaster.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1613221699807-4940ba9b83f4 (Unsplash License)"
+    },
+    {
+      "slug": "sink",
+      "word": "sink",
+      "definition": "A fixed basin with taps, used for washing dishes and hands.",
+      "examples": [
+        "Leave your dirty plates in the sink.",
+        "The sink is blocked, the water won't go down.",
+        "She washed the vegetables in the sink."
+      ],
+      "image": "/vocab/kitchen/sink.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1609210884848-2d530cfb2a07 (Unsplash License)"
+    },
+    {
+      "slug": "frying-pan",
+      "word": "frying pan",
+      "definition": "A flat, round pan with a long handle, used for frying food.",
+      "examples": [
+        "Heat a little oil in the frying pan.",
+        "He fried two eggs in the frying pan.",
+        "This frying pan is non-stick, so food doesn't stick to it."
+      ],
+      "image": "/vocab/kitchen/frying-pan.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1592156328697-079f6ee0cfa5 (Unsplash License)"
+    },
+    {
+      "slug": "saucepan",
+      "word": "saucepan",
+      "definition": "A deep, round pan with a handle and often a lid, used for boiling and cooking liquids.",
+      "examples": [
+        "Boil the pasta in a large saucepan.",
+        "Put a lid on the saucepan so the water boils faster.",
+        "She warmed the milk in a small saucepan."
+      ],
+      "image": "/vocab/kitchen/saucepan.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1660661713730-94448b2c485d (Unsplash License)"
+    },
+    {
+      "slug": "cutting-board",
+      "word": "cutting board",
+      "definition": "A flat board made of wood or plastic, used to cut food on.",
+      "examples": [
+        "Chop the onions on the cutting board.",
+        "Use a different cutting board for raw meat.",
+        "Can you wash the cutting board, please?"
+      ],
+      "image": "/vocab/kitchen/cutting-board.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1617695615794-a5abcece0f48 (Unsplash License)"
+    },
+    {
+      "slug": "knife",
+      "word": "knife",
+      "definition": "A tool with a sharp blade and a handle, used for cutting.",
+      "examples": [
+        "Be careful, that knife is very sharp.",
+        "Can you pass me a knife to cut the bread?",
+        "Hold the knife in your right hand and the fork in your left."
+      ],
+      "image": "/vocab/kitchen/knife.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1614362705324-8da11fd16754 (Unsplash License)"
+    },
+    {
+      "slug": "fork",
+      "word": "fork",
+      "definition": "A tool with a handle and three or four points, used to pick up and eat food.",
+      "examples": [
+        "I need a fork to eat my salad.",
+        "Kids, put the forks on the table, please.",
+        "He dropped his fork on the floor."
+      ],
+      "image": "/vocab/kitchen/fork.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1569702824812-351205c9cde5 (Unsplash License)"
+    },
+    {
+      "slug": "spoon",
+      "word": "spoon",
+      "definition": "A tool with a small round bowl and a handle, used for eating, stirring and serving.",
+      "examples": [
+        "Eat your soup with a spoon.",
+        "Add two spoons of sugar to your coffee.",
+        "Stir the sauce with a wooden spoon."
+      ],
+      "image": "/vocab/kitchen/spoon.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1619367300933-376d8c5cd5f9 (Unsplash License)"
+    },
+    {
+      "slug": "plate",
+      "word": "plate",
+      "definition": "A flat, usually round dish that you put food on.",
+      "examples": [
+        "Put the plates on the table, dinner is ready.",
+        "He finished everything on his plate.",
+        "Can I have another plate for the cake?"
+      ],
+      "image": "/vocab/kitchen/plate.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1705948730553-3ea0c89ae6fb (Unsplash License)"
+    },
+    {
+      "slug": "bowl",
+      "word": "bowl",
+      "definition": "A round, deep dish used for food like soup, cereal or salad.",
+      "examples": [
+        "I eat a bowl of cereal every morning.",
+        "Pour the soup into the bowls.",
+        "Mix the flour and the eggs in a large bowl."
+      ],
+      "image": "/vocab/kitchen/bowl.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1761830476467-0ff86dbcc75d (Unsplash License)"
+    },
+    {
+      "slug": "mug",
+      "word": "mug",
+      "definition": "A large cup with straight sides and a handle, used for hot drinks.",
+      "examples": [
+        "She drinks her coffee from a big blue mug.",
+        "Would you like a mug of hot chocolate?",
+        "I got a funny mug for my birthday."
+      ],
+      "image": "/vocab/kitchen/mug.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1643946404043-178456b0e3f8 (Unsplash License)"
+    },
+    {
+      "slug": "glass",
+      "word": "glass",
+      "definition": "A container made of glass, without a handle, used for cold drinks.",
+      "examples": [
+        "Can I have a glass of water, please?",
+        "Be careful, you'll break the glass.",
+        "He poured orange juice into two glasses."
+      ],
+      "image": "/vocab/kitchen/glass.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1643114451704-8f44b1d1a681 (Unsplash License)"
+    },
+    {
+      "slug": "whisk",
+      "word": "whisk",
+      "definition": "A tool made of curved wires, used to mix or beat food very quickly.",
+      "examples": [
+        "Beat the eggs with a whisk.",
+        "Use a whisk to make the cream thick.",
+        "Whisk the sugar and butter until smooth."
+      ],
+      "image": "/vocab/kitchen/whisk.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1553558603-707b3cd37f57 (Unsplash License)"
+    },
+    {
+      "slug": "ladle",
+      "word": "ladle",
+      "definition": "A large, deep spoon with a long handle, used for serving soup.",
+      "examples": [
+        "Serve the soup with a ladle.",
+        "She put two ladles of stew on my plate.",
+        "The ladle is hanging next to the stove."
+      ],
+      "image": "/vocab/kitchen/ladle.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1470324161839-ce2bb6fa6bc3 (Unsplash License)"
+    },
+    {
+      "slug": "colander",
+      "word": "colander",
+      "definition": "A bowl with lots of small holes, used to drain water from food.",
+      "examples": [
+        "Drain the pasta in a colander.",
+        "Wash the strawberries in the colander.",
+        "Put the colander in the sink before you pour the water."
+      ],
+      "image": "/vocab/kitchen/colander.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1590759485285-0e5c13ebba50 (Unsplash License)"
+    },
+    {
+      "slug": "oven-mitt",
+      "word": "oven mitt",
+      "definition": "A thick glove used to hold hot dishes and pans.",
+      "examples": [
+        "Use an oven mitt to take the tray out of the oven.",
+        "I burned my hand because I forgot the oven mitt.",
+        "Where are the oven mitts? The pizza is ready."
+      ],
+      "image": "/vocab/kitchen/oven-mitt.jpg",
+      "imageSource": "https://images.unsplash.com/photo-1499889808931-317a0255c0e9 (Unsplash License)"
+    }
+  ]
+}
