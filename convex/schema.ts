@@ -48,6 +48,9 @@ export default defineSchema({
       )
     ),
     correctedAt: v.optional(v.number()),
+    // Corrections ajoutées aux notes (positions dans `changes`, dans l'ordre d'ajout)
+    savedChanges: v.optional(v.array(v.number())),
+    // Notes personnelles libres
     notes: v.string(),
   }).index("by_status", ["status"]),
 })

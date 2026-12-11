@@ -57,7 +57,8 @@ export const list = query({
       _creationTime: w._creationTime,
       subject: w.subject,
       status: w.status,
-      hasNotes: w.notes.trim().length > 0,
+      hasNotes:
+        w.notes.trim().length > 0 || (w.savedChanges?.length ?? 0) > 0,
     }))
   },
 })
@@ -78,6 +79,24 @@ export const updateNotes = mutation({
     const writing = await ctx.db.get(id)
     if (!writing) throw new Error("Writing not found.")
     await ctx.db.patch(id, { notes })
+  },
+})
+
+// Ajoute une correction aux notes, ou la retire si elle y est déjà
+export const toggleSavedChange = mutation({
+  args: { id: v.id("writings"), index: v.number() },
+  handler: async (ctx, { id, index }) => {
+    const writing = await ctx.db.get(id)
+    if (!writing) throw new Error("Writing not found.")
+    if (!writing.changes || index < 0 || index >= writing.changes.length) {
+      throw new Error("Correction not found.")
+    }
+    const saved = writing.savedChanges ?? []
+    await ctx.db.patch(id, {
+      savedChanges: saved.includes(index)
+        ? saved.filter((i) => i !== index)
+        : [...saved, index],
+    })
   },
 })
 

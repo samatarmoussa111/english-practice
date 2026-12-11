@@ -6,10 +6,12 @@ import { useMutation, useQuery } from "convex/react"
 import {
   ArrowLeft,
   ArrowRight,
+  Check,
   Clock,
   NotebookPen,
   Plus,
   Volume2,
+  X,
 } from "lucide-react"
 
 import { api } from "@/convex/_generated/api"
@@ -82,18 +84,17 @@ export function WritingResult({ id }: { id: string }) {
 
 function Result({ writing }: { writing: Doc<"writings"> }) {
   const corrected = writing.status === "corrected"
-  const [notesOpen, setNotesOpen] = useState(writing.notes.trim().length > 0)
+  const changes = writing.changes ?? []
+  const saved = writing.savedChanges ?? []
+  const toggleSaved = useMutation(api.writings.toggleSavedChange)
   const notes = useAutosavedNotes(writing._id, writing.notes)
-  const notesRef = useRef<HTMLTextAreaElement>(null)
+  const [notesOpen, setNotesOpen] = useState(
+    writing.notes.trim().length > 0 || saved.length > 0
+  )
 
-  function addToNotes(change: Change) {
-    const line = `- ${change.original} → ${change.corrected}: ${change.explanation}`
-    notes.change(notes.value.trim() ? `${notes.value.trimEnd()}\n${line}` : line)
-    setNotesOpen(true)
-    // Laisser le temps à la zone de notes d'apparaître avant d'y aller
-    setTimeout(() => {
-      notesRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
-    }, 50)
+  function toggle(index: number) {
+    if (!saved.includes(index)) setNotesOpen(true)
+    toggleSaved({ id: writing._id, index })
   }
 
   return (
@@ -127,13 +128,18 @@ function Result({ writing }: { writing: Doc<"writings"> }) {
         )}
       </div>
 
-      {corrected && writing.changes && (
-        <Changes changes={writing.changes} onAddToNotes={addToNotes} />
+      {corrected && (
+        <Changes changes={changes} saved={saved} onToggle={toggle} />
       )}
 
       {corrected &&
         (notesOpen ? (
-          <Notes notes={notes} textareaRef={notesRef} />
+          <Notes
+            changes={changes}
+            saved={saved}
+            onRemove={toggle}
+            notes={notes}
+          />
         ) : (
           <Button
             size="lg"
@@ -190,18 +196,39 @@ function TextCard({
   )
 }
 
+function TypePill({ type }: { type: Change["type"] }) {
+  const info = CHANGE_TYPES[type]
+  return (
+    <span className={cn("rounded-md px-2 py-0.5 text-sm", info.className)}>
+      {info.label}
+    </span>
+  )
+}
+
+function ChangeLine({ change }: { change: Change }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base">
+      <span className="text-muted-foreground line-through decoration-1">
+        {change.original}
+      </span>
+      <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
+      <span className="font-medium">{change.corrected}</span>
+    </div>
+  )
+}
+
 function Changes({
   changes,
-  onAddToNotes,
+  saved,
+  onToggle,
 }: {
   changes: Change[]
-  onAddToNotes: (change: Change) => void
+  saved: number[]
+  onToggle: (index: number) => void
 }) {
   if (changes.length === 0) {
     return (
-      <p className="text-muted-foreground">
-        Nothing to correct. Well done!
-      </p>
+      <p className="text-muted-foreground">Nothing to correct. Well done!</p>
     )
   }
 
@@ -211,53 +238,54 @@ function Changes({
         What changed ({changes.length})
       </h2>
       {(Object.keys(CHANGE_TYPES) as Change["type"][]).map((type) => {
-        const ofType = changes.filter((c) => c.type === type)
+        const ofType = changes
+          .map((change, index) => ({ change, index }))
+          .filter(({ change }) => change.type === type)
         if (ofType.length === 0) return null
-        const info = CHANGE_TYPES[type]
         return (
           <div key={type} className="flex flex-col gap-3">
             <div className="flex flex-col gap-1">
               <h3 className="flex items-center gap-2 font-medium">
-                <span
-                  className={cn("rounded-md px-2 py-0.5 text-sm", info.className)}
-                >
-                  {info.label}
-                </span>
+                <TypePill type={type} />
                 <span className="text-sm text-muted-foreground">
                   {ofType.length}
                 </span>
               </h3>
-              <p className="text-sm text-muted-foreground">{info.description}</p>
+              <p className="text-sm text-muted-foreground">
+                {CHANGE_TYPES[type].description}
+              </p>
             </div>
             <ul className="flex flex-col gap-2">
-              {ofType.map((change, i) => (
-                <li
-                  key={i}
-                  className="flex flex-col gap-2 rounded-xl p-4 ring-1 ring-foreground/10"
-                >
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base">
-                    <span className="text-muted-foreground line-through decoration-1">
-                      {change.original}
-                    </span>
-                    <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
-                    <span className="font-medium">{change.corrected}</span>
-                  </div>
-                  <div className="flex items-end justify-between gap-2">
-                    <p className="text-sm text-muted-foreground">
-                      {change.explanation}
-                    </p>
-                    <Button
-                      variant="ghost"
-                      size="xs"
-                      className="shrink-0"
-                      onClick={() => onAddToNotes(change)}
-                    >
-                      <Plus data-icon="inline-start" />
-                      Add to notes
-                    </Button>
-                  </div>
-                </li>
-              ))}
+              {ofType.map(({ change, index }) => {
+                const isSaved = saved.includes(index)
+                return (
+                  <li
+                    key={index}
+                    className="flex flex-col gap-2 rounded-xl p-4 ring-1 ring-foreground/10"
+                  >
+                    <ChangeLine change={change} />
+                    <div className="flex items-end justify-between gap-2">
+                      <p className="text-sm text-muted-foreground">
+                        {change.explanation}
+                      </p>
+                      <Button
+                        variant={isSaved ? "secondary" : "ghost"}
+                        size="xs"
+                        className="shrink-0"
+                        onClick={() => onToggle(index)}
+                        aria-pressed={isSaved}
+                      >
+                        {isSaved ? (
+                          <Check data-icon="inline-start" />
+                        ) : (
+                          <Plus data-icon="inline-start" />
+                        )}
+                        {isSaved ? "In my notes" : "Add to notes"}
+                      </Button>
+                    </div>
+                  </li>
+                )
+              })}
             </ul>
           </div>
         )
@@ -266,7 +294,7 @@ function Changes({
   )
 }
 
-// Notes enregistrées automatiquement, 800 ms après la dernière modification
+// Notes personnelles enregistrées automatiquement, 800 ms après la dernière frappe
 function useAutosavedNotes(id: Id<"writings">, initial: string) {
   const updateNotes = useMutation(api.writings.updateNotes)
   const [value, setValue] = useState(initial)
@@ -290,40 +318,97 @@ function useAutosavedNotes(id: Id<"writings">, initial: string) {
 }
 
 function Notes({
+  changes,
+  saved,
+  onRemove,
   notes,
-  textareaRef,
 }: {
+  changes: Change[]
+  saved: number[]
+  onRemove: (index: number) => void
   notes: ReturnType<typeof useAutosavedNotes>
-  textareaRef: React.RefObject<HTMLTextAreaElement | null>
 }) {
+  const savedChanges = saved
+    .filter((index) => changes[index])
+    .map((index) => ({ index, change: changes[index] }))
+
   return (
-    <section className="flex flex-col gap-2">
-      <div className="flex items-center justify-between">
-        <Label htmlFor="notes" className="text-xl font-semibold tracking-tight">
-          My notes
-        </Label>
-        <span
-          className={cn(
-            "text-sm text-muted-foreground",
-            notes.status === "error" && "text-destructive"
-          )}
-          aria-live="polite"
-        >
-          {notes.status === "saving"
-            ? "Saving…"
-            : notes.status === "error"
-              ? "Not saved. Check your connection."
-              : "Saved"}
-        </span>
+    <section className="flex flex-col gap-6 rounded-2xl bg-muted/40 p-4 ring-1 ring-foreground/10 sm:p-6">
+      <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+        <NotebookPen className="size-5" /> My notes
+      </h2>
+
+      <div className="flex flex-col gap-3">
+        <h3 className="font-medium">
+          Corrections to remember{" "}
+          <span className="text-sm font-normal text-muted-foreground">
+            {savedChanges.length}
+          </span>
+        </h3>
+        {savedChanges.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            Click &ldquo;Add to notes&rdquo; on a correction above to keep it
+            here.
+          </p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {savedChanges.map(({ index, change }) => (
+              <li
+                key={index}
+                className="flex items-start gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10"
+              >
+                <div className="flex min-w-0 flex-1 flex-col gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <TypePill type={change.type} />
+                  </div>
+                  <ChangeLine change={change} />
+                  <p className="text-sm text-muted-foreground">
+                    {change.explanation}
+                  </p>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  className="shrink-0 text-muted-foreground"
+                  onClick={() => onRemove(index)}
+                  aria-label={`Remove "${change.corrected}" from my notes`}
+                  title="Remove from my notes"
+                >
+                  <X />
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-      <Textarea
-        id="notes"
-        ref={textareaRef}
-        value={notes.value}
-        onChange={(e) => notes.change(e.target.value)}
-        placeholder="Write down the mistakes you want to remember…"
-        className="min-h-48 text-base leading-relaxed"
-      />
+
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between">
+          <Label htmlFor="notes" className="font-medium">
+            Personal notes
+          </Label>
+          <span
+            className={cn(
+              "text-sm text-muted-foreground",
+              notes.status === "error" && "text-destructive"
+            )}
+            aria-live="polite"
+          >
+            {notes.status === "saving"
+              ? "Saving…"
+              : notes.status === "error"
+                ? "Not saved. Check your connection."
+                : "Saved"}
+          </span>
+        </div>
+        <Textarea
+          id="notes"
+          value={notes.value}
+          onChange={(e) => notes.change(e.target.value)}
+          placeholder="Anything else you want to remember…"
+          className="min-h-32 bg-card text-base leading-relaxed"
+        />
+      </div>
     </section>
   )
 }
