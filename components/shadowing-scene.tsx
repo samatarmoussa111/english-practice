@@ -23,13 +23,16 @@ import { api } from "@/convex/_generated/api"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { compareWords, type WordResult } from "@/lib/compare"
-import { speak } from "@/lib/speech"
+import { speak, type Voice } from "@/lib/speech"
 import { useRecorder } from "@/lib/use-recorder"
 import { cn } from "@/lib/utils"
 
 type SceneData = NonNullable<FunctionReturnType<typeof api.shadowing.getScene>>
 type Line = Extract<SceneData["dialogue"][number], { type: "line" }>
 type Kind = SceneData["takeaway"][number]["kind"]
+function say(text: string, rate: number, v: Voice) {
+  return speak(text, rate, v)
+}
 
 const STEPS = [
   { id: "dialogue", label: "Dialogue" },
@@ -105,7 +108,13 @@ function Scene({ scene }: { scene: SceneData }) {
   const lines = scene.dialogue.filter((d): d is Line => d.type === "line")
   // Une voix différente pour chaque personnage
   const speakers = [...new Set(lines.map((l) => l.speaker))]
-  const voiceOf = (speaker: string) => speakers.indexOf(speaker)
+  // Chaque personnage garde sa voix d'une scène à l'autre
+  const voiceOf = (speaker: string): Voice => {
+    const c = scene.characters.find((ch) => ch.name === speaker)
+    return c
+      ? { gender: c.gender, index: c.voice, pitch: c.pitch }
+      : { index: speakers.indexOf(speaker) }
+  }
   const stepIndex = STEPS.findIndex((s) => s.id === step)
 
   function goTo(s: Step) {
@@ -119,6 +128,12 @@ function Scene({ scene }: { scene: SceneData }) {
       <header className="flex flex-col gap-3">
         <h1 className="text-3xl font-semibold tracking-tight">{scene.title}</h1>
         <p className="leading-relaxed text-muted-foreground">{scene.scene}</p>
+        {scene.characters.length > 0 && (
+          <p className="text-sm text-muted-foreground">
+            <span className="font-medium text-foreground">In this scene: </span>
+            {scene.characters.map((c) => c.name).join(", ")}
+          </p>
+        )}
       </header>
 
       <nav className="flex gap-1 overflow-x-auto rounded-xl bg-muted p-1">
@@ -177,7 +192,7 @@ function Dialogue({
   voiceOf,
 }: {
   scene: SceneData
-  voiceOf: (speaker: string) => number
+  voiceOf: (speaker: string) => Voice
 }) {
   const [playing, setPlaying] = useState<number | null>(null)
   const stopRef = useRef(false)
@@ -191,7 +206,7 @@ function Dialogue({
       if (d.type !== "line") continue
       if (stopRef.current) break
       setPlaying(i)
-      await speak(d.text, 0.9, voiceOf(d.speaker))
+      await say(d.text, 0.9, voiceOf(d.speaker))
     }
     setPlaying(null)
   }
@@ -200,7 +215,7 @@ function Dialogue({
     stopRef.current = true
     window.speechSynthesis?.cancel()
     setPlaying(i)
-    await speak(line.text, 0.9, voiceOf(line.speaker))
+    await say(line.text, 0.9, voiceOf(line.speaker))
     setPlaying((p) => (p === i ? null : p))
   }
 
@@ -265,13 +280,13 @@ function AnotherWay({
   voiceOf,
 }: {
   lines: Line[]
-  voiceOf: (speaker: string) => number
+  voiceOf: (speaker: string) => Voice
 }) {
   useEffect(() => () => window.speechSynthesis?.cancel(), [])
 
-  function say(text: string, speaker: string) {
+  function sayAs(text: string, speaker: string) {
     window.speechSynthesis?.cancel()
-    speak(text, 0.9, voiceOf(speaker))
+    say(text, 0.9, voiceOf(speaker))
   }
 
   return (
@@ -292,7 +307,7 @@ function AnotherWay({
                   {line.text}
                 </p>
               </div>
-              <SpeakButton onClick={() => say(line.text, line.speaker)} />
+              <SpeakButton onClick={() => sayAs(line.text, line.speaker)} />
             </div>
             <ul className="flex flex-col gap-1 border-l-2 border-primary/30 pl-3">
               {line.alternatives.map((alt) => (
@@ -300,7 +315,7 @@ function AnotherWay({
                   <span lang="en" className="flex-1">
                     {alt}
                   </span>
-                  <SpeakButton onClick={() => say(alt, line.speaker)} />
+                  <SpeakButton onClick={() => sayAs(alt, line.speaker)} />
                 </li>
               ))}
             </ul>
@@ -373,7 +388,7 @@ function Shadowing({
 }: {
   scene: SceneData
   lines: Line[]
-  voiceOf: (speaker: string) => number
+  voiceOf: (speaker: string) => Voice
 }) {
   const markDone = useMutation(api.shadowing.markDone)
   const toggleHard = useMutation(api.shadowing.toggleHard)
@@ -462,27 +477,28 @@ function LineCard({
   onToggleHide,
 }: {
   line: Line
-  voice: number
+  voice: Voice
   hideText: boolean
   onToggleHide: () => void
 }) {
   const recorder = useRecorder()
   const [playing, setPlaying] = useState<"normal" | "slow" | null>(null)
+  const { gender, index: voiceNumber, pitch } = voice
 
   // Lire la réplique dès qu'elle s'affiche
   useEffect(() => {
-    speak(line.text, 0.9, voice)
+    say(line.text, 0.9, { gender, index: voiceNumber, pitch })
     return () => window.speechSynthesis?.cancel()
-  }, [line.text, voice])
+  }, [line.text, gender, voiceNumber, pitch])
 
   async function listen(rate: number, kind: "normal" | "slow") {
     setPlaying(kind)
-    await speak(line.text, rate, voice)
+    await say(line.text, rate, voice)
     setPlaying(null)
   }
 
   async function compare() {
-    await speak(line.text, 0.9, voice)
+    await say(line.text, 0.9, voice)
     recorder.play()
   }
 

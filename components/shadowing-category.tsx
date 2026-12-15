@@ -2,9 +2,16 @@
 
 import Link from "next/link"
 import { useQuery } from "convex/react"
-import { ArrowLeft, CheckCircle2, ChevronRight, Flag } from "lucide-react"
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ChevronRight,
+  Flag,
+  Volume2,
+} from "lucide-react"
 
 import { api } from "@/convex/_generated/api"
+import { speak } from "@/lib/speech"
 
 export function ShadowingCategory({ slug }: { slug: string }) {
   const category = useQuery(api.shadowing.getCategory, { slug })
@@ -33,6 +40,39 @@ export function ShadowingCategory({ slug }: { slug: string }) {
             <p className="text-muted-foreground">{category.description}</p>
           </header>
 
+          {category.characters.length > 0 && (
+            <section className="flex flex-col gap-3">
+              <h2 className="text-lg font-semibold">Meet the characters</h2>
+              <ul className="grid gap-2 sm:grid-cols-2">
+                {category.characters.map((c) => (
+                  <li key={c.name}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        speak(`Hi, I'm ${c.name}.`, 0.9, {
+                          gender: c.gender,
+                          index: c.voice,
+                          pitch: c.pitch,
+                        })
+                      }
+                      className="flex h-full w-full flex-col gap-1 rounded-xl p-3 text-left ring-1 ring-foreground/10 transition-colors hover:bg-muted/50"
+                    >
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="font-medium">{c.name}</span>
+                        <Volume2 className="size-4 text-muted-foreground" />
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        {c.role}
+                      </span>
+                      <span className="text-sm">{c.description}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <h2 className="-mb-4 text-lg font-semibold">Scenes</h2>
           <ol className="flex flex-col divide-y rounded-xl ring-1 ring-foreground/10">
             {category.scenes.map((l, i) => (
               <li key={l.slug}>

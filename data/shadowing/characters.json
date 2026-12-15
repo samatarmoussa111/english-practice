@@ -1,0 +1,159 @@
+[
+  {
+    "name": "Max",
+    "role": "The hero, 12, in sixth grade",
+    "description": "Lazy but full of \"genius\" plans that always backfire. Never technically lies.",
+    "categories": [
+      "at-home",
+      "at-school"
+    ],
+    "voice": 0,
+    "pitch": 1.25,
+    "gender": "male"
+  },
+  {
+    "name": "Owen",
+    "role": "Max's best friend",
+    "description": "Sweet, naive and always up for anything. Still a bit of a little kid.",
+    "categories": [
+      "at-home",
+      "at-school"
+    ],
+    "voice": 1,
+    "pitch": 1.4,
+    "gender": "male"
+  },
+  {
+    "name": "Jake",
+    "role": "Max's big brother, 16",
+    "description": "Plays drums in a terrible band, sleeps till noon and loves making Max's life harder.",
+    "categories": [
+      "at-home"
+    ],
+    "voice": 2,
+    "pitch": 0.85,
+    "gender": "male"
+  },
+  {
+    "name": "Lily",
+    "role": "Max's little sister, 4",
+    "description": "The baby of the family. Gets away with everything and tells on everyone.",
+    "categories": [
+      "at-home"
+    ],
+    "voice": 0,
+    "pitch": 1.7,
+    "gender": "female"
+  },
+  {
+    "name": "Mom",
+    "role": "Karen Miller",
+    "description": "Full of great ideas about family time that nobody else is excited about.",
+    "categories": [
+      "at-home",
+      "at-school"
+    ],
+    "voice": 1,
+    "pitch": 1.05,
+    "gender": "female"
+  },
+  {
+    "name": "Dad",
+    "role": "Steve Miller",
+    "description": "Calm, loves history and hates a messy house.",
+    "categories": [
+      "at-home"
+    ],
+    "voice": 3,
+    "pitch": 0.8,
+    "gender": "male"
+  },
+  {
+    "name": "Ms. Carter",
+    "role": "English teacher, Max's homeroom teacher",
+    "description": "Warm but firm. Sees through Max's excuses.",
+    "categories": [
+      "at-school"
+    ],
+    "voice": 2,
+    "pitch": 1.0,
+    "gender": "female"
+  },
+  {
+    "name": "Mr. Davis",
+    "role": "History teacher",
+    "description": "Dry sense of humor. Has heard every excuse there is.",
+    "categories": [
+      "at-school"
+    ],
+    "voice": 4,
+    "pitch": 0.9,
+    "gender": "male"
+  },
+  {
+    "name": "Coach Riley",
+    "role": "PE teacher",
+    "description": "Loud, energetic and always yelling \"Hustle!\".",
+    "categories": [
+      "at-school"
+    ],
+    "voice": 5,
+    "pitch": 0.95,
+    "gender": "male"
+  },
+  {
+    "name": "Principal Grant",
+    "role": "The principal",
+    "description": "Very serious. Uses big words when he's disappointed.",
+    "categories": [
+      "at-school"
+    ],
+    "voice": 6,
+    "pitch": 0.8,
+    "gender": "male"
+  },
+  {
+    "name": "Mrs. Brooks",
+    "role": "School secretary",
+    "description": "Runs the front office. Calm, a little tired, calls everyone \"honey\".",
+    "categories": [
+      "at-school"
+    ],
+    "voice": 3,
+    "pitch": 1.1,
+    "gender": "female"
+  },
+  {
+    "name": "Nurse Kim",
+    "role": "School nurse",
+    "description": "Kind, but can tell a fake fever from a real one.",
+    "categories": [
+      "at-school"
+    ],
+    "voice": 4,
+    "pitch": 1.05,
+    "gender": "female"
+  },
+  {
+    "name": "Maya",
+    "role": "Max's classmate",
+    "description": "Smart, competitive and always first to raise her hand.",
+    "categories": [
+      "at-school"
+    ],
+    "voice": 5,
+    "pitch": 1.3,
+    "gender": "female"
+  },
+  {
+    "name": "Tyler",
+    "role": "Max's classmate",
+    "description": "The class tough guy. Likes to give Max and Owen a hard time.",
+    "categories": [
+      "at-school"
+    ],
+    "voice": 7,
+    "pitch": 0.95,
+    "gender": "male"
+  }
+]

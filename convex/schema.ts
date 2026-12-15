@@ -84,6 +84,20 @@ export default defineSchema({
     title: v.string(),
     description: v.string(),
     order: v.number(),
+    // Les personnages qui reviennent dans les scènes de la catégorie ;
+    // chacun garde toujours la même voix (voice = numéro, pitch = hauteur)
+    characters: v.optional(
+      v.array(
+        v.object({
+          name: v.string(),
+          role: v.string(),
+          description: v.string(),
+          gender: v.optional(v.union(v.literal("male"), v.literal("female"))),
+          voice: v.number(),
+          pitch: v.number(),
+        })
+      )
+    ),
   }).index("by_slug", ["slug"]),
 
   // Shadowing en scènes : situation → dialogue → autres façons de le dire →

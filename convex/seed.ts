@@ -4,8 +4,11 @@ import subjects from "../data/writing/subjects.json"
 import pictures from "../data/pictures/pictures.json"
 import atHome from "../data/shadowing/at-home.json"
 import atSchool from "../data/shadowing/at-school.json"
+import characters from "../data/shadowing/characters.json"
 
 // Catégories de shadowing. Ajouter une catégorie ici.
+// Les personnages (data/shadowing/characters.json) disent dans quelles
+// catégories ils apparaissent.
 const SHADOWING = [atHome, atSchool]
 
 // Source des données : les fichiers de data/vocab/. Ajouter un thème ici.
@@ -82,6 +85,16 @@ export const run = internalMutation({
         title: c.title,
         description: c.description,
         order: c.order,
+        characters: characters
+          .filter((ch) => ch.categories.includes(c.slug))
+          .map((ch) => ({
+            name: ch.name,
+            role: ch.role,
+            description: ch.description,
+            gender: ch.gender as "male" | "female",
+            voice: ch.voice,
+            pitch: ch.pitch,
+          })),
       }
       const old = await ctx.db
         .query("shadowCategories")

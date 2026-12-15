@@ -1,265 +1,293 @@
 {
   "slug": "at-home",
   "title": "At home",
-  "description": "Everyday scenes at home with family and roommates.",
+  "description": "Life with the Miller family: Max, his big brother Jake, little Lily, Mom and Dad.",
   "order": 0,
   "scenes": [
     {
-      "slug": "running-late",
-      "title": "Running late",
-      "scene": "It's 7:45 on a weekday morning. Jess and her husband Mark are trying to get out the door, and everything is going wrong: the keys are missing, the coffee's gone, and their daughter's lunch isn't ready.",
+      "slug": "first-day-morning",
+      "title": "The first-day-of-school morning",
+      "scene": "It's 7:40 on the first day of school. Mom wants a nice family photo before the kids leave, but Max can't find his other sneaker, Jake is still in bed, and the bus comes in ten minutes.",
       "dialogue": [
         {
           "type": "line",
-          "speaker": "Jess",
-          "text": "Babe, have you seen my keys? I can't find them anywhere.",
+          "speaker": "Mom",
+          "text": "Max, the bus is gonna be here in ten minutes. Why are you only wearing one shoe?",
           "alternatives": [
-            "Do you know where my keys are? I've looked everywhere.",
-            "Have you seen my keys? They're not where I left them."
+            "Max, the bus comes in ten minutes. Where's your other shoe?",
+            "Honey, ten minutes. Why do you have one shoe on?"
           ]
         },
         {
           "type": "line",
-          "speaker": "Mark",
-          "text": "Did you check your coat pocket?",
+          "speaker": "Max",
+          "text": "Because I can't find the other one. Somebody must have moved it.",
           "alternatives": [
-            "Are they in your jacket?",
-            "Did you look in your coat?"
+            "Someone moved my other sneaker.",
+            "It's not where I left it. Somebody took it."
           ]
         },
         {
           "type": "line",
-          "speaker": "Jess",
-          "text": "Yes! Twice. Ugh, I'm gonna be late again.",
+          "speaker": "Mom",
+          "text": "Nobody moved it. Did you check under your bed?",
           "alternatives": [
-            "I already did. I'm going to be so late.",
-            "Yeah, I checked. This is the third time I've been late this month."
+            "Have you looked under your bed?",
+            "I bet it's under your bed."
           ]
         },
         {
           "type": "line",
-          "speaker": "Mark",
-          "text": "Okay, relax. I'll look in the car. Did you make Emma's lunch?",
+          "speaker": "Max",
+          "text": "Yes. Twice. I bet Lily hid it.",
           "alternatives": [
-            "Calm down, I'll go check the car. Is Emma's lunch ready?",
-            "Don't stress. I'll look in the car. Did you pack Emma's lunch?"
+            "I already looked. It was probably Lily.",
+            "Twice. This has Lily written all over it."
           ]
         },
         {
           "type": "line",
-          "speaker": "Jess",
-          "text": "Not yet. And we're out of coffee, by the way.",
+          "speaker": "Lily",
+          "text": "I did not! It's in the dog's bed.",
           "alternatives": [
-            "No. Oh, and there's no coffee left.",
-            "Not yet. Also, we ran out of coffee."
-          ]
-        },
-        {
-          "type": "line",
-          "speaker": "Mark",
-          "text": "Seriously? Okay, I'll grab some on the way home.",
-          "alternatives": [
-            "You're kidding. I'll pick some up after work.",
-            "Great. I'll stop and get some later."
+            "Nuh-uh! The dog has it.",
+            "Not me! Buster took it."
           ]
         },
         {
           "type": "action",
-          "text": "Mark comes back in from the garage."
+          "text": "Max pulls a chewed-up sneaker out of the dog's bed."
         },
         {
           "type": "line",
-          "speaker": "Mark",
-          "text": "Found them! They were in the ignition.",
+          "speaker": "Max",
+          "text": "Great. It's all slobbery now.",
           "alternatives": [
-            "Got them! You left them in the car.",
-            "They were in the car the whole time."
+            "Gross. It's covered in dog drool.",
+            "Perfect. Now it's soaking wet."
           ]
         },
         {
           "type": "line",
-          "speaker": "Jess",
-          "text": "Oh my gosh, you're a lifesaver.",
+          "speaker": "Mom",
+          "text": "You'll live. Now, everybody, line up by the door. I want a picture.",
           "alternatives": [
-            "Thank God. You just saved my morning.",
-            "You're the best, seriously."
+            "It's fine. Okay, everyone by the door for a photo.",
+            "You'll survive. Quick, one picture by the front door."
           ]
         },
         {
           "type": "line",
-          "speaker": "Mark",
-          "text": "Go, go. I'll take care of Emma's lunch and drop her off.",
+          "speaker": "Max",
+          "text": "Mom, seriously? We do this every year.",
           "alternatives": [
-            "Just go. I've got Emma covered.",
-            "Get going. I'll handle Emma and take her to school."
+            "Do we really have to? It's the same picture every year.",
+            "Come on, Mom. Every single year?"
           ]
         },
         {
           "type": "line",
-          "speaker": "Jess",
-          "text": "Are you sure? Thank you! Love you!",
+          "speaker": "Mom",
+          "text": "And we're gonna keep doing it. Where's your brother?",
           "alternatives": [
-            "You don't mind? Thanks, love you!",
-            "Really? You're amazing. See you tonight!"
+            "Yes, and that's not changing. Where's Jake?",
+            "It's a tradition. Now where's Jake?"
+          ]
+        },
+        {
+          "type": "line",
+          "speaker": "Dad",
+          "text": "Still asleep. His first class doesn't start till ten.",
+          "alternatives": [
+            "He's still in bed. He doesn't have class until ten.",
+            "Out cold. He doesn't need to be there till ten."
+          ]
+        },
+        {
+          "type": "line",
+          "speaker": "Mom",
+          "text": "Fine, he'll just have to miss out. Okay, say cheese!",
+          "alternatives": [
+            "Then he's not in it. Everybody smile!",
+            "His loss. Ready? Big smiles!"
+          ]
+        },
+        {
+          "type": "action",
+          "text": "The bus honks outside."
+        },
+        {
+          "type": "line",
+          "speaker": "Max",
+          "text": "That's my bus! Gotta go!",
+          "alternatives": [
+            "Bus is here! Bye!",
+            "Gotta run!"
           ]
         }
       ],
       "takeaway": [
         {
           "kind": "object",
-          "text": "the ignition",
-          "explanation": "The place in a car where you put the key to start it.",
-          "example": "They were in the ignition."
+          "text": "sneakers",
+          "explanation": "The American word for sports shoes (\"trainers\" in British English).",
+          "example": "Max can't find his other sneaker."
+        },
+        {
+          "kind": "adjective",
+          "text": "slobbery",
+          "explanation": "Wet with an animal's or a baby's saliva.",
+          "example": "It's all slobbery now."
+        },
+        {
+          "kind": "adjective",
+          "text": "chewed-up",
+          "explanation": "Damaged by being bitten again and again.",
+          "example": "Max pulls a chewed-up sneaker out of the dog's bed."
         },
         {
           "kind": "expression",
-          "text": "get out the door",
-          "explanation": "Manage to leave the house, especially when you're in a hurry.",
-          "example": "They're trying to get out the door."
+          "text": "You'll live.",
+          "explanation": "A funny, slightly unsympathetic way to say \"it's not a big deal\".",
+          "example": "You'll live."
+        },
+        {
+          "kind": "expression",
+          "text": "have something written all over it",
+          "explanation": "Clearly look like the work of a particular person.",
+          "example": "This has Lily written all over it."
         },
         {
           "kind": "phrasal",
-          "text": "run out of / be out of",
-          "explanation": "\"We ran out of coffee\" = we used it all. \"We're out of coffee\" = there's none now.",
-          "example": "We're out of coffee, by the way."
-        },
-        {
-          "kind": "expression",
-          "text": "grab (something)",
-          "explanation": "Casual for get or buy quickly.",
-          "example": "I'll grab some on the way home."
+          "text": "line up",
+          "explanation": "Stand in a line, one next to or behind the other.",
+          "example": "Everybody, line up by the door."
         },
         {
           "kind": "phrasal",
-          "text": "drop off",
-          "explanation": "Take someone somewhere and leave them there.",
-          "example": "I'll take care of Emma's lunch and drop her off."
+          "text": "miss out",
+          "explanation": "Lose the chance to enjoy something.",
+          "example": "He'll just have to miss out."
         },
         {
           "kind": "expression",
-          "text": "You're a lifesaver.",
-          "explanation": "Thanks someone who helped you a lot at exactly the right moment.",
-          "example": "Oh my gosh, you're a lifesaver."
+          "text": "out cold",
+          "explanation": "Completely asleep (or unconscious).",
+          "example": "Out cold."
         },
         {
           "kind": "expression",
-          "text": "I've got … covered",
-          "explanation": "I'll take care of it, don't worry.",
-          "example": "Just go. I've got Emma covered."
+          "text": "His loss.",
+          "explanation": "Too bad for him, it's his problem if he misses something good.",
+          "example": "His loss. Ready? Big smiles!"
         },
         {
           "kind": "grammar",
-          "text": "Have you seen my keys?",
-          "explanation": "Present perfect: you care about the result now (where they are), not when you saw them.",
-          "example": "Have you seen my keys?"
+          "text": "must have + past participle",
+          "explanation": "Used to make a logical guess about the past.",
+          "example": "Somebody must have moved it."
         },
         {
           "kind": "grammar",
-          "text": "gonna",
-          "explanation": "The spoken form of \"going to\". Natural in speech, but write \"going to\".",
-          "example": "I'm gonna be late again."
-        },
-        {
-          "kind": "grammar",
-          "text": "the third time I've been…",
-          "explanation": "After \"It's / This is the first, second, third time\", use the present perfect.",
-          "example": "This is the third time I've been late this month."
+          "text": "till / until",
+          "explanation": "\"Till\" is the spoken, informal form of \"until\". \"Not … till ten\" = only starting at ten.",
+          "example": "His first class doesn't start till ten."
         }
       ]
     },
     {
       "slug": "whose-turn",
       "title": "Whose turn is it?",
-      "scene": "Alex and Jordan are roommates. Alex comes home to a sink full of dirty dishes and a trash can that's overflowing — again.",
+      "scene": "Dad comes home to a sink full of dirty dishes and an overflowing trash can. He calls Max and Jake into the kitchen. Both of them swear it was the other one's turn.",
       "dialogue": [
         {
           "type": "line",
-          "speaker": "Alex",
-          "text": "Hey, whose turn was it to do the dishes?",
+          "speaker": "Dad",
+          "text": "Guys, get in here. Whose turn was it to do the dishes?",
           "alternatives": [
-            "Who was supposed to do the dishes today?",
-            "Wait, wasn't it your turn to do the dishes?"
+            "Boys! Kitchen. Who was supposed to do the dishes?",
+            "Can you two come here? Whose night was it for the dishes?"
           ]
         },
         {
           "type": "line",
-          "speaker": "Jordan",
-          "text": "Um… mine, I think. Sorry, I totally forgot.",
+          "speaker": "Max",
+          "text": "Jake's. I did them yesterday.",
           "alternatives": [
-            "Oh, that's on me. Sorry, it slipped my mind.",
-            "Yeah, that was me. My bad."
+            "It was Jake. I did them last night.",
+            "Not mine. I did them yesterday."
           ]
         },
         {
           "type": "line",
-          "speaker": "Alex",
-          "text": "That's the third time this week, man.",
+          "speaker": "Jake",
+          "text": "Nice try. You \"did\" them by leaving them to soak all night.",
           "alternatives": [
-            "Dude, that's like the third time this week.",
-            "This keeps happening."
+            "Yeah, right. You just left them in the sink to soak.",
+            "Come on. Letting them soak isn't doing the dishes."
           ]
         },
         {
           "type": "line",
-          "speaker": "Jordan",
-          "text": "I know, I know. I've been swamped with work.",
+          "speaker": "Max",
+          "text": "Soaking is part of the process.",
           "alternatives": [
-            "I know. Work's been crazy lately.",
-            "Sorry, I've had so much going on."
+            "That's literally how you wash dishes.",
+            "Soaking counts!"
           ]
         },
         {
           "type": "line",
-          "speaker": "Alex",
-          "text": "I get it, but the sink's full and the trash is overflowing.",
+          "speaker": "Dad",
+          "text": "I don't care whose turn it was. I want this kitchen spotless in twenty minutes.",
           "alternatives": [
-            "I get it, but the kitchen's kind of a mess right now.",
-            "Sure, but there's no room in the sink, and the trash is spilling over."
+            "I don't care who it was. Just get the kitchen clean, now.",
+            "Doesn't matter. I want this place clean in twenty minutes."
           ]
         },
         {
           "type": "line",
-          "speaker": "Jordan",
-          "text": "Okay, I'll take care of it right now.",
+          "speaker": "Jake",
+          "text": "I can't, I've got band practice at seven.",
           "alternatives": [
-            "Alright, I'll do it right now.",
-            "I'm on it."
+            "I have band practice tonight, though.",
+            "No can do. Band practice."
           ]
         },
         {
           "type": "line",
-          "speaker": "Alex",
-          "text": "Maybe we should make a chore chart or something.",
+          "speaker": "Dad",
+          "text": "Then you'd better get started.",
           "alternatives": [
-            "What if we put together a cleaning schedule?",
-            "We should probably set up some kind of chore schedule."
+            "Then you'd better hurry up.",
+            "Then you're wasting time."
           ]
         },
         {
           "type": "line",
-          "speaker": "Jordan",
-          "text": "Yeah, that's not a bad idea. Then nobody has an excuse.",
+          "speaker": "Max",
+          "text": "Can I at least take out the trash instead? It's less gross.",
           "alternatives": [
-            "Good idea. That way nobody can say they forgot.",
-            "I'm down. It'd make things a lot easier."
+            "What if I just do the trash? I hate touching wet food.",
+            "I'll do the trash. Deal?"
           ]
         },
         {
           "type": "line",
-          "speaker": "Alex",
-          "text": "And can you take the trash out on your way down?",
+          "speaker": "Dad",
+          "text": "Fine. And next week we're making a chore chart. No more arguing.",
           "alternatives": [
-            "Can you also take out the trash when you head out?",
-            "Oh, and grab the trash when you go downstairs?"
+            "Okay. Starting next week, there's a chore schedule on the fridge.",
+            "Sure. And from now on, we're writing down who does what."
           ]
         },
         {
           "type": "line",
-          "speaker": "Jordan",
-          "text": "Sure thing.",
+          "speaker": "Jake",
+          "text": "Great. Max will find a way to get out of that too.",
           "alternatives": [
-            "Yep, will do.",
-            "No problem."
+            "He'll still find a loophole.",
+            "I give it two days before he finds a way around it."
           ]
         }
       ],
@@ -267,255 +295,246 @@
         {
           "kind": "object",
           "text": "a chore chart",
-          "explanation": "A schedule that shows who does which household jobs.",
-          "example": "Maybe we should make a chore chart or something."
+          "explanation": "A schedule, often on the fridge, showing who does which household jobs.",
+          "example": "Next week we're making a chore chart."
+        },
+        {
+          "kind": "object",
+          "text": "a loophole",
+          "explanation": "A gap in a rule that lets you avoid it without technically breaking it.",
+          "example": "He'll still find a loophole."
         },
         {
           "kind": "adjective",
-          "text": "swamped",
-          "explanation": "Extremely busy, with too much to do.",
-          "example": "I've been swamped with work."
-        },
-        {
-          "kind": "adjective",
-          "text": "overflowing",
-          "explanation": "So full that it's spilling over the top.",
-          "example": "The trash is overflowing."
-        },
-        {
-          "kind": "expression",
-          "text": "It slipped my mind.",
-          "explanation": "I forgot. Softer and more natural than \"I forgot\".",
-          "example": "Sorry, it slipped my mind."
-        },
-        {
-          "kind": "expression",
-          "text": "That's on me. / My bad.",
-          "explanation": "Casual ways to admit that a mistake is your fault.",
-          "example": "Oh, that's on me."
-        },
-        {
-          "kind": "expression",
-          "text": "I'm on it.",
-          "explanation": "I'm dealing with it right now.",
-          "example": "I'm on it."
-        },
-        {
-          "kind": "expression",
-          "text": "I'm down.",
-          "explanation": "Informal: I agree, I'm in.",
-          "example": "I'm down. It'd make things a lot easier."
-        },
-        {
-          "kind": "expression",
-          "text": "on your way down / out",
-          "explanation": "While you're going there anyway.",
-          "example": "Can you take the trash out on your way down?"
+          "text": "spotless",
+          "explanation": "Perfectly clean.",
+          "example": "I want this kitchen spotless in twenty minutes."
         },
         {
           "kind": "phrasal",
-          "text": "put together",
-          "explanation": "Create or organize something.",
-          "example": "What if we put together a cleaning schedule?"
+          "text": "get out of (something)",
+          "explanation": "Avoid doing something you're supposed to do.",
+          "example": "Max will find a way to get out of that too."
         },
         {
           "kind": "expression",
-          "text": "Sure thing.",
-          "explanation": "A friendly, very American \"yes\".",
-          "example": "Sure thing."
+          "text": "leave something to soak",
+          "explanation": "Put dirty dishes in water so food comes off more easily.",
+          "example": "You \"did\" them by leaving them to soak all night."
+        },
+        {
+          "kind": "expression",
+          "text": "Nice try.",
+          "explanation": "Said when you don't believe someone's excuse.",
+          "example": "Nice try."
+        },
+        {
+          "kind": "expression",
+          "text": "No can do.",
+          "explanation": "A casual, slightly funny way to say \"I can't\".",
+          "example": "No can do. Band practice."
+        },
+        {
+          "kind": "expression",
+          "text": "get in here",
+          "explanation": "An informal order: come into this room now.",
+          "example": "Guys, get in here."
         },
         {
           "kind": "grammar",
           "text": "whose vs. who's",
-          "explanation": "\"Whose\" asks about possession (whose turn, whose phone). \"Who's\" = who is / who has.",
+          "explanation": "\"Whose turn\" asks who owns the turn. \"Who's\" = who is / who has.",
           "example": "Whose turn was it to do the dishes?"
+        },
+        {
+          "kind": "grammar",
+          "text": "you'd better + base verb",
+          "explanation": "A strong piece of advice, often a warning. No \"to\" after it.",
+          "example": "Then you'd better get started."
         },
         {
           "kind": "grammar",
           "text": "be supposed to",
           "explanation": "Talks about what should happen because of a rule or plan.",
-          "example": "Who was supposed to do the dishes today?"
+          "example": "Who was supposed to do the dishes?"
         }
       ]
     },
     {
-      "slug": "movie-night",
-      "title": "Movie night",
-      "scene": "It's Friday night. Nina, her brother Tom and their dad are on the couch trying to pick a movie. Nobody can agree, and the Wi-Fi isn't helping.",
+      "slug": "family-movie-night",
+      "title": "Family movie night",
+      "scene": "It's Friday, and Mom has decided it's family movie night: no phones allowed. Max wants an action movie, Lily wants a cartoon, and Jake would rather be anywhere else.",
       "dialogue": [
         {
           "type": "line",
+          "speaker": "Mom",
+          "text": "Okay, phones in the basket. Tonight is family movie night.",
+          "alternatives": [
+            "Everybody, put your phones in the basket. It's movie night.",
+            "Phones away, please. This is family time."
+          ]
+        },
+        {
+          "type": "line",
+          "speaker": "Jake",
+          "text": "Do I have to? My friends are going out.",
+          "alternatives": [
+            "Mom, come on. Everyone's going out tonight.",
+            "Seriously? I already have plans."
+          ]
+        },
+        {
+          "type": "line",
+          "speaker": "Mom",
+          "text": "Yes, you have to. It's two hours. You'll survive.",
+          "alternatives": [
+            "You'll live. It's just one movie.",
+            "It's one night. Your friends can wait."
+          ]
+        },
+        {
+          "type": "line",
+          "speaker": "Max",
+          "text": "Can we watch Zombie Highway 3? Everybody at school has seen it.",
+          "alternatives": [
+            "Can we watch Zombie Highway 3? I'm the only one who hasn't seen it.",
+            "Zombie Highway 3, please. I'm the last kid in my grade who hasn't seen it."
+          ]
+        },
+        {
+          "type": "line",
+          "speaker": "Mom",
+          "text": "Absolutely not. Lily would have nightmares for a week.",
+          "alternatives": [
+            "No way. Lily wouldn't sleep for a week.",
+            "Not a chance. It's way too scary for Lily."
+          ]
+        },
+        {
+          "type": "line",
+          "speaker": "Lily",
+          "text": "I want to watch Princess Ponies!",
+          "alternatives": [
+            "Princess Ponies! Princess Ponies!",
+            "Can we watch the pony one?"
+          ]
+        },
+        {
+          "type": "line",
+          "speaker": "Max",
+          "text": "We've watched that like fifty times.",
+          "alternatives": [
+            "Not again. We know it by heart.",
+            "We've seen it a million times."
+          ]
+        },
+        {
+          "type": "line",
           "speaker": "Dad",
-          "text": "Okay, what are we watching? Somebody pick something.",
+          "text": "How about a documentary? There's a great one about the Roman Empire.",
           "alternatives": [
-            "So what's the plan? Someone choose a movie.",
-            "Alright, who's picking tonight?"
-          ]
-        },
-        {
-          "type": "line",
-          "speaker": "Nina",
-          "text": "How about a comedy? I'm not in the mood for anything heavy.",
-          "alternatives": [
-            "Can we do something funny? I don't want anything too intense.",
-            "Let's watch a comedy. I can't handle anything sad tonight."
-          ]
-        },
-        {
-          "type": "line",
-          "speaker": "Tom",
-          "text": "Ugh, not another rom-com. Let's watch something scary.",
-          "alternatives": [
-            "Please, no rom-coms. How about a horror movie?",
-            "No way. I want something scary."
-          ]
-        },
-        {
-          "type": "line",
-          "speaker": "Dad",
-          "text": "You guys can never agree on anything. Pass me the remote.",
-          "alternatives": [
-            "You two never agree. Hand me the remote.",
-            "Here we go again. Give me the remote."
-          ]
-        },
-        {
-          "type": "line",
-          "speaker": "Nina",
-          "text": "Wait, the screen's frozen. Is the Wi-Fi down again?",
-          "alternatives": [
-            "Hold on, it's stuck loading. Is the internet out?",
-            "Why is it buffering? Is the Wi-Fi acting up again?"
-          ]
-        },
-        {
-          "type": "line",
-          "speaker": "Tom",
-          "text": "Try turning the router off and on again.",
-          "alternatives": [
-            "Just restart the router.",
-            "Unplug the router and plug it back in."
+            "I found a really good documentary on ancient Rome.",
+            "Or we could learn something. There's one on the Romans."
           ]
         },
         {
           "type": "action",
-          "text": "Dad restarts the router, and the movie starts loading."
+          "text": "Everyone groans."
         },
         {
           "type": "line",
-          "speaker": "Dad",
-          "text": "There we go. Now, should we order pizza or something?",
+          "speaker": "Mom",
+          "text": "Okay, compromise. We'll put on something everybody can tolerate.",
           "alternatives": [
-            "Okay, we're back. Who wants pizza?",
-            "Perfect. Anyone up for ordering food?"
+            "Fine, we'll find something nobody hates.",
+            "Let's meet in the middle and pick something we can all live with."
           ]
         },
         {
           "type": "line",
-          "speaker": "Nina",
-          "text": "Yes, please. I'm starving.",
+          "speaker": "Jake",
+          "text": "Can I tolerate it from my room?",
           "alternatives": [
-            "Oh, definitely. I'm so hungry.",
-            "I'm in. I haven't eaten since lunch."
+            "Can I just watch it upstairs?",
+            "Does it count if I'm in my room?"
           ]
         },
         {
           "type": "line",
-          "speaker": "Tom",
-          "text": "Can we get it from the place down the street? Theirs is way better.",
+          "speaker": "Mom",
+          "text": "Nice try. Sit down.",
           "alternatives": [
-            "Let's get it from the place around the corner. It's so much better.",
-            "Not the chain one. The local place is way better."
-          ]
-        },
-        {
-          "type": "line",
-          "speaker": "Dad",
-          "text": "Fine, but whoever picks the movie next time does the dishes.",
-          "alternatives": [
-            "Okay, but the next person who chooses the movie is cleaning up.",
-            "Deal. But next time, the movie picker cleans up."
+            "Not happening. Sit.",
+            "Don't even think about it."
           ]
         }
       ],
       "takeaway": [
         {
           "kind": "object",
-          "text": "a rom-com",
-          "explanation": "Short for romantic comedy.",
-          "example": "Ugh, not another rom-com."
+          "text": "a documentary",
+          "explanation": "A film about real facts and events.",
+          "example": "How about a documentary?"
         },
         {
-          "kind": "object",
-          "text": "the router",
-          "explanation": "The box that gives your home its Wi-Fi.",
-          "example": "Try turning the router off and on again."
+          "kind": "expression",
+          "text": "I'd rather…",
+          "explanation": "I would prefer to. Followed by a base verb.",
+          "example": "Jake would rather be anywhere else."
+        },
+        {
+          "kind": "expression",
+          "text": "Absolutely not. / Not a chance.",
+          "explanation": "Strong, final ways to say no.",
+          "example": "Absolutely not. Lily would have nightmares for a week."
+        },
+        {
+          "kind": "expression",
+          "text": "know something by heart",
+          "explanation": "Know it completely from memory.",
+          "example": "We know it by heart."
+        },
+        {
+          "kind": "expression",
+          "text": "meet in the middle",
+          "explanation": "Accept a compromise that partly satisfies everyone.",
+          "example": "Let's meet in the middle."
+        },
+        {
+          "kind": "expression",
+          "text": "something we can all live with",
+          "explanation": "Something acceptable, even if it isn't anyone's favorite.",
+          "example": "Pick something we can all live with."
         },
         {
           "kind": "adjective",
-          "text": "heavy",
-          "explanation": "About a movie or topic: serious and emotionally hard to watch.",
-          "example": "I'm not in the mood for anything heavy."
-        },
-        {
-          "kind": "adjective",
-          "text": "frozen",
-          "explanation": "About a screen: stuck and not moving.",
-          "example": "Wait, the screen's frozen."
-        },
-        {
-          "kind": "expression",
-          "text": "I'm not in the mood for…",
-          "explanation": "I don't feel like doing or having something right now.",
-          "example": "I'm not in the mood for anything heavy."
-        },
-        {
-          "kind": "expression",
-          "text": "be down / be out",
-          "explanation": "About the internet or a service: not working right now.",
-          "example": "Is the Wi-Fi down again?"
+          "text": "tolerable / tolerate",
+          "explanation": "Acceptable, but not great. \"Tolerate\" = accept something you don't really like.",
+          "example": "Something everybody can tolerate."
         },
         {
           "kind": "phrasal",
-          "text": "act up",
-          "explanation": "When a machine (or a person) isn't working or behaving properly.",
-          "example": "Is the Wi-Fi acting up again?"
-        },
-        {
-          "kind": "phrasal",
-          "text": "turn off and on again",
-          "explanation": "Restart something, the classic fix for tech problems.",
-          "example": "Try turning the router off and on again."
+          "text": "put on (a movie)",
+          "explanation": "Start playing a movie, show or song.",
+          "example": "We'll put on something everybody can tolerate."
         },
         {
           "kind": "expression",
-          "text": "There we go.",
-          "explanation": "Said when something finally works.",
-          "example": "There we go."
-        },
-        {
-          "kind": "expression",
-          "text": "way better",
-          "explanation": "\"Way\" means \"much\" in casual speech: way better, way too late.",
-          "example": "Theirs is way better."
-        },
-        {
-          "kind": "expression",
-          "text": "Anyone up for…?",
-          "explanation": "Asks if people want to do something.",
-          "example": "Anyone up for ordering food?"
+          "text": "Don't even think about it.",
+          "explanation": "A firm warning not to do what someone is planning.",
+          "example": "Don't even think about it."
         },
         {
           "kind": "grammar",
-          "text": "whoever + singular verb",
-          "explanation": "\"Whoever\" = the person who. It takes a singular verb.",
-          "example": "Whoever picks the movie next time does the dishes."
+          "text": "like (filler)",
+          "explanation": "In casual speech, \"like\" softens a number or exaggeration: about, roughly.",
+          "example": "We've watched that like fifty times."
         },
         {
           "kind": "grammar",
-          "text": "Theirs",
-          "explanation": "A possessive pronoun replacing \"their pizza\", so you don't repeat the noun.",
-          "example": "Theirs is way better."
+          "text": "would + base verb (imagined result)",
+          "explanation": "Talks about the result of an imagined situation.",
+          "example": "Lily would have nightmares for a week."
         }
       ]
     }

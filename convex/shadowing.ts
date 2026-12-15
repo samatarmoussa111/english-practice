@@ -25,6 +25,14 @@ function lineCount(scene: Doc<"shadowScenes">) {
   return scene.dialogue.filter((d) => d.type === "line").length
 }
 
+function speakersOf(scene: Doc<"shadowScenes">) {
+  const names: string[] = []
+  for (const d of scene.dialogue) {
+    if (d.type === "line" && !names.includes(d.speaker)) names.push(d.speaker)
+  }
+  return names
+}
+
 export const listCategories = query({
   args: {},
   handler: async (ctx) => {
@@ -62,6 +70,7 @@ export const getCategory = query({
       slug: category.slug,
       title: category.title,
       description: category.description,
+      characters: category.characters ?? [],
       scenes: await Promise.all(
         scenes.map(async (sc) => {
           const progress = await getProgress(ctx, sc._id)
@@ -70,6 +79,7 @@ export const getCategory = query({
             title: sc.title,
             scene: sc.scene,
             lineCount: lineCount(sc),
+            speakers: speakersOf(sc),
             doneCount: progress?.done.length ?? 0,
             hardCount: progress?.hard.length ?? 0,
             completed: !!progress?.completedAt,
@@ -101,6 +111,10 @@ export const getScene = query({
       dialogue: scene.dialogue,
       takeaway: scene.takeaway,
       category: { slug: category.slug, title: category.title },
+      // Seulement les personnages présents dans la scène
+      characters: (category.characters ?? []).filter((ch) =>
+        speakersOf(scene).includes(ch.name)
+      ),
       next: next ? { slug: next.slug, title: next.title } : null,
       done: progress?.done ?? [],
       hard: progress?.hard ?? [],

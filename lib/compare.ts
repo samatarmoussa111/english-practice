@@ -18,7 +18,10 @@ export function compareWords(target: string, heard: string) {
     w.split("-").map((p) => ({ owner, text: normalize(p) }))
   )
   const a = parts.map((p) => p.text)
-  const b = heard.split(/[\s-]+/).map(normalize).filter(Boolean)
+  const b = heard
+    .split(/[\s-]+/)
+    .map(normalize)
+    .filter(Boolean)
 
   // Plus longue sous-suite commune : les mots dits dans le bon ordre
   const dp = Array.from({ length: a.length + 1 }, () =>

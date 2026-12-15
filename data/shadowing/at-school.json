@@ -1,13 +1,13 @@
 {
   "slug": "at-school",
   "title": "At school",
-  "description": "Teachers, students and parents in an American school.",
+  "description": "Max, Owen and their classmates at Jefferson Middle School, with the teachers and staff.",
   "order": 1,
   "scenes": [
     {
       "slug": "handing-out-worksheets",
       "title": "Handing out the worksheets",
-      "scene": "It's the start of class. Ms. Carter has a stack of worksheets and needs someone to pass them out. A few students raise their hands. She picks Leo, but Maya isn't happy about it.",
+      "scene": "It's the start of English class. Ms. Carter has a stack of worksheets and needs someone to pass them out. Max sees a chance to avoid sitting still, and his hand shoots up. So does Maya's.",
       "dialogue": [
         {
           "type": "action",
@@ -24,15 +24,15 @@
         },
         {
           "type": "action",
-          "text": "A few students raise their hands."
+          "text": "Max and Maya raise their hands at the same time."
         },
         {
           "type": "line",
           "speaker": "Ms. Carter",
-          "text": "Leo, why don't you come grab them?",
+          "text": "Max, why don't you come grab them?",
           "alternatives": [
-            "Leo, come on up and grab these.",
-            "Leo, you got it. Come get them."
+            "Max, come on up and grab these.",
+            "Max, you got it. Come get them."
           ]
         },
         {
@@ -74,29 +74,29 @@
         {
           "type": "line",
           "speaker": "Ms. Carter",
-          "text": "One per person, Leo. Make sure everybody gets one.",
+          "text": "One per person, Max. And no taking the scenic route.",
           "alternatives": [
-            "Just one each, okay? Don't skip anyone.",
-            "Everyone gets one, so don't miss anybody."
+            "One each, and go straight around. No detours.",
+            "Everyone gets one, and don't take forever."
           ]
         },
         {
           "type": "action",
-          "text": "Leo goes around the room handing out the worksheets."
+          "text": "Max goes around the room very slowly, handing out the worksheets."
         },
         {
           "type": "line",
-          "speaker": "Leo",
-          "text": "Here you go… there you go.",
+          "speaker": "Max",
+          "text": "Here you go… there you go… Owen, here you go.",
           "alternatives": [
-            "Here's yours…",
+            "Here's yours… and yours…",
             "Here. Here you go."
           ]
         },
         {
           "type": "line",
           "speaker": "Ms. Carter",
-          "text": "Thanks, Leo. Can I have the extras back?",
+          "text": "Thanks, Max. Can I have the extras back?",
           "alternatives": [
             "Thanks. Can you bring me the leftovers?",
             "Great, just bring me whatever's left."
@@ -104,7 +104,7 @@
         },
         {
           "type": "line",
-          "speaker": "Leo",
+          "speaker": "Max",
           "text": "Sure, here you go.",
           "alternatives": [
             "Yep, here they are.",
@@ -122,20 +122,20 @@
         },
         {
           "type": "line",
-          "speaker": "Leo",
-          "text": "Oh, shoot. No, I forgot.",
+          "speaker": "Max",
+          "text": "Oh, shoot. I knew I forgot something.",
           "alternatives": [
             "Oops, I totally forgot.",
-            "Oh no, I didn't."
+            "Oh no. I didn't."
           ]
         },
         {
           "type": "line",
           "speaker": "Ms. Carter",
-          "text": "Go ahead and take one, then.",
+          "text": "Go ahead and take one, then. Nice try, though.",
           "alternatives": [
-            "Here, take one.",
-            "Go on, grab one."
+            "Here, take one. I know what you were doing.",
+            "Grab one. Good try, Max."
           ]
         }
       ],
@@ -143,7 +143,7 @@
         {
           "kind": "object",
           "text": "a stack (of)",
-          "explanation": "A neat pile of flat things placed on top of each other.",
+          "explanation": "A neat pile of flat things on top of each other.",
           "example": "Ms. Carter has a stack of worksheets."
         },
         {
@@ -159,28 +159,28 @@
           "example": "I need someone to pass these out."
         },
         {
-          "kind": "phrasal",
-          "text": "go around (the room)",
-          "explanation": "Move from one person to the next.",
-          "example": "Leo goes around the room handing out the worksheets."
-        },
-        {
           "kind": "expression",
           "text": "Any volunteers?",
           "explanation": "The natural way to ask a group who wants to do something.",
-          "example": "I need someone to pass these out. Any volunteers?"
+          "example": "Any volunteers?"
         },
         {
           "kind": "expression",
           "text": "Why don't you…?",
           "explanation": "A friendly way to tell someone to do something. It isn't really a question.",
-          "example": "Leo, why don't you come grab them?"
+          "example": "Max, why don't you come grab them?"
         },
         {
           "kind": "expression",
           "text": "I could use your help",
           "explanation": "I'd like your help. Polite, warm and very common.",
           "example": "I could use your help with something else in a minute."
+        },
+        {
+          "kind": "expression",
+          "text": "take the scenic route",
+          "explanation": "Go the long way on purpose, often to waste time.",
+          "example": "No taking the scenic route."
         },
         {
           "kind": "expression",
@@ -192,7 +192,7 @@
           "kind": "expression",
           "text": "Oh, shoot.",
           "explanation": "A mild, polite \"oh no\" when you make a small mistake.",
-          "example": "Oh, shoot. No, I forgot."
+          "example": "Oh, shoot."
         },
         {
           "kind": "grammar",
@@ -202,20 +202,20 @@
         },
         {
           "kind": "grammar",
-          "text": "save vs. keep",
-          "explanation": "\"Save one for yourself\" = put one aside before giving the rest away. \"Keep\" = not give it back.",
-          "example": "Did you save one for yourself?"
+          "text": "no + -ing",
+          "explanation": "A short way to state a rule: \"no taking\", \"no running\", \"no talking\".",
+          "example": "No taking the scenic route."
         }
       ]
     },
     {
       "slug": "asking-for-an-extension",
       "title": "Asking for an extension",
-      "scene": "After class, Sam stays behind to talk to his history teacher, Mr. Davis. His essay is due tomorrow, but he's been sick all week and he's way behind.",
+      "scene": "After history class, Max stays behind to talk to Mr. Davis. His essay on ancient Egypt is due tomorrow, and he hasn't started it. He has an excuse ready, but Mr. Davis has heard them all.",
       "dialogue": [
         {
           "type": "line",
-          "speaker": "Sam",
+          "speaker": "Max",
           "text": "Mr. Davis, do you have a minute?",
           "alternatives": [
             "Hey, Mr. Davis, got a sec?",
@@ -225,15 +225,15 @@
         {
           "type": "line",
           "speaker": "Mr. Davis",
-          "text": "Sure, what's up?",
+          "text": "For you, Max? I have exactly one minute.",
           "alternatives": [
-            "Yeah, what's going on?",
-            "Of course. What can I do for you?"
+            "Sure. Make it quick.",
+            "I've got a minute. What is it?"
           ]
         },
         {
           "type": "line",
-          "speaker": "Sam",
+          "speaker": "Max",
           "text": "So, I was wondering if I could get an extension on the essay.",
           "alternatives": [
             "I wanted to ask if I could have a few more days for the essay.",
@@ -243,73 +243,82 @@
         {
           "type": "line",
           "speaker": "Mr. Davis",
-          "text": "It's due tomorrow, Sam. What happened?",
+          "text": "It's due tomorrow. You've had three weeks.",
           "alternatives": [
-            "Tomorrow's the deadline, though. What's going on?",
-            "That's tomorrow. Is everything okay?"
+            "Tomorrow's the deadline. You had three whole weeks.",
+            "You've known about this for three weeks."
           ]
         },
         {
           "type": "line",
-          "speaker": "Sam",
-          "text": "I've been sick most of the week, and I'm really behind.",
+          "speaker": "Max",
+          "text": "I know, but I've been really sick.",
           "alternatives": [
-            "I was out sick for a few days, and now I'm way behind.",
-            "I've been under the weather all week, and I fell behind."
-          ]
-        },
-        {
-          "type": "line",
-          "speaker": "Mr. Davis",
-          "text": "I'm sorry to hear that. How much have you gotten done?",
-          "alternatives": [
-            "Sorry you've been sick. How far along are you?",
-            "That's rough. How much have you written so far?"
-          ]
-        },
-        {
-          "type": "line",
-          "speaker": "Sam",
-          "text": "Honestly? Not much. Just the outline.",
-          "alternatives": [
-            "To be honest, I've only done the outline.",
-            "I've barely started, to be honest. I just have the outline."
+            "Yeah, but I've been sick, like, all week.",
+            "I've been under the weather lately."
           ]
         },
         {
           "type": "line",
           "speaker": "Mr. Davis",
-          "text": "Okay. I can give you until Monday, but that's the latest.",
+          "text": "Is that right? Because I saw you at the arcade on Saturday.",
           "alternatives": [
-            "Alright, you can have until Monday, but no later.",
-            "I'll let you turn it in Monday, but that's the absolute latest."
+            "Really? I could've sworn I saw you at the arcade this weekend.",
+            "Funny, you looked pretty healthy at the arcade on Saturday."
           ]
         },
         {
           "type": "line",
-          "speaker": "Sam",
-          "text": "Thank you so much. I really appreciate it.",
+          "speaker": "Max",
+          "text": "That was… part of my recovery.",
           "alternatives": [
-            "Thanks, that really helps.",
-            "That's huge. Thank you."
+            "I was getting some fresh air. Well, indoor air.",
+            "The doctor said I needed to relax."
           ]
         },
         {
           "type": "line",
           "speaker": "Mr. Davis",
-          "text": "And if you get stuck, come see me during office hours.",
+          "text": "How much have you actually gotten done?",
           "alternatives": [
-            "If you run into trouble, just stop by during office hours.",
-            "If you need help, swing by during office hours."
+            "Be honest. How far along are you?",
+            "What do you have so far?"
           ]
         },
         {
           "type": "line",
-          "speaker": "Sam",
-          "text": "I will. Thanks again!",
+          "speaker": "Max",
+          "text": "Honestly? The title.",
           "alternatives": [
-            "Will do. Thanks!",
-            "Okay, I'll do that. Thanks!"
+            "To be honest, I've got the title.",
+            "Just the title. But it's a really good title."
+          ]
+        },
+        {
+          "type": "line",
+          "speaker": "Mr. Davis",
+          "text": "I'll give you until Monday, but that's the latest. And no more \"illnesses.\"",
+          "alternatives": [
+            "You can have until Monday. Not a day later.",
+            "Monday, and that's final. No more excuses."
+          ]
+        },
+        {
+          "type": "line",
+          "speaker": "Max",
+          "text": "Thank you so much. You won't regret it.",
+          "alternatives": [
+            "Deal. Thanks, Mr. Davis!",
+            "You're the best. Seriously."
+          ]
+        },
+        {
+          "type": "line",
+          "speaker": "Mr. Davis",
+          "text": "I already do.",
+          "alternatives": [
+            "I'm regretting it already.",
+            "Too late."
           ]
         }
       ],
@@ -322,15 +331,9 @@
         },
         {
           "kind": "object",
-          "text": "an outline",
-          "explanation": "A plan of the main points before you write the full text.",
-          "example": "Just the outline."
-        },
-        {
-          "kind": "object",
-          "text": "office hours",
-          "explanation": "Set times when a teacher is available to help students.",
-          "example": "Come see me during office hours."
+          "text": "the arcade",
+          "explanation": "A place with video games and machines you pay to play.",
+          "example": "I saw you at the arcade on Saturday."
         },
         {
           "kind": "adjective",
@@ -340,39 +343,39 @@
         },
         {
           "kind": "phrasal",
-          "text": "fall behind",
-          "explanation": "Not do as much as you should have by now.",
-          "example": "I've been under the weather all week, and I fell behind."
-        },
-        {
-          "kind": "phrasal",
           "text": "turn in",
           "explanation": "Give your work to the teacher (US). Same as \"hand in\".",
           "example": "Is there any way I could turn in the essay a little late?"
         },
         {
-          "kind": "phrasal",
-          "text": "swing by / stop by",
-          "explanation": "Visit somewhere quickly and informally.",
-          "example": "If you need help, swing by during office hours."
-        },
-        {
           "kind": "expression",
           "text": "under the weather",
           "explanation": "A little sick. Very common in spoken English.",
-          "example": "I've been under the weather all week."
+          "example": "I've been under the weather lately."
+        },
+        {
+          "kind": "expression",
+          "text": "Is that right?",
+          "explanation": "Said with doubt when you don't really believe what someone says.",
+          "example": "Is that right? Because I saw you at the arcade."
+        },
+        {
+          "kind": "expression",
+          "text": "I could've sworn…",
+          "explanation": "I was sure that… (even if I might be wrong).",
+          "example": "I could've sworn I saw you at the arcade."
+        },
+        {
+          "kind": "expression",
+          "text": "How far along are you?",
+          "explanation": "How much progress have you made?",
+          "example": "How far along are you?"
         },
         {
           "kind": "expression",
           "text": "that's the latest",
           "explanation": "The final possible time. No more delays after that.",
-          "example": "I can give you until Monday, but that's the latest."
-        },
-        {
-          "kind": "expression",
-          "text": "get stuck",
-          "explanation": "Not be able to continue because something is too hard.",
-          "example": "And if you get stuck, come see me."
+          "example": "I'll give you until Monday, but that's the latest."
         },
         {
           "kind": "grammar",
@@ -382,27 +385,27 @@
         },
         {
           "kind": "grammar",
-          "text": "I've been sick (present perfect)",
-          "explanation": "For a situation that started in the past and still matters now. \"I was sick\" would sound finished and over.",
-          "example": "I've been sick most of the week."
+          "text": "I've been sick (present perfect continuous)",
+          "explanation": "A situation that started in the past and still matters now.",
+          "example": "I've been really sick."
         },
         {
           "kind": "grammar",
           "text": "gotten",
           "explanation": "In American English, \"gotten\" is the normal past participle of \"get\". \"Get something done\" = finish it.",
-          "example": "How much have you gotten done?"
+          "example": "How much have you actually gotten done?"
         }
       ]
     },
     {
       "slug": "parent-teacher-conference",
       "title": "A parent–teacher conference",
-      "scene": "It's parent–teacher conference night. Mrs. Lopez sits down with Ms. Reed, her son Daniel's math teacher. Daniel's grades have been dropping, and his mom wants to know why.",
+      "scene": "It's parent–teacher conference night. Mom sits down with Ms. Carter to talk about Max. She expects good news. She doesn't get it.",
       "dialogue": [
         {
           "type": "line",
-          "speaker": "Ms. Reed",
-          "text": "Thanks for coming in, Mrs. Lopez. Have a seat.",
+          "speaker": "Ms. Carter",
+          "text": "Thanks for coming in, Mrs. Miller. Have a seat.",
           "alternatives": [
             "Thanks for making the time. Please, sit down.",
             "Hi, thanks for coming. Go ahead and have a seat."
@@ -410,25 +413,25 @@
         },
         {
           "type": "line",
-          "speaker": "Mrs. Lopez",
-          "text": "Thanks. So, how's Daniel doing? Be honest.",
+          "speaker": "Mom",
+          "text": "Thanks. So, how's Max doing? Be honest.",
           "alternatives": [
             "So how's he doing, really?",
-            "Give it to me straight. How's Daniel doing?"
+            "Give it to me straight. How's Max doing?"
           ]
         },
         {
           "type": "line",
-          "speaker": "Ms. Reed",
-          "text": "He's a bright kid, but he's been slipping lately.",
+          "speaker": "Ms. Carter",
+          "text": "He's a bright kid, but his grades have been slipping lately.",
           "alternatives": [
-            "He's really smart, but his grades have been dropping.",
-            "He's capable, but he's started to fall behind recently."
+            "He's really smart, but his grades are going down.",
+            "He's capable, but he's started to fall behind."
           ]
         },
         {
           "type": "line",
-          "speaker": "Mrs. Lopez",
+          "speaker": "Mom",
           "text": "I had a feeling. What's going on?",
           "alternatives": [
             "I kind of figured. What's the problem?",
@@ -437,7 +440,7 @@
         },
         {
           "type": "line",
-          "speaker": "Ms. Reed",
+          "speaker": "Ms. Carter",
           "text": "He hasn't turned in his last three assignments.",
           "alternatives": [
             "He's missed the last three homework assignments.",
@@ -446,7 +449,7 @@
         },
         {
           "type": "line",
-          "speaker": "Mrs. Lopez",
+          "speaker": "Mom",
           "text": "Three? He told me he'd finished everything.",
           "alternatives": [
             "Three? He said he was all caught up.",
@@ -455,43 +458,61 @@
         },
         {
           "type": "line",
-          "speaker": "Ms. Reed",
-          "text": "And in class, he seems kind of distracted. He's on his phone a lot.",
+          "speaker": "Ms. Carter",
+          "text": "He also told me your printer had been broken for a month.",
           "alternatives": [
-            "He also seems pretty distracted in class. He keeps checking his phone.",
-            "In class, his mind seems to be somewhere else."
+            "According to him, your printer's been broken since September.",
+            "His excuse was that your printer's been broken for weeks."
           ]
         },
         {
           "type": "line",
-          "speaker": "Mrs. Lopez",
-          "text": "Okay, that's going to change. Can he still make up the work?",
+          "speaker": "Mom",
+          "text": "Our printer works just fine.",
           "alternatives": [
-            "Well, that stops now. Is it too late to make up the work?",
-            "We'll deal with that at home. Can he still turn in the missing work?"
+            "There's nothing wrong with our printer.",
+            "We don't even have a printer problem."
           ]
         },
         {
           "type": "line",
-          "speaker": "Ms. Reed",
-          "text": "Yes, as long as he gets it to me by the end of next week.",
+          "speaker": "Ms. Carter",
+          "text": "I figured. The good news is he can still make up the work.",
           "alternatives": [
-            "Sure, as long as I have it by next Friday.",
-            "He can, if it's in by the end of next week."
+            "I thought so. Luckily, he can still make up the work.",
+            "That's what I suspected. But it's not too late to make up the work."
           ]
         },
         {
           "type": "line",
-          "speaker": "Mrs. Lopez",
-          "text": "Great. I'll keep an eye on him and make sure he gets it done.",
+          "speaker": "Mom",
+          "text": "Okay. By when?",
           "alternatives": [
-            "Perfect. I'll stay on top of him.",
-            "Good. I'll check in with him every night."
+            "What's the deadline?",
+            "How much time does he have?"
           ]
         },
         {
           "type": "line",
-          "speaker": "Ms. Reed",
+          "speaker": "Ms. Carter",
+          "text": "As long as he gets it to me by Friday.",
+          "alternatives": [
+            "He just needs to get it to me by Friday.",
+            "If I have it by Friday, it counts."
+          ]
+        },
+        {
+          "type": "line",
+          "speaker": "Mom",
+          "text": "Oh, he'll get it to you. I'll make sure of that.",
+          "alternatives": [
+            "Don't worry, he'll have it done. I'll stay on top of him.",
+            "He will. I'll be watching him every night."
+          ]
+        },
+        {
+          "type": "line",
+          "speaker": "Ms. Carter",
           "text": "That would really help. Let's touch base again in a few weeks.",
           "alternatives": [
             "That'd be great. Let's check in again in a couple of weeks.",
@@ -503,7 +524,7 @@
         {
           "kind": "object",
           "text": "a parent–teacher conference",
-          "explanation": "A meeting between a parent and a teacher to talk about a student's progress.",
+          "explanation": "A meeting between a parent and a teacher about a student's progress.",
           "example": "It's parent–teacher conference night."
         },
         {
@@ -513,40 +534,34 @@
           "example": "He's a bright kid."
         },
         {
-          "kind": "adjective",
-          "text": "distracted",
-          "explanation": "Unable to focus because your attention is somewhere else.",
-          "example": "He seems kind of distracted."
-        },
-        {
           "kind": "expression",
           "text": "be slipping",
           "explanation": "Be getting gradually worse (grades, performance, standards).",
-          "example": "He's been slipping lately."
+          "example": "His grades have been slipping lately."
         },
         {
           "kind": "expression",
           "text": "Give it to me straight.",
           "explanation": "Tell me the truth directly, even if it's bad news.",
-          "example": "Give it to me straight. How's Daniel doing?"
+          "example": "Give it to me straight."
         },
         {
           "kind": "expression",
           "text": "I had a feeling.",
           "explanation": "I already suspected something was wrong.",
-          "example": "I had a feeling. What's going on?"
+          "example": "I had a feeling."
+        },
+        {
+          "kind": "expression",
+          "text": "be all caught up",
+          "explanation": "Have done everything you were behind on.",
+          "example": "He said he was all caught up."
         },
         {
           "kind": "phrasal",
           "text": "make up (work)",
           "explanation": "Do work you missed, later.",
           "example": "Can he still make up the work?"
-        },
-        {
-          "kind": "expression",
-          "text": "keep an eye on",
-          "explanation": "Watch someone or something carefully.",
-          "example": "I'll keep an eye on him."
         },
         {
           "kind": "expression",
@@ -562,15 +577,15 @@
         },
         {
           "kind": "grammar",
-          "text": "He told me he'd finished",
-          "explanation": "Reported speech: \"I've finished\" becomes \"he'd (had) finished\" after \"told me\".",
+          "text": "Reported speech: he'd finished / had been broken",
+          "explanation": "After \"told me\", the tense moves back: \"I've finished\" → \"he'd finished\"; \"it's been broken\" → \"it had been broken\".",
           "example": "He told me he'd finished everything."
         },
         {
           "kind": "grammar",
           "text": "as long as",
-          "explanation": "Means \"only if\". It sets a condition, and it's followed by the present, not \"will\".",
-          "example": "As long as he gets it to me by the end of next week."
+          "explanation": "Means \"only if\". It sets a condition and is followed by the present, not \"will\".",
+          "example": "As long as he gets it to me by Friday."
         }
       ]
     }
