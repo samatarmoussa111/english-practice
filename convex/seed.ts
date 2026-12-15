@@ -73,8 +73,9 @@ export const run = internalMutation({
       else await ctx.db.insert("pictures", picture)
     }
 
-    // Shadowing : catégories et leçons mises à jour ou ajoutées
-    let lessons = 0
+    // Shadowing : catégories et scènes mises à jour ou ajoutées ;
+    // une scène retirée du fichier est supprimée avec sa progression
+    let sceneCount = 0
     for (const c of SHADOWING) {
       const category = {
         slug: c.slug,
@@ -90,35 +91,56 @@ export const run = internalMutation({
         ? old._id
         : await ctx.db.insert("shadowCategories", category)
       if (old) await ctx.db.replace(old._id, category)
-      for (const [order, l] of c.lessons.entries()) {
-        const lesson = {
+
+      const slugs = c.scenes.map((sc) => sc.slug)
+      const existing = await ctx.db
+        .query("shadowScenes")
+        .withIndex("by_category_and_slug", (q) =>
+          q.eq("categoryId", categoryId)
+        )
+        .take(500)
+      for (const e of existing) {
+        if (slugs.includes(e.slug)) continue
+        const progress = await ctx.db
+          .query("shadowSceneProgress")
+          .withIndex("by_scene", (q) => q.eq("sceneId", e._id))
+          .take(10)
+        for (const p of progress) await ctx.db.delete(p._id)
+        await ctx.db.delete(e._id)
+      }
+
+      for (const [order, sc] of c.scenes.entries()) {
+        const doc = {
           categoryId,
-          slug: l.slug,
-          title: l.title,
-          description: l.description,
+          slug: sc.slug,
+          title: sc.title,
           order,
-          sentences: l.sentences.map((s) => ({
-            speaker: s.speaker,
-            text: s.text,
-            notes: s.notes.map((n) => ({
-              kind: n.kind as "object" | "phrasal" | "chunk",
-              text: n.text,
-              explanation: n.explanation,
-            })),
+          scene: sc.scene,
+          dialogue: sc.dialogue.map((d) =>
+            d.type === "action"
+              ? { type: "action" as const, text: d.text }
+              : {
+                  type: "line" as const,
+                  speaker: d.speaker ?? "",
+                  text: d.text,
+                  alternatives: d.alternatives ?? [],
+                }
+          ),
+          takeaway: sc.takeaway.map((t) => ({
+            kind: t.kind as
+              "object" | "adjective" | "phrasal" | "expression" | "grammar",
+            text: t.text,
+            explanation: t.explanation,
+            ...(t.example ? { example: t.example } : {}),
           })),
         }
-        const oldLesson = await ctx.db
-          .query("shadowLessons")
-          .withIndex("by_category_and_slug", (q) =>
-            q.eq("categoryId", categoryId).eq("slug", l.slug)
-          )
-          .unique()
-        if (oldLesson) await ctx.db.replace(oldLesson._id, lesson)
-        else await ctx.db.insert("shadowLessons", lesson)
-        lessons++
+        const oldScene = existing.find((e) => e.slug === sc.slug)
+        if (oldScene) await ctx.db.replace(oldScene._id, doc)
+        else await ctx.db.insert("shadowScenes", doc)
+        sceneCount++
       }
     }
 
-    return `${THEMES.length} thème(s) importé(s), ${added} sujet(s) ajouté(s), ${pictures.length} photo(s), ${SHADOWING.length} catégorie(s) de shadowing (${lessons} leçons)`
+    return `${THEMES.length} thème(s) importé(s), ${added} sujet(s) ajouté(s), ${pictures.length} photo(s), ${SHADOWING.length} catégorie(s) de shadowing (${sceneCount} scènes)`
   },
 })

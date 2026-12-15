@@ -27,8 +27,8 @@ export default function ShadowingPage() {
         <div className="flex flex-col gap-2">
           <h1 className="text-3xl font-semibold tracking-tight">Shadowing</h1>
           <p className="text-muted-foreground">
-            Listen to everyday sentences and repeat them out loud. Choose a
-            situation to practise.
+            Real-life scenes in natural American English: read the dialogue,
+            learn the useful language, then repeat it line by line.
           </p>
         </div>
       </header>
@@ -56,7 +56,7 @@ export default function ShadowingPage() {
                       <ChevronRight className="size-4 text-muted-foreground" />
                     </CardTitle>
                     <CardDescription>{c.description}</CardDescription>
-                    <Progress done={c.completed} total={c.lessonCount} />
+                    <Progress done={c.completed} total={c.sceneCount} />
                   </CardHeader>
                 </Card>
               </Link>
@@ -81,7 +81,7 @@ function Progress({ done, total }: { done: number; total: number }) {
         {done === total && total > 0 && (
           <CheckCircle2 className="size-3.5 text-primary" />
         )}
-        {done} / {total} lessons done
+        {done} / {total} scenes done
       </p>
     </div>
   )

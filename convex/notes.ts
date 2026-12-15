@@ -17,7 +17,11 @@ export const migrate = internalMutation({
         }
       }
       if (w.notes.trim()) {
-        items.push({ kind: "personal", text: w.notes.trim(), addedAt: now + 1000 })
+        items.push({
+          kind: "personal",
+          text: w.notes.trim(),
+          addedAt: now + 1000,
+        })
       }
       await ctx.db.patch(w._id, {
         noteItems: items,

@@ -34,7 +34,7 @@ export function ShadowingCategory({ slug }: { slug: string }) {
           </header>
 
           <ol className="flex flex-col divide-y rounded-xl ring-1 ring-foreground/10">
-            {category.lessons.map((l, i) => (
+            {category.scenes.map((l, i) => (
               <li key={l.slug}>
                 <Link
                   href={`/shadowing/${category.slug}/${l.slug}`}
@@ -49,11 +49,11 @@ export function ShadowingCategory({ slug }: { slug: string }) {
                   </span>
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
                     <p className="font-medium">{l.title}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {l.description}
+                    <p className="line-clamp-2 text-sm text-muted-foreground">
+                      {l.scene}
                     </p>
                     <p className="flex items-center gap-2 text-xs text-muted-foreground">
-                      {l.doneCount} / {l.sentenceCount} sentences
+                      {l.doneCount} / {l.lineCount} lines practised
                       {l.hardCount > 0 && (
                         <span className="flex items-center gap-1">
                           · <Flag className="size-3" /> {l.hardCount} to review

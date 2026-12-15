@@ -1,557 +1,521 @@
 {
   "slug": "at-home",
   "title": "At home",
-  "description": "Everyday sentences in the kitchen, the living room and around the house.",
+  "description": "Everyday scenes at home with family and roommates.",
   "order": 0,
-  "lessons": [
+  "scenes": [
     {
-      "slug": "morning-kitchen",
-      "title": "Morning in the kitchen",
-      "description": "Breakfast, coffee and getting ready to leave.",
-      "sentences": [
+      "slug": "running-late",
+      "title": "Running late",
+      "scene": "It's 7:45 on a weekday morning. Jess and her husband Mark are trying to get out the door, and everything is going wrong: the keys are missing, the coffee's gone, and their daughter's lunch isn't ready.",
+      "dialogue": [
         {
-          "speaker": "Mum",
-          "text": "Can you turn on the kettle? I'm dying for a tea.",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "kettle",
-              "explanation": "An electric pot that boils water."
-            },
-            {
-              "kind": "phrasal",
-              "text": "turn on",
-              "explanation": "Start a machine or a light."
-            },
-            {
-              "kind": "chunk",
-              "text": "I'm dying for…",
-              "explanation": "I really want something now."
-            }
+          "type": "line",
+          "speaker": "Jess",
+          "text": "Babe, have you seen my keys? I can't find them anywhere.",
+          "alternatives": [
+            "Do you know where my keys are? I've looked everywhere.",
+            "Have you seen my keys? They're not where I left them."
           ]
         },
         {
-          "speaker": "Dad",
-          "text": "We've run out of milk, so I'll pick some up later.",
-          "notes": [
-            {
-              "kind": "phrasal",
-              "text": "run out of",
-              "explanation": "Have none left."
-            },
-            {
-              "kind": "phrasal",
-              "text": "pick up",
-              "explanation": "Buy or collect something on your way."
-            },
-            {
-              "kind": "chunk",
-              "text": "so I'll… later",
-              "explanation": "Says what you will do to fix it."
-            }
+          "type": "line",
+          "speaker": "Mark",
+          "text": "Did you check your coat pocket?",
+          "alternatives": [
+            "Are they in your jacket?",
+            "Did you look in your coat?"
           ]
         },
         {
-          "speaker": "Son",
-          "text": "Is there any bread left, or did you finish it?",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "bread",
-              "explanation": "Food made from flour, often sliced for toast."
-            },
-            {
-              "kind": "chunk",
-              "text": "Is there any… left?",
-              "explanation": "Asks if some of something still remains."
-            }
+          "type": "line",
+          "speaker": "Jess",
+          "text": "Yes! Twice. Ugh, I'm gonna be late again.",
+          "alternatives": [
+            "I already did. I'm going to be so late.",
+            "Yeah, I checked. This is the third time I've been late this month."
           ]
         },
         {
-          "speaker": "Mum",
-          "text": "Put the butter back in the fridge when you're done.",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "fridge",
-              "explanation": "Short for refrigerator."
-            },
-            {
-              "kind": "phrasal",
-              "text": "put back",
-              "explanation": "Return something to its place."
-            },
-            {
-              "kind": "chunk",
-              "text": "when you're done",
-              "explanation": "After you finish."
-            }
+          "type": "line",
+          "speaker": "Mark",
+          "text": "Okay, relax. I'll look in the car. Did you make Emma's lunch?",
+          "alternatives": [
+            "Calm down, I'll go check the car. Is Emma's lunch ready?",
+            "Don't stress. I'll look in the car. Did you pack Emma's lunch?"
           ]
         },
         {
-          "speaker": "Dad",
-          "text": "Hang on, the toast is burning!",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "toast",
-              "explanation": "Bread made hot and brown in a toaster."
-            },
-            {
-              "kind": "phrasal",
-              "text": "hang on",
-              "explanation": "Wait a moment."
-            }
+          "type": "line",
+          "speaker": "Jess",
+          "text": "Not yet. And we're out of coffee, by the way.",
+          "alternatives": [
+            "No. Oh, and there's no coffee left.",
+            "Not yet. Also, we ran out of coffee."
           ]
         },
         {
-          "speaker": "Son",
-          "text": "I can't find my keys. Have you seen them anywhere?",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "keys",
-              "explanation": "Small metal objects that open doors."
-            },
-            {
-              "kind": "chunk",
-              "text": "Have you seen… anywhere?",
-              "explanation": "Asks for help to find something."
-            }
+          "type": "line",
+          "speaker": "Mark",
+          "text": "Seriously? Okay, I'll grab some on the way home.",
+          "alternatives": [
+            "You're kidding. I'll pick some up after work.",
+            "Great. I'll stop and get some later."
           ]
         },
         {
-          "speaker": "Mum",
-          "text": "They're on the table, next to your phone.",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "table",
-              "explanation": "Furniture with a flat top."
-            },
-            {
-              "kind": "chunk",
-              "text": "next to",
-              "explanation": "Very close, at the side of."
-            }
+          "type": "action",
+          "text": "Mark comes back in from the garage."
+        },
+        {
+          "type": "line",
+          "speaker": "Mark",
+          "text": "Found them! They were in the ignition.",
+          "alternatives": [
+            "Got them! You left them in the car.",
+            "They were in the car the whole time."
           ]
         },
         {
-          "speaker": "Dad",
-          "text": "I'm about to head out. Do you need anything?",
-          "notes": [
-            {
-              "kind": "phrasal",
-              "text": "head out",
-              "explanation": "Leave a place."
-            },
-            {
-              "kind": "chunk",
-              "text": "I'm about to…",
-              "explanation": "I will do it in a few seconds."
-            },
-            {
-              "kind": "chunk",
-              "text": "Do you need anything?",
-              "explanation": "A kind offer to help."
-            }
+          "type": "line",
+          "speaker": "Jess",
+          "text": "Oh my gosh, you're a lifesaver.",
+          "alternatives": [
+            "Thank God. You just saved my morning.",
+            "You're the best, seriously."
           ]
         },
         {
-          "speaker": "Son",
-          "text": "Can you give me a lift to school?",
-          "notes": [
-            {
-              "kind": "chunk",
-              "text": "give someone a lift",
-              "explanation": "Take someone somewhere in your car."
-            }
+          "type": "line",
+          "speaker": "Mark",
+          "text": "Go, go. I'll take care of Emma's lunch and drop her off.",
+          "alternatives": [
+            "Just go. I've got Emma covered.",
+            "Get going. I'll handle Emma and take her to school."
           ]
         },
         {
-          "speaker": "Mum",
-          "text": "Hurry up, or we'll be late again!",
-          "notes": [
-            {
-              "kind": "phrasal",
-              "text": "hurry up",
-              "explanation": "Go faster."
-            },
-            {
-              "kind": "chunk",
-              "text": "…or we'll be late",
-              "explanation": "Warns about what will happen."
-            }
+          "type": "line",
+          "speaker": "Jess",
+          "text": "Are you sure? Thank you! Love you!",
+          "alternatives": [
+            "You don't mind? Thanks, love you!",
+            "Really? You're amazing. See you tonight!"
           ]
+        }
+      ],
+      "takeaway": [
+        {
+          "kind": "object",
+          "text": "the ignition",
+          "explanation": "The place in a car where you put the key to start it.",
+          "example": "They were in the ignition."
+        },
+        {
+          "kind": "expression",
+          "text": "get out the door",
+          "explanation": "Manage to leave the house, especially when you're in a hurry.",
+          "example": "They're trying to get out the door."
+        },
+        {
+          "kind": "phrasal",
+          "text": "run out of / be out of",
+          "explanation": "\"We ran out of coffee\" = we used it all. \"We're out of coffee\" = there's none now.",
+          "example": "We're out of coffee, by the way."
+        },
+        {
+          "kind": "expression",
+          "text": "grab (something)",
+          "explanation": "Casual for get or buy quickly.",
+          "example": "I'll grab some on the way home."
+        },
+        {
+          "kind": "phrasal",
+          "text": "drop off",
+          "explanation": "Take someone somewhere and leave them there.",
+          "example": "I'll take care of Emma's lunch and drop her off."
+        },
+        {
+          "kind": "expression",
+          "text": "You're a lifesaver.",
+          "explanation": "Thanks someone who helped you a lot at exactly the right moment.",
+          "example": "Oh my gosh, you're a lifesaver."
+        },
+        {
+          "kind": "expression",
+          "text": "I've got … covered",
+          "explanation": "I'll take care of it, don't worry.",
+          "example": "Just go. I've got Emma covered."
+        },
+        {
+          "kind": "grammar",
+          "text": "Have you seen my keys?",
+          "explanation": "Present perfect: you care about the result now (where they are), not when you saw them.",
+          "example": "Have you seen my keys?"
+        },
+        {
+          "kind": "grammar",
+          "text": "gonna",
+          "explanation": "The spoken form of \"going to\". Natural in speech, but write \"going to\".",
+          "example": "I'm gonna be late again."
+        },
+        {
+          "kind": "grammar",
+          "text": "the third time I've been…",
+          "explanation": "After \"It's / This is the first, second, third time\", use the present perfect.",
+          "example": "This is the third time I've been late this month."
         }
       ]
     },
     {
-      "slug": "cleaning-up",
-      "title": "Cleaning up the house",
-      "description": "Tidying, washing up and doing chores together.",
-      "sentences": [
+      "slug": "whose-turn",
+      "title": "Whose turn is it?",
+      "scene": "Alex and Jordan are roommates. Alex comes home to a sink full of dirty dishes and a trash can that's overflowing — again.",
+      "dialogue": [
         {
-          "speaker": "Dad",
-          "text": "Could you put the plates away when you're done?",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "plates",
-              "explanation": "Flat dishes for food."
-            },
-            {
-              "kind": "phrasal",
-              "text": "put away",
-              "explanation": "Put something in its usual place."
-            },
-            {
-              "kind": "chunk",
-              "text": "Could you…?",
-              "explanation": "A polite way to ask."
-            }
+          "type": "line",
+          "speaker": "Alex",
+          "text": "Hey, whose turn was it to do the dishes?",
+          "alternatives": [
+            "Who was supposed to do the dishes today?",
+            "Wait, wasn't it your turn to do the dishes?"
           ]
         },
         {
-          "speaker": "Daughter",
-          "text": "Whose turn is it to do the washing-up?",
-          "notes": [
-            {
-              "kind": "chunk",
-              "text": "Whose turn is it to…?",
-              "explanation": "Asks who must do it this time."
-            },
-            {
-              "kind": "chunk",
-              "text": "do the washing-up",
-              "explanation": "Wash the dishes."
-            }
+          "type": "line",
+          "speaker": "Jordan",
+          "text": "Um… mine, I think. Sorry, I totally forgot.",
+          "alternatives": [
+            "Oh, that's on me. Sorry, it slipped my mind.",
+            "Yeah, that was me. My bad."
           ]
         },
         {
-          "speaker": "Mum",
-          "text": "Don't forget to take out the rubbish tonight.",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "rubbish",
-              "explanation": "Things you throw away (US: trash)."
-            },
-            {
-              "kind": "phrasal",
-              "text": "take out",
-              "explanation": "Carry something outside."
-            },
-            {
-              "kind": "chunk",
-              "text": "Don't forget to…",
-              "explanation": "Reminds someone to do something."
-            }
+          "type": "line",
+          "speaker": "Alex",
+          "text": "That's the third time this week, man.",
+          "alternatives": [
+            "Dude, that's like the third time this week.",
+            "This keeps happening."
           ]
         },
         {
-          "speaker": "Daughter",
-          "text": "The vacuum cleaner isn't working. I think it's broken.",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "vacuum cleaner",
-              "explanation": "A machine that sucks up dust."
-            },
-            {
-              "kind": "chunk",
-              "text": "I think it's broken",
-              "explanation": "It doesn't work any more."
-            }
+          "type": "line",
+          "speaker": "Jordan",
+          "text": "I know, I know. I've been swamped with work.",
+          "alternatives": [
+            "I know. Work's been crazy lately.",
+            "Sorry, I've had so much going on."
           ]
         },
         {
-          "speaker": "Dad",
-          "text": "Pick up your clothes from the floor, please.",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "clothes",
-              "explanation": "Things you wear."
-            },
-            {
-              "kind": "phrasal",
-              "text": "pick up",
-              "explanation": "Lift something from the floor."
-            }
+          "type": "line",
+          "speaker": "Alex",
+          "text": "I get it, but the sink's full and the trash is overflowing.",
+          "alternatives": [
+            "I get it, but the kitchen's kind of a mess right now.",
+            "Sure, but there's no room in the sink, and the trash is spilling over."
           ]
         },
         {
-          "speaker": "Mum",
-          "text": "Can you wipe the table? It's a bit sticky.",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "table",
-              "explanation": "Furniture with a flat top."
-            },
-            {
-              "kind": "chunk",
-              "text": "a bit sticky",
-              "explanation": "Slightly covered with something that glues."
-            }
+          "type": "line",
+          "speaker": "Jordan",
+          "text": "Okay, I'll take care of it right now.",
+          "alternatives": [
+            "Alright, I'll do it right now.",
+            "I'm on it."
           ]
         },
         {
-          "speaker": "Daughter",
-          "text": "Where do the towels go? In the cupboard?",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "towels",
-              "explanation": "Cloths to dry your body or hands."
-            },
-            {
-              "kind": "object",
-              "text": "cupboard",
-              "explanation": "Furniture with doors for storing things."
-            },
-            {
-              "kind": "chunk",
-              "text": "Where do… go?",
-              "explanation": "Asks where something belongs."
-            }
+          "type": "line",
+          "speaker": "Alex",
+          "text": "Maybe we should make a chore chart or something.",
+          "alternatives": [
+            "What if we put together a cleaning schedule?",
+            "We should probably set up some kind of chore schedule."
           ]
         },
         {
-          "speaker": "Dad",
-          "text": "Let's tidy up before the guests arrive.",
-          "notes": [
-            {
-              "kind": "phrasal",
-              "text": "tidy up",
-              "explanation": "Make a place clean and in order."
-            },
-            {
-              "kind": "chunk",
-              "text": "Let's…",
-              "explanation": "Suggests doing something together."
-            }
+          "type": "line",
+          "speaker": "Jordan",
+          "text": "Yeah, that's not a bad idea. Then nobody has an excuse.",
+          "alternatives": [
+            "Good idea. That way nobody can say they forgot.",
+            "I'm down. It'd make things a lot easier."
           ]
         },
         {
-          "speaker": "Mum",
-          "text": "Turn off the tap. You're wasting water.",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "tap",
-              "explanation": "Where water comes out in a sink."
-            },
-            {
-              "kind": "phrasal",
-              "text": "turn off",
-              "explanation": "Stop a machine or water."
-            }
+          "type": "line",
+          "speaker": "Alex",
+          "text": "And can you take the trash out on your way down?",
+          "alternatives": [
+            "Can you also take out the trash when you head out?",
+            "Oh, and grab the trash when you go downstairs?"
           ]
         },
         {
-          "speaker": "Daughter",
-          "text": "I'm done! Can I go out now?",
-          "notes": [
-            {
-              "kind": "chunk",
-              "text": "I'm done",
-              "explanation": "I have finished."
-            },
-            {
-              "kind": "phrasal",
-              "text": "go out",
-              "explanation": "Leave the house to have fun."
-            }
+          "type": "line",
+          "speaker": "Jordan",
+          "text": "Sure thing.",
+          "alternatives": [
+            "Yep, will do.",
+            "No problem."
           ]
+        }
+      ],
+      "takeaway": [
+        {
+          "kind": "object",
+          "text": "a chore chart",
+          "explanation": "A schedule that shows who does which household jobs.",
+          "example": "Maybe we should make a chore chart or something."
+        },
+        {
+          "kind": "adjective",
+          "text": "swamped",
+          "explanation": "Extremely busy, with too much to do.",
+          "example": "I've been swamped with work."
+        },
+        {
+          "kind": "adjective",
+          "text": "overflowing",
+          "explanation": "So full that it's spilling over the top.",
+          "example": "The trash is overflowing."
+        },
+        {
+          "kind": "expression",
+          "text": "It slipped my mind.",
+          "explanation": "I forgot. Softer and more natural than \"I forgot\".",
+          "example": "Sorry, it slipped my mind."
+        },
+        {
+          "kind": "expression",
+          "text": "That's on me. / My bad.",
+          "explanation": "Casual ways to admit that a mistake is your fault.",
+          "example": "Oh, that's on me."
+        },
+        {
+          "kind": "expression",
+          "text": "I'm on it.",
+          "explanation": "I'm dealing with it right now.",
+          "example": "I'm on it."
+        },
+        {
+          "kind": "expression",
+          "text": "I'm down.",
+          "explanation": "Informal: I agree, I'm in.",
+          "example": "I'm down. It'd make things a lot easier."
+        },
+        {
+          "kind": "expression",
+          "text": "on your way down / out",
+          "explanation": "While you're going there anyway.",
+          "example": "Can you take the trash out on your way down?"
+        },
+        {
+          "kind": "phrasal",
+          "text": "put together",
+          "explanation": "Create or organize something.",
+          "example": "What if we put together a cleaning schedule?"
+        },
+        {
+          "kind": "expression",
+          "text": "Sure thing.",
+          "explanation": "A friendly, very American \"yes\".",
+          "example": "Sure thing."
+        },
+        {
+          "kind": "grammar",
+          "text": "whose vs. who's",
+          "explanation": "\"Whose\" asks about possession (whose turn, whose phone). \"Who's\" = who is / who has.",
+          "example": "Whose turn was it to do the dishes?"
+        },
+        {
+          "kind": "grammar",
+          "text": "be supposed to",
+          "explanation": "Talks about what should happen because of a rule or plan.",
+          "example": "Who was supposed to do the dishes today?"
         }
       ]
     },
     {
-      "slug": "evening-living-room",
-      "title": "Evening in the living room",
-      "description": "TV, phones and relaxing after a long day.",
-      "sentences": [
+      "slug": "movie-night",
+      "title": "Movie night",
+      "scene": "It's Friday night. Nina, her brother Tom and their dad are on the couch trying to pick a movie. Nobody can agree, and the Wi-Fi isn't helping.",
+      "dialogue": [
         {
+          "type": "line",
           "speaker": "Dad",
-          "text": "Can you pass me the remote? It's on the sofa.",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "remote",
-              "explanation": "The small device that controls the TV."
-            },
-            {
-              "kind": "object",
-              "text": "sofa",
-              "explanation": "A long soft seat for several people."
-            },
-            {
-              "kind": "chunk",
-              "text": "Can you pass me…?",
-              "explanation": "Asks someone to give you something."
-            }
+          "text": "Okay, what are we watching? Somebody pick something.",
+          "alternatives": [
+            "So what's the plan? Someone choose a movie.",
+            "Alright, who's picking tonight?"
           ]
         },
         {
-          "speaker": "Son",
-          "text": "Do you mind if I plug my charger in here?",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "charger",
-              "explanation": "A cable that gives power to a phone."
-            },
-            {
-              "kind": "phrasal",
-              "text": "plug in",
-              "explanation": "Connect to electricity."
-            },
-            {
-              "kind": "chunk",
-              "text": "Do you mind if I…?",
-              "explanation": "Politely asks for permission."
-            }
+          "type": "line",
+          "speaker": "Nina",
+          "text": "How about a comedy? I'm not in the mood for anything heavy.",
+          "alternatives": [
+            "Can we do something funny? I don't want anything too intense.",
+            "Let's watch a comedy. I can't handle anything sad tonight."
           ]
         },
         {
-          "speaker": "Mum",
-          "text": "My phone died, so I couldn't get back to you.",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "phone",
-              "explanation": "A mobile phone."
-            },
-            {
-              "kind": "chunk",
-              "text": "My phone died",
-              "explanation": "The battery is empty."
-            },
-            {
-              "kind": "phrasal",
-              "text": "get back to",
-              "explanation": "Answer someone later."
-            }
+          "type": "line",
+          "speaker": "Tom",
+          "text": "Ugh, not another rom-com. Let's watch something scary.",
+          "alternatives": [
+            "Please, no rom-coms. How about a horror movie?",
+            "No way. I want something scary."
           ]
         },
         {
+          "type": "line",
           "speaker": "Dad",
-          "text": "No worries, I'll sort it out tomorrow.",
-          "notes": [
-            {
-              "kind": "chunk",
-              "text": "No worries",
-              "explanation": "It's not a problem."
-            },
-            {
-              "kind": "phrasal",
-              "text": "sort out",
-              "explanation": "Fix or organise a problem."
-            }
+          "text": "You guys can never agree on anything. Pass me the remote.",
+          "alternatives": [
+            "You two never agree. Hand me the remote.",
+            "Here we go again. Give me the remote."
           ]
         },
         {
-          "speaker": "Son",
-          "text": "Can you turn the TV down? I'm on the phone.",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "TV",
-              "explanation": "Television."
-            },
-            {
-              "kind": "phrasal",
-              "text": "turn down",
-              "explanation": "Make it quieter."
-            },
-            {
-              "kind": "chunk",
-              "text": "I'm on the phone",
-              "explanation": "I'm talking on the phone now."
-            }
+          "type": "line",
+          "speaker": "Nina",
+          "text": "Wait, the screen's frozen. Is the Wi-Fi down again?",
+          "alternatives": [
+            "Hold on, it's stuck loading. Is the internet out?",
+            "Why is it buffering? Is the Wi-Fi acting up again?"
           ]
         },
         {
-          "speaker": "Mum",
-          "text": "Shall we order a pizza tonight? I can't be bothered to cook.",
-          "notes": [
-            {
-              "kind": "chunk",
-              "text": "Shall we…?",
-              "explanation": "Suggests an idea."
-            },
-            {
-              "kind": "chunk",
-              "text": "I can't be bothered to…",
-              "explanation": "I'm too tired or lazy to do it."
-            }
+          "type": "line",
+          "speaker": "Tom",
+          "text": "Try turning the router off and on again.",
+          "alternatives": [
+            "Just restart the router.",
+            "Unplug the router and plug it back in."
           ]
         },
         {
+          "type": "action",
+          "text": "Dad restarts the router, and the movie starts loading."
+        },
+        {
+          "type": "line",
           "speaker": "Dad",
-          "text": "Switch off the lights in the kitchen, please.",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "lights",
-              "explanation": "Lamps that give light."
-            },
-            {
-              "kind": "phrasal",
-              "text": "switch off",
-              "explanation": "Stop a light or machine."
-            }
+          "text": "There we go. Now, should we order pizza or something?",
+          "alternatives": [
+            "Okay, we're back. Who wants pizza?",
+            "Perfect. Anyone up for ordering food?"
           ]
         },
         {
-          "speaker": "Son",
-          "text": "It's freezing in here. Can I turn the heating up?",
-          "notes": [
-            {
-              "kind": "object",
-              "text": "heating",
-              "explanation": "The system that makes a house warm."
-            },
-            {
-              "kind": "phrasal",
-              "text": "turn up",
-              "explanation": "Make it stronger or louder."
-            },
-            {
-              "kind": "chunk",
-              "text": "It's freezing",
-              "explanation": "It's very cold."
-            }
+          "type": "line",
+          "speaker": "Nina",
+          "text": "Yes, please. I'm starving.",
+          "alternatives": [
+            "Oh, definitely. I'm so hungry.",
+            "I'm in. I haven't eaten since lunch."
           ]
         },
         {
-          "speaker": "Mum",
-          "text": "I'm going to lie down for a bit. I'm exhausted.",
-          "notes": [
-            {
-              "kind": "phrasal",
-              "text": "lie down",
-              "explanation": "Put your body flat to rest."
-            },
-            {
-              "kind": "chunk",
-              "text": "for a bit",
-              "explanation": "For a short time."
-            }
+          "type": "line",
+          "speaker": "Tom",
+          "text": "Can we get it from the place down the street? Theirs is way better.",
+          "alternatives": [
+            "Let's get it from the place around the corner. It's so much better.",
+            "Not the chain one. The local place is way better."
           ]
         },
         {
+          "type": "line",
           "speaker": "Dad",
-          "text": "Good night! Don't stay up too late.",
-          "notes": [
-            {
-              "kind": "phrasal",
-              "text": "stay up",
-              "explanation": "Not go to bed."
-            }
+          "text": "Fine, but whoever picks the movie next time does the dishes.",
+          "alternatives": [
+            "Okay, but the next person who chooses the movie is cleaning up.",
+            "Deal. But next time, the movie picker cleans up."
           ]
+        }
+      ],
+      "takeaway": [
+        {
+          "kind": "object",
+          "text": "a rom-com",
+          "explanation": "Short for romantic comedy.",
+          "example": "Ugh, not another rom-com."
+        },
+        {
+          "kind": "object",
+          "text": "the router",
+          "explanation": "The box that gives your home its Wi-Fi.",
+          "example": "Try turning the router off and on again."
+        },
+        {
+          "kind": "adjective",
+          "text": "heavy",
+          "explanation": "About a movie or topic: serious and emotionally hard to watch.",
+          "example": "I'm not in the mood for anything heavy."
+        },
+        {
+          "kind": "adjective",
+          "text": "frozen",
+          "explanation": "About a screen: stuck and not moving.",
+          "example": "Wait, the screen's frozen."
+        },
+        {
+          "kind": "expression",
+          "text": "I'm not in the mood for…",
+          "explanation": "I don't feel like doing or having something right now.",
+          "example": "I'm not in the mood for anything heavy."
+        },
+        {
+          "kind": "expression",
+          "text": "be down / be out",
+          "explanation": "About the internet or a service: not working right now.",
+          "example": "Is the Wi-Fi down again?"
+        },
+        {
+          "kind": "phrasal",
+          "text": "act up",
+          "explanation": "When a machine (or a person) isn't working or behaving properly.",
+          "example": "Is the Wi-Fi acting up again?"
+        },
+        {
+          "kind": "phrasal",
+          "text": "turn off and on again",
+          "explanation": "Restart something, the classic fix for tech problems.",
+          "example": "Try turning the router off and on again."
+        },
+        {
+          "kind": "expression",
+          "text": "There we go.",
+          "explanation": "Said when something finally works.",
+          "example": "There we go."
+        },
+        {
+          "kind": "expression",
+          "text": "way better",
+          "explanation": "\"Way\" means \"much\" in casual speech: way better, way too late.",
+          "example": "Theirs is way better."
+        },
+        {
+          "kind": "expression",
+          "text": "Anyone up for…?",
+          "explanation": "Asks if people want to do something.",
+          "example": "Anyone up for ordering food?"
+        },
+        {
+          "kind": "grammar",
+          "text": "whoever + singular verb",
+          "explanation": "\"Whoever\" = the person who. It takes a singular verb.",
+          "example": "Whoever picks the movie next time does the dishes."
+        },
+        {
+          "kind": "grammar",
+          "text": "Theirs",
+          "explanation": "A possessive pronoun replacing \"their pizza\", so you don't repeat the noun.",
+          "example": "Theirs is way better."
         }
       ]
     }

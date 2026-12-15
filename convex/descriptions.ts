@@ -50,7 +50,11 @@ export const create = mutation({
       .first()
     if (described) throw new Error("You have already described this picture.")
     return await ctx.db.insert("descriptions", {
-      picture: { slug: picture.slug, title: picture.title, image: picture.image },
+      picture: {
+        slug: picture.slug,
+        title: picture.title,
+        image: picture.image,
+      },
       original,
       status: "pending",
     })

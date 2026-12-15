@@ -118,4 +118,47 @@ export default defineSchema({
     hard: v.array(v.number()),
     completedAt: v.optional(v.number()),
   }).index("by_lesson", ["lessonId"]),
+
+  // Shadowing en scènes : situation → dialogue → autres façons de le dire →
+  // language takeaway → répétition réplique par réplique
+  shadowScenes: defineTable({
+    categoryId: v.id("shadowCategories"),
+    slug: v.string(),
+    title: v.string(),
+    order: v.number(),
+    scene: v.string(),
+    dialogue: v.array(
+      v.union(
+        v.object({ type: v.literal("action"), text: v.string() }),
+        v.object({
+          type: v.literal("line"),
+          speaker: v.string(),
+          text: v.string(),
+          alternatives: v.array(v.string()),
+        })
+      )
+    ),
+    takeaway: v.array(
+      v.object({
+        kind: v.union(
+          v.literal("object"),
+          v.literal("adjective"),
+          v.literal("phrasal"),
+          v.literal("expression"),
+          v.literal("grammar")
+        ),
+        text: v.string(),
+        explanation: v.string(),
+        example: v.optional(v.string()),
+      })
+    ),
+  }).index("by_category_and_slug", ["categoryId", "slug"]),
+
+  // Progression : positions des répliques répétées (parmi les répliques seules)
+  shadowSceneProgress: defineTable({
+    sceneId: v.id("shadowScenes"),
+    done: v.array(v.number()),
+    hard: v.array(v.number()),
+    completedAt: v.optional(v.number()),
+  }).index("by_scene", ["sceneId"]),
 })

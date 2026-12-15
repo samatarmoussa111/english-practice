@@ -38,7 +38,7 @@ Complètement séparées des writings : table `descriptions`, fonctions `convex/
 # Données
 
 - Photos à décrire : `data/pictures/pictures.json` + `public/pictures/`.
-- Shadowing : une catégorie de situations par fichier `data/shadowing/<catégorie>.json` (leçons de 10 phrases simples du quotidien, chacune avec ses notes `object` / `phrasal` / `chunk` expliquées en anglais), déclarée dans `SHADOWING` de `convex/seed.ts`.
+- Shadowing : une catégorie de situations par fichier `data/shadowing/<catégorie>.json`, déclarée dans `SHADOWING` de `convex/seed.ts`. Chaque scène : `scene` (la situation), `dialogue` (répliques `line` avec `speaker`, `text`, `alternatives` = 1 à 3 autres façons naturelles de le dire, et actions `action`), `takeaway` (`object` / `adjective` / `phrasal` / `expression` / `grammar`, avec `explanation` et `example` tiré du dialogue). Anglais américain parlé, niveau B2-C1 : pas de vocabulaire évident dans le takeaway, phrasal verbs et chunks seulement quand c'est naturel.
 
 - Vocabulaire : `data/vocab/<thème>.json` + photos dans `public/vocab/<thème>/`, déclarés dans `convex/seed.ts`.
 - Sujets de writing : `data/writing/subjects.json`.

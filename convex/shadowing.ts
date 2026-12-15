@@ -1,23 +1,28 @@
 import { v } from "convex/values"
-import { mutation, query } from "./_generated/server"
+import { internalMutation, mutation, query } from "./_generated/server"
 import type { QueryCtx } from "./_generated/server"
-import type { Id } from "./_generated/dataModel"
+import type { Doc, Id } from "./_generated/dataModel"
 
-// Shadowing : écouter une phrase, la répéter, passer à la suivante.
+// Shadowing en scènes : lire la scène, voir d'autres façons de dire chaque
+// réplique, le language takeaway, puis répéter le dialogue réplique par réplique.
 
-async function getProgress(ctx: QueryCtx, lessonId: Id<"shadowLessons">) {
+async function getProgress(ctx: QueryCtx, sceneId: Id<"shadowScenes">) {
   return await ctx.db
-    .query("shadowProgress")
-    .withIndex("by_lesson", (q) => q.eq("lessonId", lessonId))
+    .query("shadowSceneProgress")
+    .withIndex("by_scene", (q) => q.eq("sceneId", sceneId))
     .unique()
 }
 
-async function lessonsOf(ctx: QueryCtx, categoryId: Id<"shadowCategories">) {
-  const lessons = await ctx.db
-    .query("shadowLessons")
+async function scenesOf(ctx: QueryCtx, categoryId: Id<"shadowCategories">) {
+  const scenes = await ctx.db
+    .query("shadowScenes")
     .withIndex("by_category_and_slug", (q) => q.eq("categoryId", categoryId))
     .take(100)
-  return lessons.sort((a, b) => a.order - b.order)
+  return scenes.sort((a, b) => a.order - b.order)
+}
+
+function lineCount(scene: Doc<"shadowScenes">) {
+  return scene.dialogue.filter((d) => d.type === "line").length
 }
 
 export const listCategories = query({
@@ -27,21 +32,17 @@ export const listCategories = query({
     categories.sort((a, b) => a.order - b.order)
     return await Promise.all(
       categories.map(async (c) => {
-        const lessons = await lessonsOf(ctx, c._id)
+        const scenes = await scenesOf(ctx, c._id)
         let completed = 0
-        let sentences = 0
-        for (const l of lessons) {
-          sentences += l.sentences.length
-          const progress = await getProgress(ctx, l._id)
-          if (progress?.completedAt) completed++
+        for (const sc of scenes) {
+          if ((await getProgress(ctx, sc._id))?.completedAt) completed++
         }
         return {
           slug: c.slug,
           title: c.title,
           description: c.description,
-          lessonCount: lessons.length,
+          sceneCount: scenes.length,
           completed,
-          sentences,
         }
       })
     )
@@ -56,19 +57,19 @@ export const getCategory = query({
       .withIndex("by_slug", (q) => q.eq("slug", slug))
       .unique()
     if (!category) return null
-    const lessons = await lessonsOf(ctx, category._id)
+    const scenes = await scenesOf(ctx, category._id)
     return {
       slug: category.slug,
       title: category.title,
       description: category.description,
-      lessons: await Promise.all(
-        lessons.map(async (l) => {
-          const progress = await getProgress(ctx, l._id)
+      scenes: await Promise.all(
+        scenes.map(async (sc) => {
+          const progress = await getProgress(ctx, sc._id)
           return {
-            slug: l.slug,
-            title: l.title,
-            description: l.description,
-            sentenceCount: l.sentences.length,
+            slug: sc.slug,
+            title: sc.title,
+            scene: sc.scene,
+            lineCount: lineCount(sc),
             doneCount: progress?.done.length ?? 0,
             hardCount: progress?.hard.length ?? 0,
             completed: !!progress?.completedAt,
@@ -79,54 +80,55 @@ export const getCategory = query({
   },
 })
 
-export const getLesson = query({
-  args: { category: v.string(), lesson: v.string() },
+export const getScene = query({
+  args: { category: v.string(), scene: v.string() },
   handler: async (ctx, args) => {
     const category = await ctx.db
       .query("shadowCategories")
       .withIndex("by_slug", (q) => q.eq("slug", args.category))
       .unique()
     if (!category) return null
-    const lessons = await lessonsOf(ctx, category._id)
-    const index = lessons.findIndex((l) => l.slug === args.lesson)
+    const scenes = await scenesOf(ctx, category._id)
+    const index = scenes.findIndex((s) => s.slug === args.scene)
     if (index < 0) return null
-    const lesson = lessons[index]
-    const progress = await getProgress(ctx, lesson._id)
+    const scene = scenes[index]
+    const progress = await getProgress(ctx, scene._id)
+    const next = scenes[index + 1]
     return {
-      _id: lesson._id,
-      title: lesson.title,
-      description: lesson.description,
-      sentences: lesson.sentences,
+      _id: scene._id,
+      title: scene.title,
+      scene: scene.scene,
+      dialogue: scene.dialogue,
+      takeaway: scene.takeaway,
       category: { slug: category.slug, title: category.title },
-      next: lessons[index + 1]
-        ? { slug: lessons[index + 1].slug, title: lessons[index + 1].title }
-        : null,
+      next: next ? { slug: next.slug, title: next.title } : null,
       done: progress?.done ?? [],
       hard: progress?.hard ?? [],
     }
   },
 })
 
-// Marque une phrase comme répétée ; la leçon est terminée quand toutes le sont
+// Marque une réplique comme répétée ; la scène est terminée quand toutes le sont
 export const markDone = mutation({
-  args: { lessonId: v.id("shadowLessons"), index: v.number() },
-  handler: async (ctx, { lessonId, index }) => {
-    const lesson = await ctx.db.get(lessonId)
-    if (!lesson || index < 0 || index >= lesson.sentences.length) {
-      throw new Error("Sentence not found.")
+  args: { sceneId: v.id("shadowScenes"), index: v.number() },
+  handler: async (ctx, { sceneId, index }) => {
+    const scene = await ctx.db.get(sceneId)
+    const total = scene ? lineCount(scene) : 0
+    if (!scene || index < 0 || index >= total) {
+      throw new Error("Line not found.")
     }
-    const progress = await getProgress(ctx, lessonId)
+    const progress = await getProgress(ctx, sceneId)
     const done = progress?.done ?? []
     if (done.includes(index)) return
     const next = [...done, index]
     const completedAt =
-      next.length >= lesson.sentences.length
+      next.length >= total
         ? (progress?.completedAt ?? Date.now())
         : progress?.completedAt
     if (progress) await ctx.db.patch(progress._id, { done: next, completedAt })
     else
-      await ctx.db.insert("shadowProgress", {
-        lessonId,
+      await ctx.db.insert("shadowSceneProgress", {
+        sceneId,
         done: next,
         hard: [],
         completedAt,
@@ -134,21 +136,43 @@ export const markDone = mutation({
   },
 })
 
-// Ajoute ou retire une phrase de la liste « difficile, à revoir »
+// Ajoute ou retire une réplique de la liste « difficile, à revoir »
 export const toggleHard = mutation({
-  args: { lessonId: v.id("shadowLessons"), index: v.number() },
-  handler: async (ctx, { lessonId, index }) => {
-    const lesson = await ctx.db.get(lessonId)
-    if (!lesson || index < 0 || index >= lesson.sentences.length) {
-      throw new Error("Sentence not found.")
+  args: { sceneId: v.id("shadowScenes"), index: v.number() },
+  handler: async (ctx, { sceneId, index }) => {
+    const scene = await ctx.db.get(sceneId)
+    if (!scene || index < 0 || index >= lineCount(scene)) {
+      throw new Error("Line not found.")
     }
-    const progress = await getProgress(ctx, lessonId)
+    const progress = await getProgress(ctx, sceneId)
     const hard = progress?.hard ?? []
     const next = hard.includes(index)
       ? hard.filter((i) => i !== index)
       : [...hard, index]
     if (progress) await ctx.db.patch(progress._id, { hard: next })
     else
-      await ctx.db.insert("shadowProgress", { lessonId, done: [], hard: next })
+      await ctx.db.insert("shadowSceneProgress", {
+        sceneId,
+        done: [],
+        hard: next,
+      })
+  },
+})
+
+// Supprime l'ancien format (leçons de phrases isolées). À lancer une fois :
+// npx convex run shadowing:dropOldLessons [--prod]
+export const dropOldLessons = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    let removed = 0
+    for (const p of await ctx.db.query("shadowProgress").take(500)) {
+      await ctx.db.delete(p._id)
+      removed++
+    }
+    for (const l of await ctx.db.query("shadowLessons").take(500)) {
+      await ctx.db.delete(l._id)
+      removed++
+    }
+    return `${removed} ancien(s) document(s) supprimé(s)`
   },
 })
