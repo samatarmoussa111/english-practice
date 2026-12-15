@@ -76,4 +76,46 @@ export default defineSchema({
   })
     .index("by_status", ["status"])
     .index("by_subject", ["subject"]),
+
+  // Shadowing : catégories de situations → leçons → phrases à répéter.
+  // Source : data/shadowing/<catégorie>.json (importé par seed:run)
+  shadowCategories: defineTable({
+    slug: v.string(),
+    title: v.string(),
+    description: v.string(),
+    order: v.number(),
+  }).index("by_slug", ["slug"]),
+
+  shadowLessons: defineTable({
+    categoryId: v.id("shadowCategories"),
+    slug: v.string(),
+    title: v.string(),
+    description: v.string(),
+    order: v.number(),
+    sentences: v.array(
+      v.object({
+        speaker: v.string(),
+        text: v.string(),
+        notes: v.array(
+          v.object({
+            kind: v.union(
+              v.literal("object"),
+              v.literal("phrasal"),
+              v.literal("chunk")
+            ),
+            text: v.string(),
+            explanation: v.string(),
+          })
+        ),
+      })
+    ),
+  }).index("by_category_and_slug", ["categoryId", "slug"]),
+
+  // Progression de l'utilisateur dans une leçon
+  shadowProgress: defineTable({
+    lessonId: v.id("shadowLessons"),
+    done: v.array(v.number()),
+    hard: v.array(v.number()),
+    completedAt: v.optional(v.number()),
+  }).index("by_lesson", ["lessonId"]),
 })

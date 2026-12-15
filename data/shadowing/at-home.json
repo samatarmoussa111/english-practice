@@ -1,0 +1,559 @@
+{
+  "slug": "at-home",
+  "title": "At home",
+  "description": "Everyday sentences in the kitchen, the living room and around the house.",
+  "order": 0,
+  "lessons": [
+    {
+      "slug": "morning-kitchen",
+      "title": "Morning in the kitchen",
+      "description": "Breakfast, coffee and getting ready to leave.",
+      "sentences": [
+        {
+          "speaker": "Mum",
+          "text": "Can you turn on the kettle? I'm dying for a tea.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "kettle",
+              "explanation": "An electric pot that boils water."
+            },
+            {
+              "kind": "phrasal",
+              "text": "turn on",
+              "explanation": "Start a machine or a light."
+            },
+            {
+              "kind": "chunk",
+              "text": "I'm dying for…",
+              "explanation": "I really want something now."
+            }
+          ]
+        },
+        {
+          "speaker": "Dad",
+          "text": "We've run out of milk, so I'll pick some up later.",
+          "notes": [
+            {
+              "kind": "phrasal",
+              "text": "run out of",
+              "explanation": "Have none left."
+            },
+            {
+              "kind": "phrasal",
+              "text": "pick up",
+              "explanation": "Buy or collect something on your way."
+            },
+            {
+              "kind": "chunk",
+              "text": "so I'll… later",
+              "explanation": "Says what you will do to fix it."
+            }
+          ]
+        },
+        {
+          "speaker": "Son",
+          "text": "Is there any bread left, or did you finish it?",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "bread",
+              "explanation": "Food made from flour, often sliced for toast."
+            },
+            {
+              "kind": "chunk",
+              "text": "Is there any… left?",
+              "explanation": "Asks if some of something still remains."
+            }
+          ]
+        },
+        {
+          "speaker": "Mum",
+          "text": "Put the butter back in the fridge when you're done.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "fridge",
+              "explanation": "Short for refrigerator."
+            },
+            {
+              "kind": "phrasal",
+              "text": "put back",
+              "explanation": "Return something to its place."
+            },
+            {
+              "kind": "chunk",
+              "text": "when you're done",
+              "explanation": "After you finish."
+            }
+          ]
+        },
+        {
+          "speaker": "Dad",
+          "text": "Hang on, the toast is burning!",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "toast",
+              "explanation": "Bread made hot and brown in a toaster."
+            },
+            {
+              "kind": "phrasal",
+              "text": "hang on",
+              "explanation": "Wait a moment."
+            }
+          ]
+        },
+        {
+          "speaker": "Son",
+          "text": "I can't find my keys. Have you seen them anywhere?",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "keys",
+              "explanation": "Small metal objects that open doors."
+            },
+            {
+              "kind": "chunk",
+              "text": "Have you seen… anywhere?",
+              "explanation": "Asks for help to find something."
+            }
+          ]
+        },
+        {
+          "speaker": "Mum",
+          "text": "They're on the table, next to your phone.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "table",
+              "explanation": "Furniture with a flat top."
+            },
+            {
+              "kind": "chunk",
+              "text": "next to",
+              "explanation": "Very close, at the side of."
+            }
+          ]
+        },
+        {
+          "speaker": "Dad",
+          "text": "I'm about to head out. Do you need anything?",
+          "notes": [
+            {
+              "kind": "phrasal",
+              "text": "head out",
+              "explanation": "Leave a place."
+            },
+            {
+              "kind": "chunk",
+              "text": "I'm about to…",
+              "explanation": "I will do it in a few seconds."
+            },
+            {
+              "kind": "chunk",
+              "text": "Do you need anything?",
+              "explanation": "A kind offer to help."
+            }
+          ]
+        },
+        {
+          "speaker": "Son",
+          "text": "Can you give me a lift to school?",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "give someone a lift",
+              "explanation": "Take someone somewhere in your car."
+            }
+          ]
+        },
+        {
+          "speaker": "Mum",
+          "text": "Hurry up, or we'll be late again!",
+          "notes": [
+            {
+              "kind": "phrasal",
+              "text": "hurry up",
+              "explanation": "Go faster."
+            },
+            {
+              "kind": "chunk",
+              "text": "…or we'll be late",
+              "explanation": "Warns about what will happen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cleaning-up",
+      "title": "Cleaning up the house",
+      "description": "Tidying, washing up and doing chores together.",
+      "sentences": [
+        {
+          "speaker": "Dad",
+          "text": "Could you put the plates away when you're done?",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "plates",
+              "explanation": "Flat dishes for food."
+            },
+            {
+              "kind": "phrasal",
+              "text": "put away",
+              "explanation": "Put something in its usual place."
+            },
+            {
+              "kind": "chunk",
+              "text": "Could you…?",
+              "explanation": "A polite way to ask."
+            }
+          ]
+        },
+        {
+          "speaker": "Daughter",
+          "text": "Whose turn is it to do the washing-up?",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "Whose turn is it to…?",
+              "explanation": "Asks who must do it this time."
+            },
+            {
+              "kind": "chunk",
+              "text": "do the washing-up",
+              "explanation": "Wash the dishes."
+            }
+          ]
+        },
+        {
+          "speaker": "Mum",
+          "text": "Don't forget to take out the rubbish tonight.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "rubbish",
+              "explanation": "Things you throw away (US: trash)."
+            },
+            {
+              "kind": "phrasal",
+              "text": "take out",
+              "explanation": "Carry something outside."
+            },
+            {
+              "kind": "chunk",
+              "text": "Don't forget to…",
+              "explanation": "Reminds someone to do something."
+            }
+          ]
+        },
+        {
+          "speaker": "Daughter",
+          "text": "The vacuum cleaner isn't working. I think it's broken.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "vacuum cleaner",
+              "explanation": "A machine that sucks up dust."
+            },
+            {
+              "kind": "chunk",
+              "text": "I think it's broken",
+              "explanation": "It doesn't work any more."
+            }
+          ]
+        },
+        {
+          "speaker": "Dad",
+          "text": "Pick up your clothes from the floor, please.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "clothes",
+              "explanation": "Things you wear."
+            },
+            {
+              "kind": "phrasal",
+              "text": "pick up",
+              "explanation": "Lift something from the floor."
+            }
+          ]
+        },
+        {
+          "speaker": "Mum",
+          "text": "Can you wipe the table? It's a bit sticky.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "table",
+              "explanation": "Furniture with a flat top."
+            },
+            {
+              "kind": "chunk",
+              "text": "a bit sticky",
+              "explanation": "Slightly covered with something that glues."
+            }
+          ]
+        },
+        {
+          "speaker": "Daughter",
+          "text": "Where do the towels go? In the cupboard?",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "towels",
+              "explanation": "Cloths to dry your body or hands."
+            },
+            {
+              "kind": "object",
+              "text": "cupboard",
+              "explanation": "Furniture with doors for storing things."
+            },
+            {
+              "kind": "chunk",
+              "text": "Where do… go?",
+              "explanation": "Asks where something belongs."
+            }
+          ]
+        },
+        {
+          "speaker": "Dad",
+          "text": "Let's tidy up before the guests arrive.",
+          "notes": [
+            {
+              "kind": "phrasal",
+              "text": "tidy up",
+              "explanation": "Make a place clean and in order."
+            },
+            {
+              "kind": "chunk",
+              "text": "Let's…",
+              "explanation": "Suggests doing something together."
+            }
+          ]
+        },
+        {
+          "speaker": "Mum",
+          "text": "Turn off the tap. You're wasting water.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "tap",
+              "explanation": "Where water comes out in a sink."
+            },
+            {
+              "kind": "phrasal",
+              "text": "turn off",
+              "explanation": "Stop a machine or water."
+            }
+          ]
+        },
+        {
+          "speaker": "Daughter",
+          "text": "I'm done! Can I go out now?",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "I'm done",
+              "explanation": "I have finished."
+            },
+            {
+              "kind": "phrasal",
+              "text": "go out",
+              "explanation": "Leave the house to have fun."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "evening-living-room",
+      "title": "Evening in the living room",
+      "description": "TV, phones and relaxing after a long day.",
+      "sentences": [
+        {
+          "speaker": "Dad",
+          "text": "Can you pass me the remote? It's on the sofa.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "remote",
+              "explanation": "The small device that controls the TV."
+            },
+            {
+              "kind": "object",
+              "text": "sofa",
+              "explanation": "A long soft seat for several people."
+            },
+            {
+              "kind": "chunk",
+              "text": "Can you pass me…?",
+              "explanation": "Asks someone to give you something."
+            }
+          ]
+        },
+        {
+          "speaker": "Son",
+          "text": "Do you mind if I plug my charger in here?",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "charger",
+              "explanation": "A cable that gives power to a phone."
+            },
+            {
+              "kind": "phrasal",
+              "text": "plug in",
+              "explanation": "Connect to electricity."
+            },
+            {
+              "kind": "chunk",
+              "text": "Do you mind if I…?",
+              "explanation": "Politely asks for permission."
+            }
+          ]
+        },
+        {
+          "speaker": "Mum",
+          "text": "My phone died, so I couldn't get back to you.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "phone",
+              "explanation": "A mobile phone."
+            },
+            {
+              "kind": "chunk",
+              "text": "My phone died",
+              "explanation": "The battery is empty."
+            },
+            {
+              "kind": "phrasal",
+              "text": "get back to",
+              "explanation": "Answer someone later."
+            }
+          ]
+        },
+        {
+          "speaker": "Dad",
+          "text": "No worries, I'll sort it out tomorrow.",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "No worries",
+              "explanation": "It's not a problem."
+            },
+            {
+              "kind": "phrasal",
+              "text": "sort out",
+              "explanation": "Fix or organise a problem."
+            }
+          ]
+        },
+        {
+          "speaker": "Son",
+          "text": "Can you turn the TV down? I'm on the phone.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "TV",
+              "explanation": "Television."
+            },
+            {
+              "kind": "phrasal",
+              "text": "turn down",
+              "explanation": "Make it quieter."
+            },
+            {
+              "kind": "chunk",
+              "text": "I'm on the phone",
+              "explanation": "I'm talking on the phone now."
+            }
+          ]
+        },
+        {
+          "speaker": "Mum",
+          "text": "Shall we order a pizza tonight? I can't be bothered to cook.",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "Shall we…?",
+              "explanation": "Suggests an idea."
+            },
+            {
+              "kind": "chunk",
+              "text": "I can't be bothered to…",
+              "explanation": "I'm too tired or lazy to do it."
+            }
+          ]
+        },
+        {
+          "speaker": "Dad",
+          "text": "Switch off the lights in the kitchen, please.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "lights",
+              "explanation": "Lamps that give light."
+            },
+            {
+              "kind": "phrasal",
+              "text": "switch off",
+              "explanation": "Stop a light or machine."
+            }
+          ]
+        },
+        {
+          "speaker": "Son",
+          "text": "It's freezing in here. Can I turn the heating up?",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "heating",
+              "explanation": "The system that makes a house warm."
+            },
+            {
+              "kind": "phrasal",
+              "text": "turn up",
+              "explanation": "Make it stronger or louder."
+            },
+            {
+              "kind": "chunk",
+              "text": "It's freezing",
+              "explanation": "It's very cold."
+            }
+          ]
+        },
+        {
+          "speaker": "Mum",
+          "text": "I'm going to lie down for a bit. I'm exhausted.",
+          "notes": [
+            {
+              "kind": "phrasal",
+              "text": "lie down",
+              "explanation": "Put your body flat to rest."
+            },
+            {
+              "kind": "chunk",
+              "text": "for a bit",
+              "explanation": "For a short time."
+            }
+          ]
+        },
+        {
+          "speaker": "Dad",
+          "text": "Good night! Don't stay up too late.",
+          "notes": [
+            {
+              "kind": "phrasal",
+              "text": "stay up",
+              "explanation": "Not go to bed."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

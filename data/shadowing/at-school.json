@@ -1,0 +1,504 @@
+{
+  "slug": "at-school",
+  "title": "At school",
+  "description": "Teachers, students, parents and staff in a normal school day.",
+  "order": 1,
+  "lessons": [
+    {
+      "slug": "in-class",
+      "title": "In class: teacher and students",
+      "description": "Instructions, questions and homework.",
+      "sentences": [
+        {
+          "speaker": "Teacher",
+          "text": "Good morning, everyone. Take out your books, please.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "books",
+              "explanation": "School books for the lesson."
+            },
+            {
+              "kind": "phrasal",
+              "text": "take out",
+              "explanation": "Get something out of a bag."
+            }
+          ]
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Open your books at page twenty-five.",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "at page…",
+              "explanation": "The way to say which page."
+            }
+          ]
+        },
+        {
+          "speaker": "Student",
+          "text": "Sorry I'm late. I missed the bus.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "bus",
+              "explanation": "A big vehicle for many passengers."
+            },
+            {
+              "kind": "chunk",
+              "text": "Sorry I'm late",
+              "explanation": "A quick apology for arriving late."
+            }
+          ]
+        },
+        {
+          "speaker": "Student",
+          "text": "Can I borrow a pen? I left mine at home.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "pen",
+              "explanation": "Used to write with ink."
+            },
+            {
+              "kind": "chunk",
+              "text": "Can I borrow…?",
+              "explanation": "Asks to use something and give it back."
+            },
+            {
+              "kind": "chunk",
+              "text": "I left mine at home",
+              "explanation": "I forgot it at home."
+            }
+          ]
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Could you read the first sentence out loud?",
+          "notes": [
+            {
+              "kind": "phrasal",
+              "text": "read out",
+              "explanation": "Read so everyone can hear."
+            },
+            {
+              "kind": "chunk",
+              "text": "out loud",
+              "explanation": "With your voice, not silently."
+            }
+          ]
+        },
+        {
+          "speaker": "Student",
+          "text": "Sorry, could you say that again, please?",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "Could you say that again?",
+              "explanation": "Asks someone to repeat."
+            }
+          ]
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Write it down in your notebook.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "notebook",
+              "explanation": "A small book for writing notes."
+            },
+            {
+              "kind": "phrasal",
+              "text": "write down",
+              "explanation": "Write something so you remember it."
+            }
+          ]
+        },
+        {
+          "speaker": "Student",
+          "text": "How do you spell that word?",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "How do you spell…?",
+              "explanation": "Asks for the letters of a word."
+            }
+          ]
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Hand in your homework by Friday.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "homework",
+              "explanation": "Work to do at home."
+            },
+            {
+              "kind": "phrasal",
+              "text": "hand in",
+              "explanation": "Give your work to the teacher."
+            },
+            {
+              "kind": "chunk",
+              "text": "by Friday",
+              "explanation": "Before or on Friday at the latest."
+            }
+          ]
+        },
+        {
+          "speaker": "Teacher",
+          "text": "That's it for today. See you on Monday!",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "That's it for today",
+              "explanation": "The lesson is finished."
+            },
+            {
+              "kind": "chunk",
+              "text": "See you on…",
+              "explanation": "Goodbye until that day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "staff-room",
+      "title": "In the staff room",
+      "description": "Teachers and school staff between lessons.",
+      "sentences": [
+        {
+          "speaker": "Teacher",
+          "text": "The photocopier has broken down again.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "photocopier",
+              "explanation": "A machine that makes paper copies."
+            },
+            {
+              "kind": "phrasal",
+              "text": "break down",
+              "explanation": "Stop working."
+            }
+          ]
+        },
+        {
+          "speaker": "Secretary",
+          "text": "I'll call the technician and get it fixed.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "technician",
+              "explanation": "A person who repairs machines."
+            },
+            {
+              "kind": "chunk",
+              "text": "get it fixed",
+              "explanation": "Ask someone to repair it."
+            }
+          ]
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Do you have a minute? I need to talk to you about Sam.",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "Do you have a minute?",
+              "explanation": "Asks if someone has time to talk."
+            },
+            {
+              "kind": "chunk",
+              "text": "I need to talk to you about…",
+              "explanation": "Introduces a subject."
+            }
+          ]
+        },
+        {
+          "speaker": "Head teacher",
+          "text": "Sure. Is everything okay with him?",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "Is everything okay with…?",
+              "explanation": "Asks if there is a problem."
+            }
+          ]
+        },
+        {
+          "speaker": "Teacher",
+          "text": "He keeps falling asleep in class.",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "He keeps…",
+              "explanation": "He does it again and again."
+            },
+            {
+              "kind": "chunk",
+              "text": "fall asleep",
+              "explanation": "Start sleeping."
+            }
+          ]
+        },
+        {
+          "speaker": "Head teacher",
+          "text": "Let's set up a meeting with his parents.",
+          "notes": [
+            {
+              "kind": "phrasal",
+              "text": "set up",
+              "explanation": "Organise or arrange."
+            },
+            {
+              "kind": "chunk",
+              "text": "Let's…",
+              "explanation": "Suggests doing something together."
+            }
+          ]
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Is there any coffee left? I didn't sleep well.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "coffee",
+              "explanation": "A hot drink that keeps you awake."
+            },
+            {
+              "kind": "chunk",
+              "text": "Is there any… left?",
+              "explanation": "Asks if some still remains."
+            }
+          ]
+        },
+        {
+          "speaker": "Secretary",
+          "text": "The kettle's just boiled. Help yourself.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "kettle",
+              "explanation": "An electric pot that boils water."
+            },
+            {
+              "kind": "chunk",
+              "text": "Help yourself",
+              "explanation": "Take some, you don't need to ask."
+            }
+          ]
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Can you cover my class at two? I have a doctor's appointment.",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "cover a class",
+              "explanation": "Teach a class for another teacher."
+            },
+            {
+              "kind": "chunk",
+              "text": "a doctor's appointment",
+              "explanation": "A planned visit to the doctor."
+            }
+          ]
+        },
+        {
+          "speaker": "Head teacher",
+          "text": "No problem. Just leave the lesson plan on my desk.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "desk",
+              "explanation": "A table for working."
+            },
+            {
+              "kind": "chunk",
+              "text": "lesson plan",
+              "explanation": "A teacher's plan for a lesson."
+            },
+            {
+              "kind": "chunk",
+              "text": "No problem",
+              "explanation": "Yes, I can do it easily."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "school-office",
+      "title": "At the school office",
+      "description": "Parents, students and the secretary.",
+      "sentences": [
+        {
+          "speaker": "Parent",
+          "text": "Hello, I'm here to pick up my son. He's not feeling well.",
+          "notes": [
+            {
+              "kind": "phrasal",
+              "text": "pick up",
+              "explanation": "Collect someone from a place."
+            },
+            {
+              "kind": "chunk",
+              "text": "I'm here to…",
+              "explanation": "Explains why you came."
+            },
+            {
+              "kind": "chunk",
+              "text": "He's not feeling well",
+              "explanation": "He is a bit ill."
+            }
+          ]
+        },
+        {
+          "speaker": "Secretary",
+          "text": "Of course. Could you sign this form, please?",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "form",
+              "explanation": "A paper with questions to fill in."
+            },
+            {
+              "kind": "chunk",
+              "text": "Of course",
+              "explanation": "Yes, certainly."
+            }
+          ]
+        },
+        {
+          "speaker": "Parent",
+          "text": "Do I need to fill in anything else?",
+          "notes": [
+            {
+              "kind": "phrasal",
+              "text": "fill in",
+              "explanation": "Write information in a form."
+            }
+          ]
+        },
+        {
+          "speaker": "Secretary",
+          "text": "No, that's all. He's waiting in the nurse's office.",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "That's all",
+              "explanation": "Nothing more is needed."
+            },
+            {
+              "kind": "chunk",
+              "text": "nurse's office",
+              "explanation": "The room where the school nurse works."
+            }
+          ]
+        },
+        {
+          "speaker": "Student",
+          "text": "Excuse me, I've lost my jacket. Has anyone handed it in?",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "jacket",
+              "explanation": "A short coat."
+            },
+            {
+              "kind": "phrasal",
+              "text": "hand in",
+              "explanation": "Give a found object to the office."
+            },
+            {
+              "kind": "chunk",
+              "text": "Excuse me",
+              "explanation": "A polite way to start a question."
+            }
+          ]
+        },
+        {
+          "speaker": "Secretary",
+          "text": "Have a look in the lost property box over there.",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "Have a look",
+              "explanation": "Look and check."
+            },
+            {
+              "kind": "chunk",
+              "text": "lost property",
+              "explanation": "Things people have lost and left."
+            }
+          ]
+        },
+        {
+          "speaker": "Student",
+          "text": "Found it! Thanks a lot.",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "Found it!",
+              "explanation": "I have found it now."
+            },
+            {
+              "kind": "chunk",
+              "text": "Thanks a lot",
+              "explanation": "Thank you very much."
+            }
+          ]
+        },
+        {
+          "speaker": "Parent",
+          "text": "When does the school year start?",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "When does… start?",
+              "explanation": "Asks about the start date."
+            }
+          ]
+        },
+        {
+          "speaker": "Secretary",
+          "text": "On the fourth of September. You'll get a letter about it.",
+          "notes": [
+            {
+              "kind": "object",
+              "text": "letter",
+              "explanation": "A written message sent by post or email."
+            },
+            {
+              "kind": "chunk",
+              "text": "the fourth of September",
+              "explanation": "How to say a date."
+            }
+          ]
+        },
+        {
+          "speaker": "Parent",
+          "text": "Great, thanks for your help. Have a nice day!",
+          "notes": [
+            {
+              "kind": "chunk",
+              "text": "Thanks for your help",
+              "explanation": "Thanks someone who helped you."
+            },
+            {
+              "kind": "chunk",
+              "text": "Have a nice day!",
+              "explanation": "A friendly goodbye."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

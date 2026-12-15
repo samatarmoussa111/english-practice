@@ -38,6 +38,7 @@ Complètement séparées des writings : table `descriptions`, fonctions `convex/
 # Données
 
 - Photos à décrire : `data/pictures/pictures.json` + `public/pictures/`.
+- Shadowing : une catégorie de situations par fichier `data/shadowing/<catégorie>.json` (leçons de 10 phrases simples du quotidien, chacune avec ses notes `object` / `phrasal` / `chunk` expliquées en anglais), déclarée dans `SHADOWING` de `convex/seed.ts`.
 
 - Vocabulaire : `data/vocab/<thème>.json` + photos dans `public/vocab/<thème>/`, déclarés dans `convex/seed.ts`.
 - Sujets de writing : `data/writing/subjects.json`.

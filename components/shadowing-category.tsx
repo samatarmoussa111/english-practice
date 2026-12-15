@@ -1,0 +1,73 @@
+"use client"
+
+import Link from "next/link"
+import { useQuery } from "convex/react"
+import { ArrowLeft, CheckCircle2, ChevronRight, Flag } from "lucide-react"
+
+import { api } from "@/convex/_generated/api"
+
+export function ShadowingCategory({ slug }: { slug: string }) {
+  const category = useQuery(api.shadowing.getCategory, { slug })
+
+  return (
+    <main className="mx-auto flex min-h-svh w-full max-w-2xl flex-col gap-8 px-4 py-12">
+      <Link
+        href="/shadowing"
+        className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" /> Shadowing
+      </Link>
+
+      {category === undefined ? (
+        <div className="h-64 animate-pulse rounded-xl bg-muted" />
+      ) : category === null ? (
+        <p className="text-muted-foreground">
+          This situation doesn&apos;t exist.
+        </p>
+      ) : (
+        <>
+          <header className="flex flex-col gap-2">
+            <h1 className="text-3xl font-semibold tracking-tight">
+              {category.title}
+            </h1>
+            <p className="text-muted-foreground">{category.description}</p>
+          </header>
+
+          <ol className="flex flex-col divide-y rounded-xl ring-1 ring-foreground/10">
+            {category.lessons.map((l, i) => (
+              <li key={l.slug}>
+                <Link
+                  href={`/shadowing/${category.slug}/${l.slug}`}
+                  className="flex items-center gap-4 px-4 py-4 transition-colors hover:bg-muted/50"
+                >
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium">
+                    {l.completed ? (
+                      <CheckCircle2 className="size-5 text-primary" />
+                    ) : (
+                      i + 1
+                    )}
+                  </span>
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <p className="font-medium">{l.title}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {l.description}
+                    </p>
+                    <p className="flex items-center gap-2 text-xs text-muted-foreground">
+                      {l.doneCount} / {l.sentenceCount} sentences
+                      {l.hardCount > 0 && (
+                        <span className="flex items-center gap-1">
+                          · <Flag className="size-3" /> {l.hardCount} to review
+                        </span>
+                      )}
+                    </p>
+                  </div>
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+    </main>
+  )
+}

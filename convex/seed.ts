@@ -2,6 +2,11 @@ import { internalMutation } from "./_generated/server"
 import kitchen from "../data/vocab/kitchen.json"
 import subjects from "../data/writing/subjects.json"
 import pictures from "../data/pictures/pictures.json"
+import atHome from "../data/shadowing/at-home.json"
+import atSchool from "../data/shadowing/at-school.json"
+
+// Catégories de shadowing. Ajouter une catégorie ici.
+const SHADOWING = [atHome, atSchool]
 
 // Source des données : les fichiers de data/vocab/. Ajouter un thème ici.
 const THEMES = [kitchen]
@@ -68,6 +73,52 @@ export const run = internalMutation({
       else await ctx.db.insert("pictures", picture)
     }
 
-    return `${THEMES.length} thème(s) importé(s), ${added} sujet(s) ajouté(s), ${pictures.length} photo(s)`
+    // Shadowing : catégories et leçons mises à jour ou ajoutées
+    let lessons = 0
+    for (const c of SHADOWING) {
+      const category = {
+        slug: c.slug,
+        title: c.title,
+        description: c.description,
+        order: c.order,
+      }
+      const old = await ctx.db
+        .query("shadowCategories")
+        .withIndex("by_slug", (q) => q.eq("slug", c.slug))
+        .unique()
+      const categoryId = old
+        ? old._id
+        : await ctx.db.insert("shadowCategories", category)
+      if (old) await ctx.db.replace(old._id, category)
+      for (const [order, l] of c.lessons.entries()) {
+        const lesson = {
+          categoryId,
+          slug: l.slug,
+          title: l.title,
+          description: l.description,
+          order,
+          sentences: l.sentences.map((s) => ({
+            speaker: s.speaker,
+            text: s.text,
+            notes: s.notes.map((n) => ({
+              kind: n.kind as "object" | "phrasal" | "chunk",
+              text: n.text,
+              explanation: n.explanation,
+            })),
+          })),
+        }
+        const oldLesson = await ctx.db
+          .query("shadowLessons")
+          .withIndex("by_category_and_slug", (q) =>
+            q.eq("categoryId", categoryId).eq("slug", l.slug)
+          )
+          .unique()
+        if (oldLesson) await ctx.db.replace(oldLesson._id, lesson)
+        else await ctx.db.insert("shadowLessons", lesson)
+        lessons++
+      }
+    }
+
+    return `${THEMES.length} thème(s) importé(s), ${added} sujet(s) ajouté(s), ${pictures.length} photo(s), ${SHADOWING.length} catégorie(s) de shadowing (${lessons} leçons)`
   },
 })

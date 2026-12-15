@@ -11,6 +11,7 @@
 import type * as descriptions from "../descriptions.js";
 import type * as notes from "../notes.js";
 import type * as seed from "../seed.js";
+import type * as shadowing from "../shadowing.js";
 import type * as validators from "../validators.js";
 import type * as vocab from "../vocab.js";
 import type * as writings from "../writings.js";
@@ -25,6 +26,7 @@ declare const fullApi: ApiFromModules<{
   descriptions: typeof descriptions;
   notes: typeof notes;
   seed: typeof seed;
+  shadowing: typeof shadowing;
   validators: typeof validators;
   vocab: typeof vocab;
   writings: typeof writings;
