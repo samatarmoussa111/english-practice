@@ -1,5 +1,5 @@
 import { v } from "convex/values"
-import { internalMutation, mutation, query } from "./_generated/server"
+import { mutation, query } from "./_generated/server"
 import type { QueryCtx } from "./_generated/server"
 import type { Doc, Id } from "./_generated/dataModel"
 
@@ -156,23 +156,5 @@ export const toggleHard = mutation({
         done: [],
         hard: next,
       })
-  },
-})
-
-// Supprime l'ancien format (leçons de phrases isolées). À lancer une fois :
-// npx convex run shadowing:dropOldLessons [--prod]
-export const dropOldLessons = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    let removed = 0
-    for (const p of await ctx.db.query("shadowProgress").take(500)) {
-      await ctx.db.delete(p._id)
-      removed++
-    }
-    for (const l of await ctx.db.query("shadowLessons").take(500)) {
-      await ctx.db.delete(l._id)
-      removed++
-    }
-    return `${removed} ancien(s) document(s) supprimé(s)`
   },
 })
