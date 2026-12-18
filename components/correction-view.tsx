@@ -126,16 +126,16 @@ export function CorrectionView({
 
       {writing.picture && (
         <Card className="gap-0 overflow-hidden py-0">
-          <div className="relative aspect-[3/2] bg-muted">
-            <Image
-              src={writing.picture.image}
-              alt={writing.picture.title}
-              fill
-              priority
-              sizes="(min-width: 896px) 864px, 100vw"
-              className="object-contain"
-            />
-          </div>
+          {/* Le cadre prend la forme de la photo (pas de bandes vides) */}
+          <Image
+            src={writing.picture.image}
+            alt={writing.picture.title}
+            width={1600}
+            height={1067}
+            priority
+            sizes="(min-width: 896px) 864px, 100vw"
+            className="h-auto w-full bg-muted"
+          />
         </Card>
       )}
 

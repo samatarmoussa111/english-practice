@@ -114,19 +114,21 @@ export default function PicturePage() {
         <>
           <div className="flex flex-col gap-3">
             <Card className="gap-0 overflow-hidden py-0">
-              <div className="relative aspect-[3/2] bg-muted">
-                {picture && (
-                  <Image
-                    key={picture.slug}
-                    src={picture.image}
-                    alt={picture.title}
-                    fill
-                    priority
-                    sizes="(min-width: 672px) 640px, 100vw"
-                    className="object-contain"
-                  />
-                )}
-              </div>
+              {/* Le cadre prend la forme de la photo (pas de bandes vides) */}
+              {picture ? (
+                <Image
+                  key={picture.slug}
+                  src={picture.image}
+                  alt={picture.title}
+                  width={1600}
+                  height={1067}
+                  priority
+                  sizes="(min-width: 672px) 640px, 100vw"
+                  className="h-auto w-full bg-muted"
+                />
+              ) : (
+                <div className="aspect-[3/2] animate-pulse bg-muted" />
+              )}
             </Card>
             <div className="flex items-center justify-between gap-2">
               <p className="font-medium">{picture?.title ?? " "}</p>
