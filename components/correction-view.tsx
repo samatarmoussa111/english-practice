@@ -467,7 +467,6 @@ function Changes({
   )
 }
 
-
 const PERSONAL_PILL =
   "bg-violet-100 text-violet-900 dark:bg-violet-950 dark:text-violet-200"
 
@@ -630,8 +629,7 @@ function Notes({
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
-                if (toDelete !== null)
-                  actions.removePersonalNote(toDelete)
+                if (toDelete !== null) actions.removePersonalNote(toDelete)
                 setToDelete(null)
               }}
             >

@@ -45,3 +45,53 @@ export const noteItem = v.union(
 )
 
 export const status = v.union(v.literal("pending"), v.literal("corrected"))
+
+// ---- Daily translation ----
+
+export const translationStatus = v.union(
+  v.literal("queued"), // ajoutée par l'utilisateur, entre dans New à minuit
+  v.literal("new"), // à traduire
+  v.literal("pending"), // traduite, en attente de correction
+  v.literal("corrected")
+)
+
+// Correction d'une phrase traduite, entièrement en anglais
+export const translationCorrection = v.object({
+  perfect: v.boolean(),
+  finalText: v.string(),
+  challenge: v.object({ title: v.string(), explanation: v.string() }),
+  changes: v.array(
+    v.object({
+      type: v.union(
+        v.literal("translation"),
+        v.literal("mistake"),
+        v.literal("natural")
+      ),
+      original: v.string(),
+      corrected: v.string(),
+      explanation: v.string(),
+    })
+  ),
+  // Autres façons naturelles de dire un passage, seulement si elles existent
+  alternatives: v.array(
+    v.object({
+      part: v.string(),
+      options: v.array(
+        v.object({ text: v.string(), note: v.optional(v.string()) })
+      ),
+    })
+  ),
+  // Ce qu'un bon prof ferait remarquer (seulement si c'est utile)
+  worthKnowing: v.array(
+    v.object({
+      title: v.string(),
+      explanation: v.string(),
+      examples: v.optional(v.array(v.string())),
+    })
+  ),
+  score: v.object({
+    meaning: v.number(),
+    grammar: v.number(),
+    natural: v.number(),
+  }),
+})

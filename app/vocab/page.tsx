@@ -6,7 +6,12 @@ import { useQuery } from "convex/react"
 import { ArrowLeft } from "lucide-react"
 
 import { api } from "@/convex/_generated/api"
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 
 export default function VocabPage() {
   const themes = useQuery(api.vocab.listThemes)

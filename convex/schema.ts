@@ -5,6 +5,8 @@ import {
   descriptionChange,
   noteItem,
   status,
+  translationCorrection,
+  translationStatus,
   writingChange,
 } from "./validators"
 
@@ -142,4 +144,17 @@ export default defineSchema({
     hard: v.array(v.number()),
     completedAt: v.optional(v.number()),
   }).index("by_scene", ["sceneId"]),
+
+  // Daily translation : une phrase française à traduire en anglais
+  translations: defineTable({
+    french: v.string(),
+    source: v.union(v.literal("me"), v.literal("claude")),
+    status: translationStatus,
+    translation: v.optional(v.string()),
+    submittedAt: v.optional(v.number()),
+    correctedAt: v.optional(v.number()),
+    correction: v.optional(translationCorrection),
+  })
+    .index("by_status", ["status"])
+    .index("by_status_and_corrected", ["status", "correctedAt"]),
 })

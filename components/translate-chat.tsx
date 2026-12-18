@@ -1,7 +1,14 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Check, Copy, Languages, SendHorizontal, Volume2, X } from "lucide-react"
+import {
+  Check,
+  Copy,
+  Languages,
+  SendHorizontal,
+  Volume2,
+  X,
+} from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
@@ -236,7 +243,11 @@ function Answer({ text }: { text: string }) {
           onClick={copy}
           className={cn(copied && "text-primary")}
         >
-          {copied ? <Check data-icon="inline-start" /> : <Copy data-icon="inline-start" />}
+          {copied ? (
+            <Check data-icon="inline-start" />
+          ) : (
+            <Copy data-icon="inline-start" />
+          )}
           {copied ? "Copied" : "Copy"}
         </Button>
         <Button variant="ghost" size="xs" onClick={() => speak(text)}>

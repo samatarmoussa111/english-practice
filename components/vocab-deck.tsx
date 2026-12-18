@@ -20,7 +20,11 @@ type Word = {
 }
 
 // 0 = image only, 1 = + word, 2 = + definition, 3 = + examples
-const REVEAL_LABELS = ["Reveal the word", "Reveal the definition", "Reveal examples"]
+const REVEAL_LABELS = [
+  "Reveal the word",
+  "Reveal the definition",
+  "Reveal examples",
+]
 
 export function VocabDeck({ themeSlug }: { themeSlug: string }) {
   const theme = useQuery(api.vocab.getTheme, { slug: themeSlug })

@@ -35,10 +35,27 @@ Complètement séparées des writings : table `descriptions`, fonctions `convex/
 5. `finalText` = **description complète** : le texte corrigé de l'utilisateur, puis **toutes** les phrases `detail` à la suite, mot pour mot (le site les surligne).
 6. `npx convex run descriptions:saveCorrection "$(cat /chemin/vers/correction.json)" --prod`, vérifier avec `descriptions:get`, puis donner le lien `https://english-practice-sage.vercel.app/picture/<id>`.
 
+# Daily translation (page `/translation`)
+
+L'utilisateur traduit en anglais des phrases françaises, une par une. Table `translations`, fonctions `convex/translations.ts`. La liste **New** contient toujours 5 phrases (`new` = à traduire, `pending` = traduite, en attente). Les phrases ajoutées par l'utilisateur sont `queued` jusqu'à la prochaine préparation. Quand il demande de « corriger ses traductions » (ou ses writings), traiter aussi cette liste.
+
+1. `npx convex run translations:listPending --prod` → `{ id, french, translation }`.
+2. Pour chaque phrase, écrire `{ "id", "correction" }` dans un fichier du scratchpad, puis `npx convex run translations:saveCorrection "$(cat …)" --prod`. La correction est **entièrement en anglais** (aucun mot de français, même pour citer la phrase de départ) :
+   - `perfect` : `true` s'il n'y a aucun changement. `finalText` : la version corrigée (ou la traduction telle quelle si elle est parfaite).
+   - `challenge` `{ title, explanation }` : la difficulté de la phrase et comment l'anglais la rend. On peut dire si l'utilisateur a évité le piège.
+   - `changes` : `translation` / `mistake` / `natural`, `{ type, original, corrected, explanation }`, une explication courte par changement. **Ne jamais compter l'écriture** : ponctuation, majuscules, traits d'union, mot en un ou deux morceaux (week-end / weekend), orthographe UK ou US.
+   - `alternatives` : passage par passage (`part` = le passage de la version corrigée), d'autres façons naturelles en anglais américain parlé, `{ text, note? }`. **Seulement si elles existent vraiment** ; sinon ne pas mettre le passage.
+   - `worthKnowing` `{ title, explanation, examples? }` : ce qu'un vrai prof ferait remarquer (nuance de sens, faux ami, mot plus juste, usage américain). Seulement si c'est intéressant, pas de remplissage, et jamais pour des choses évidentes à ce niveau.
+   - `score` `{ meaning, grammar, natural }` sur 100 (poids 40/30/30) : grammar ≈ −10 par faute (moins pour une faute légère), natural ≈ −10 à −20 par tournure pas naturelle, meaning baisse si un passage est mal compris, oublié ou laissé en français.
+   - Dans `explanation`, `**gras**` pour les mots clés et `*italique*` pour les exemples.
+3. Ensuite, compléter New : `npx convex run translations:prepareNew --prod` (fait entrer les phrases de l'utilisateur) → `{ toGenerate, used }`. Générer `toGenerate` phrases françaises puis `npx convex run translations:addGenerated '{"sentences":[...]}' --prod`.
+   - Niveau intermédiaire tirant vers avancé, phrases **courtes et naturelles** du quotidien, jamais déjà dans `used`.
+   - **Un seul point difficile par phrase**, et des difficultés variées : un verbe dont la traduction ne se devine pas, un adjectif, un objet du quotidien, une expression ou un chunk, un temps (conditionnel, causatif, present perfect…).
+4. Donner les liens `https://english-practice-sage.vercel.app/translation/<id>`.
+
 # Données
 
 - Photos à décrire : `data/pictures/pictures.json` + `public/pictures/`.
-- Shadowing : une catégorie de situations par fichier `data/shadowing/<catégorie>.json`, déclarée dans `SHADOWING` de `convex/seed.ts`. Personnages récurrents dans `data/shadowing/characters.json` (famille Miller à la maison, Max et le collège Jefferson à l'école ; `categories`, `gender`, `voice`, `pitch`) : toute nouvelle scène utilise ces personnages et garde leur caractère. Chaque scène : `scene` (la situation), `dialogue` (répliques `line` avec `speaker`, `text`, `alternatives` = 1 à 3 autres façons naturelles de le dire, et actions `action`), `takeaway` (`object` / `adjective` / `phrasal` / `expression` / `grammar`, avec `explanation` et `example` tiré du dialogue). Anglais américain parlé, niveau B2-C1 : pas de vocabulaire évident dans le takeaway, phrasal verbs et chunks seulement quand c'est naturel.
 
 - Vocabulaire : `data/vocab/<thème>.json` + photos dans `public/vocab/<thème>/`, déclarés dans `convex/seed.ts`.
 - Sujets de writing : `data/writing/subjects.json`.
