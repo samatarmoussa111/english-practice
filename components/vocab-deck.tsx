@@ -156,14 +156,19 @@ function Deck({ words }: { words: Word[] }) {
       <div className="flex flex-col gap-2 sm:flex-row">
         <Button
           size="lg"
-          className="flex-1"
+          className={DECK_BUTTON}
           onClick={() => setStep((s) => Math.min(s + 1, 3))}
           disabled={step >= 3}
         >
           <Eye data-icon="inline-start" />
           {step < 3 ? REVEAL_LABELS[step] : "Everything revealed"}
         </Button>
-        <Button size="lg" variant="outline" className="flex-1" onClick={next}>
+        <Button
+          size="lg"
+          variant="outline"
+          className={DECK_BUTTON}
+          onClick={next}
+        >
           <Shuffle data-icon="inline-start" />
           Random
         </Button>
@@ -175,6 +180,10 @@ function Deck({ words }: { words: Word[] }) {
     </div>
   )
 }
+
+// Sur mobile, les boutons sont l'un sous l'autre : pleine largeur et hauts
+// pour le doigt. `flex-1` seulement en ligne, sinon il écrase leur hauteur.
+const DECK_BUTTON = "h-12 text-base sm:h-10 sm:flex-1 sm:text-sm"
 
 function SpeakButton({
   label,
