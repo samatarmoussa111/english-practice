@@ -8,7 +8,6 @@
  * @module
  */
 
-import type * as cleanup from "../cleanup.js";
 import type * as descriptions from "../descriptions.js";
 import type * as notes from "../notes.js";
 import type * as seed from "../seed.js";
@@ -24,7 +23,6 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  cleanup: typeof cleanup;
   descriptions: typeof descriptions;
   notes: typeof notes;
   seed: typeof seed;
