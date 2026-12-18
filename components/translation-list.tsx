@@ -103,7 +103,7 @@ function NewList() {
         </ol>
       )}
 
-      <AddOwn queued={data.queued} />
+      <AddOwn queued={data.queued} freeTonight={data.freeTonight} />
     </div>
   )
 }
@@ -118,8 +118,10 @@ function MineBadge() {
 
 function AddOwn({
   queued,
+  freeTonight,
 }: {
   queued: { _id: Id<"translations">; french: string }[]
+  freeTonight: number
 }) {
   const addOwn = useMutation(api.translations.addOwn)
   const removeQueued = useMutation(api.translations.removeQueued)
@@ -150,8 +152,8 @@ function AddOwn({
       <div className="flex flex-col gap-1">
         <h2 className="text-lg font-semibold">Add your own sentence</h2>
         <p className="text-sm text-muted-foreground">
-          A French sentence you&apos;d like to be able to say. It goes first in
-          tomorrow&apos;s list.
+          A French sentence you&apos;d like to be able to say. Your sentences
+          wait in line and always come before mine.
         </p>
       </div>
       <form onSubmit={add} className="flex flex-col gap-2">
@@ -178,16 +180,28 @@ function AddOwn({
 
       {queued.length > 0 && (
         <div className="flex flex-col gap-2">
-          <p className="text-sm font-medium">Coming tomorrow</p>
-          <ul className="flex flex-col gap-1">
-            {queued.map((q) => (
+          <div className="flex flex-col gap-0.5">
+            <p className="text-sm font-medium">
+              Waiting list ({queued.length})
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Every night, your sentences fill the free spots in New, in this
+              order.
+            </p>
+          </div>
+          <ol className="flex flex-col gap-1">
+            {queued.map((q, i) => (
               <li
                 key={q._id}
-                className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2"
+                className="flex items-center gap-3 rounded-lg bg-muted/60 px-3 py-2"
               >
+                <span className="w-5 shrink-0 text-right text-sm text-muted-foreground tabular-nums">
+                  {i + 1}.
+                </span>
                 <span lang="fr" className="flex-1 text-sm">
                   {q.french}
                 </span>
+                {i < freeTonight && <Badge variant="secondary">Tomorrow</Badge>}
                 <Button
                   variant="ghost"
                   size="icon-sm"
@@ -198,7 +212,7 @@ function AddOwn({
                 </Button>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       )}
     </section>

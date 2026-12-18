@@ -31,7 +31,7 @@ export const listNew = query({
     const queued = await ctx.db
       .query("translations")
       .withIndex("by_status", (q) => q.eq("status", "queued"))
-      .take(50)
+      .take(500)
     const row = (t: (typeof fresh)[number]) => ({
       _id: t._id,
       french: t.french,
@@ -42,7 +42,11 @@ export const listNew = query({
       sentences: [...fresh, ...pending]
         .sort((a, b) => a._creationTime - b._creationTime)
         .map(row),
-      queued: queued.map(row),
+      // File d'attente, la plus ancienne d'abord
+      queued: queued.sort((a, b) => a._creationTime - b._creationTime).map(row),
+      // Places libres à minuit : les phrases envoyées seront corrigées,
+      // seules celles pas encore traduites restent dans New
+      freeTonight: Math.max(0, NEW_COUNT - fresh.length),
     }
   },
 })
@@ -185,7 +189,7 @@ export const prepareNew = internalMutation({
     const queued = await ctx.db
       .query("translations")
       .withIndex("by_status", (q) => q.eq("status", "queued"))
-      .take(50)
+      .take(500)
     let count = await inNew()
     let promoted = 0
     for (const q of queued.sort((a, b) => a._creationTime - b._creationTime)) {
