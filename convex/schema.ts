@@ -79,8 +79,6 @@ export default defineSchema({
     .index("by_status", ["status"])
     .index("by_subject", ["subject"]),
 
-  // Shadowing : catégories de situations → leçons → phrases à répéter.
-  // Source : data/shadowing/<catégorie>.json (importé par seed:run)
   // Daily translation : une phrase française à traduire en anglais
   translations: defineTable({
     french: v.string(),
