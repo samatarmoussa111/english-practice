@@ -53,6 +53,17 @@ L'utilisateur traduit en anglais des phrases françaises, une par une. Table `tr
    - **Un seul point difficile par phrase**, et des difficultés variées : un verbe dont la traduction ne se devine pas, un adjectif, un objet du quotidien, une expression ou un chunk, un temps (conditionnel, causatif, present perfect…).
 4. Donner les liens `https://english-practice-sage.vercel.app/translation/<id>`.
 
+# Grammar use (page `/grammar`)
+
+Contenu dans `lib/grammar.ts` : groupes (Present…), temps, usages, stories. Toutes les stories suivent **Ibrahim**, de Djibouti (parle français), qui vit aux États-Unis : livreur, entrepôt, parfois aide à domicile ; il galère en anglais et veut apprendre ; foot et FIFA. Chaque story répond à une vraie question ou une vraie situation, courte, simple, naturelle. Pas de pièges, pas d'audio, rien de surligné.
+
+- **My takeaways** : l'utilisateur relève lui-même ses expressions sous chaque story (table `takeaways`, `story` = `"simple-present/<slug>"`).
+- **Final conversation** (une toutes les 4 stories, `final-1`, `final-2`…) : verrouillée tant que Claude ne l'a pas écrite. Quand l'utilisateur demande de l'écrire :
+  1. Lire les 4 stories dans `lib/grammar.ts` et ses takeaways : `npx convex run grammar:listTakeawaysFor '{"stories":["simple-present/<slug>",...]}' --prod`.
+  2. Écrire une conversation naturelle : une `situation` (une phrase), puis des `lines` alternant `{ "speaker": "them", "text" }` et `{ "speaker": "you", "hint"? }`. L'utilisateur répond **en étant Ibrahim**. Les répliques de l'autre personne amènent les sujets des 4 stories et laissent de la place pour réutiliser ses takeaways. `hint` court et optionnel (ex. `"Story 2"`).
+  3. `npx convex run grammar:createConversation "$(cat …)" --prod` avec `{ key: "simple-present/final-1", situation, lines }`.
+- **Correction** (avec les writings) : `npx convex run grammar:listPendingConversations --prod`, puis `grammar:saveConversationCorrection` avec `{ key, correction: { answers: [{ finalText, changes }], takeawaysUsed: [...] } }` : une entrée par réplique `you`, dans l'ordre ; mêmes 3 couches et mêmes règles que les writings (ponctuation et majuscules jamais listées, explication courte en anglais, `**gras**` possible) ; `changes: []` si la réponse est parfaite. `takeawaysUsed` = les takeaways de l'utilisateur qu'il a bien réutilisés. Lien : `https://english-practice-sage.vercel.app/grammar/present/simple-present/final-1`.
+
 # Données
 
 - Photos à décrire : `data/pictures/pictures.json` + `public/pictures/`.

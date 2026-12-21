@@ -95,3 +95,29 @@ export const translationCorrection = v.object({
     natural: v.number(),
   }),
 })
+
+// ---- Grammar use : final conversations ----
+
+// Une réplique : l'autre personne parle, ou c'est à l'utilisateur de répondre
+export const conversationLine = v.union(
+  v.object({ speaker: v.literal("them"), text: v.string() }),
+  v.object({ speaker: v.literal("you"), hint: v.optional(v.string()) })
+)
+
+export const conversationStatus = v.union(
+  v.literal("open"), // écrite par Claude, à remplir
+  v.literal("pending"), // réponses envoyées, en attente de correction
+  v.literal("corrected")
+)
+
+// Une correction par réponse (dans l'ordre des répliques "you"),
+// + les takeaways bien réutilisés
+export const conversationCorrection = v.object({
+  answers: v.array(
+    v.object({
+      finalText: v.string(),
+      changes: v.array(writingChange),
+    })
+  ),
+  takeawaysUsed: v.array(v.string()),
+})

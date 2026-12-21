@@ -9,6 +9,7 @@
  */
 
 import type * as descriptions from "../descriptions.js";
+import type * as grammar from "../grammar.js";
 import type * as notes from "../notes.js";
 import type * as seed from "../seed.js";
 import type * as translations from "../translations.js";
@@ -24,6 +25,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   descriptions: typeof descriptions;
+  grammar: typeof grammar;
   notes: typeof notes;
   seed: typeof seed;
   translations: typeof translations;

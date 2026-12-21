@@ -2,6 +2,7 @@ import Link from "next/link"
 import {
   BookOpen,
   ChevronRight,
+  GraduationCap,
   Image as ImageIcon,
   Languages,
   PenLine,
@@ -96,6 +97,24 @@ export default function HomePage() {
               <CardDescription>
                 Five French sentences a day to translate into natural English,
                 corrected every night.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        </Link>
+        <Link
+          href="/grammar"
+          className="rounded-xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          <Card className="h-full transition-colors hover:bg-muted/50">
+            <CardHeader>
+              <GraduationCap className="mb-2 size-6 text-primary" />
+              <CardTitle className="flex items-center justify-between text-lg">
+                Grammar use
+                <ChevronRight className="size-4 text-muted-foreground" />
+              </CardTitle>
+              <CardDescription>
+                When to use each tense, with short everyday stories to remember
+                it.
               </CardDescription>
             </CardHeader>
           </Card>

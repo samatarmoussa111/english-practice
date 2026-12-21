@@ -20,6 +20,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
+import { Prose } from "@/components/prose"
 import { formatDate } from "@/lib/format"
 import { scoreColor, totalScore } from "@/lib/score"
 import { speak } from "@/lib/speech"
@@ -372,26 +373,6 @@ function Section({
       </h2>
       {children}
     </section>
-  )
-}
-
-// Texte d'explication : *italique* pour les exemples, **gras** pour les mots clés
-function Prose({ text }: { text: string }) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)
-  return (
-    <p className="text-sm leading-relaxed">
-      {parts.map((p, i) =>
-        p.startsWith("**") ? (
-          <strong key={i}>{p.slice(2, -2)}</strong>
-        ) : p.startsWith("*") ? (
-          <em key={i} lang="en">
-            {p.slice(1, -1)}
-          </em>
-        ) : (
-          p
-        )
-      )}
-    </p>
   )
 }
 
