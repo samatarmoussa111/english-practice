@@ -2,6 +2,8 @@ import { defineSchema, defineTable } from "convex/server"
 import { v } from "convex/values"
 
 import {
+  catchCard,
+  catchStatus,
   conversationCorrection,
   conversationLine,
   conversationStatus,
@@ -116,4 +118,14 @@ export default defineSchema({
   })
     .index("by_key", ["key"])
     .index("by_status", ["status"]),
+
+  // My catches : phrase, mot ou structure entendu(e) par l'utilisateur,
+  // puis la fiche écrite par Claude
+  catches: defineTable({
+    text: v.string(),
+    note: v.optional(v.string()),
+    status: catchStatus,
+    card: v.optional(catchCard),
+    readyAt: v.optional(v.number()),
+  }).index("by_status", ["status"]),
 })

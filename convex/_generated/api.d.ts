@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as catches from "../catches.js";
 import type * as descriptions from "../descriptions.js";
 import type * as grammar from "../grammar.js";
 import type * as notes from "../notes.js";
@@ -24,6 +25,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  catches: typeof catches;
   descriptions: typeof descriptions;
   grammar: typeof grammar;
   notes: typeof notes;

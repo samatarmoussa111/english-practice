@@ -121,3 +121,28 @@ export const conversationCorrection = v.object({
   ),
   takeawaysUsed: v.array(v.string()),
 })
+
+// ---- My catches ----
+
+export const catchStatus = v.union(v.literal("pending"), v.literal("ready"))
+
+// Fiche d'une expression entendue, en anglais sauf `french`
+export const catchCard = v.object({
+  title: v.string(), // la forme à retenir : "might as well + verb"
+  meaning: v.string(),
+  build: v.optional(v.string()), // inutile pour un simple mot
+  situations: v.array(
+    v.object({
+      title: v.string(),
+      context: v.string(),
+      example: v.string(),
+    })
+  ),
+  goodToKnow: v.optional(v.string()), // seulement s'il y a quelque chose à dire
+  // Équivalent naturel, ou traduction si elle est presque mot à mot (direct)
+  french: v.object({
+    equivalent: v.string(),
+    direct: v.boolean(),
+    examples: v.array(v.object({ english: v.string(), french: v.string() })),
+  }),
+})

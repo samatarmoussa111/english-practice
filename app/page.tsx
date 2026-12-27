@@ -2,6 +2,7 @@ import Link from "next/link"
 import {
   BookOpen,
   ChevronRight,
+  Ear,
   GraduationCap,
   Image as ImageIcon,
   Languages,
@@ -115,6 +116,24 @@ export default function HomePage() {
               <CardDescription>
                 When to use each tense, with short everyday stories to remember
                 it.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        </Link>
+        <Link
+          href="/catches"
+          className="rounded-xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          <Card className="h-full transition-colors hover:bg-muted/50">
+            <CardHeader>
+              <Ear className="mb-2 size-6 text-primary" />
+              <CardTitle className="flex items-center justify-between text-lg">
+                My catches
+                <ChevronRight className="size-4 text-muted-foreground" />
+              </CardTitle>
+              <CardDescription>
+                Keep the phrases you hear, and find out when to use them
+                yourself.
               </CardDescription>
             </CardHeader>
           </Card>
