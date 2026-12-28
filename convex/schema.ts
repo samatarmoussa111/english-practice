@@ -3,10 +3,8 @@ import { v } from "convex/values"
 
 import {
   catchCard,
+  catchSource,
   catchStatus,
-  conversationCorrection,
-  conversationLine,
-  conversationStatus,
   descriptionChange,
   noteItem,
   status,
@@ -97,33 +95,13 @@ export default defineSchema({
     .index("by_status", ["status"])
     .index("by_status_and_corrected", ["status", "correctedAt"]),
 
-  // Grammar use : expressions relevées par l'utilisateur sous une story
-  // (story = "simple-present/what-do-you-do")
-  takeaways: defineTable({
-    story: v.string(),
-    text: v.string(),
-  }).index("by_story", ["story"]),
-
-  // Grammar use : final conversation écrite par Claude, à laquelle
-  // l'utilisateur répond en jouant Ibrahim (key = "simple-present/final-1")
-  conversations: defineTable({
-    key: v.string(),
-    situation: v.string(),
-    lines: v.array(conversationLine),
-    status: conversationStatus,
-    answers: v.optional(v.array(v.string())),
-    submittedAt: v.optional(v.number()),
-    correctedAt: v.optional(v.number()),
-    correction: v.optional(conversationCorrection),
-  })
-    .index("by_key", ["key"])
-    .index("by_status", ["status"]),
-
   // My catches : phrase, mot ou structure entendu(e) par l'utilisateur,
   // puis la fiche écrite par Claude
   catches: defineTable({
     text: v.string(),
     note: v.optional(v.string()),
+    // Présent si l'expression a été sélectionnée dans une story
+    source: v.optional(catchSource),
     status: catchStatus,
     card: v.optional(catchCard),
     readyAt: v.optional(v.number()),

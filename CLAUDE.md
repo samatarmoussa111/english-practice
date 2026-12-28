@@ -55,20 +55,20 @@ L'utilisateur traduit en anglais des phrases françaises, une par une. Table `tr
 
 # Grammar use (page `/grammar`)
 
-Contenu dans `lib/grammar.ts` : groupes (Present…), temps, usages, stories. Toutes les stories suivent **Ibrahim**, de Djibouti (parle français), qui vit aux États-Unis : livreur, entrepôt, parfois aide à domicile ; il galère en anglais et veut apprendre ; foot et FIFA. Chaque story répond à une vraie question ou une vraie situation, courte, simple, naturelle. Pas de pièges, pas d'audio, rien de surligné.
+Contenu dans `lib/grammar.ts` : temps (Present, Past, Future) → structures → sujets. Rien en base, rien à corriger.
 
-- **My takeaways** : l'utilisateur relève lui-même ses expressions sous chaque story (table `takeaways`, `story` = `"simple-present/<slug>"`).
-- **Final conversation** (une toutes les 4 stories, `final-1`, `final-2`…) : verrouillée tant que Claude ne l'a pas écrite. Quand l'utilisateur demande de l'écrire :
-  1. Lire les 4 stories dans `lib/grammar.ts` et ses takeaways : `npx convex run grammar:listTakeawaysFor '{"stories":["simple-present/<slug>",...]}' --prod`.
-  2. Écrire une conversation naturelle : une `situation` (une phrase), puis des `lines` alternant `{ "speaker": "them", "text" }` et `{ "speaker": "you", "hint"? }`. L'utilisateur répond **en étant Ibrahim**. Les répliques de l'autre personne amènent les sujets des 4 stories et laissent de la place pour réutiliser ses takeaways. `hint` court et optionnel (ex. `"Story 2"`).
-  3. `npx convex run grammar:createConversation "$(cat …)" --prod` avec `{ key: "simple-present/final-1", situation, lines }`.
-- **Correction** (avec les writings) : `npx convex run grammar:listPendingConversations --prod`, puis `grammar:saveConversationCorrection` avec `{ key, correction: { answers: [{ finalText, changes }], takeawaysUsed: [...] } }` : une entrée par réplique `you`, dans l'ordre ; mêmes 3 couches et mêmes règles que les writings (ponctuation et majuscules jamais listées, explication courte en anglais, `**gras**` possible) ; `changes: []` si la réponse est parfaite. `takeawaysUsed` = les takeaways de l'utilisateur qu'il a bien réutilisés. Lien : `https://english-practice-sage.vercel.app/grammar/present/simple-present/final-1`.
+- **Present** = 4 structures, 7 patterns, 4 formes (+, −, ?, −?) : BE (+ something, + doing + something), HAVE (+ something, + done + something, + been doing + something), DO (+ something), MODALS (can, could, may, might, should, must, have to, would + do + something). Un ordre (*Close the door*) = un pattern sans sujet. *I am going to* ira dans Future.
+- **Un sujet** = une histoire (environ 200 mots) + un dialogue (environ 15 répliques) où deux personnes ne sont pas d'accord sur cette histoire. L'utilisateur choisit les sujets. **Écrire le texte dans la conversation et attendre sa validation avant de l'ajouter au site.**
+- **Ingrédients**, à piocher et jamais à cocher : les patterns de la structure sous différentes formes, du vocabulaire réutilisable de niveau intermédiaire tirant vers avancé (adjectifs, verbes, objets), relatives, conditionnels, causatifs, *I wish / I hope*, verbes irréguliers, *kind of, feel like, so that, as long as*, verbes pronominaux, phrasal verbs, adverbes naturels.
+- **Règle la plus importante : l'anglais reste naturel** (américain parlé, simple, pas scolaire). Ne jamais tout caser dans un même texte ; la variété se fait d'un sujet à l'autre, donc relire les sujets existants pour varier. La structure domine sans être la seule.
+- Pas de pièges, pas d'audio, rien de surligné.
+- Sélectionner un passage l'envoie dans My catches (`components/catchable.tsx`).
 
 # My catches (page `/catches`)
 
 L'utilisateur note une phrase, un mot ou une structure entendu(e) en anglais (`text`) + une note optionnelle (`note`, pourquoi il la garde). Claude écrit la fiche. Table `catches`, fonctions `convex/catches.ts`. Quand il demande de « corriger ses writings » ou de remplir ses catches, traiter aussi cette liste.
 
-1. `npx convex run catches:listPending --prod` → `{ id, text, note? }`.
+1. `npx convex run catches:listPending --prod` → `{ id, text, note?, source? }`. `source` `{ title, href, context }` = passage sélectionné dans une story de Grammar use ; `context` est le paragraphe d'où il vient : s'en servir pour le sens exact.
 2. Pour chacun, écrire `{ "id", "card" }` dans un fichier du scratchpad, puis `npx convex run catches:saveCard "$(cat …)" --prod`. **Tout en anglais simple et naturel, sauf `french`** :
    - `title` : la forme à retenir et à réutiliser (*might as well + verb*), pas forcément la phrase entendue. Si l'utilisateur a mal entendu ou mal écrit, retrouver la vraie phrase, la mettre ici et le signaler dans `goodToKnow`.
    - `meaning` : le sens et le ton, en une à trois phrases courtes.

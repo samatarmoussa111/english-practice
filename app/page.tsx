@@ -114,8 +114,8 @@ export default function HomePage() {
                 <ChevronRight className="size-4 text-muted-foreground" />
               </CardTitle>
               <CardDescription>
-                When to use each tense, with short everyday stories to remember
-                it.
+                See every pattern at a glance, then read stories and dialogues
+                that use them.
               </CardDescription>
             </CardHeader>
           </Card>

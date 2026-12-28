@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useMutation, useQuery } from "convex/react"
 import type { FunctionReturnType } from "convex/server"
@@ -48,7 +49,19 @@ export function CatchDetail({ id }: { id: string }) {
             <div className="flex flex-col gap-1 border-l-2 pl-3 text-sm text-muted-foreground">
               {doc.card && (
                 <p>
-                  You heard: <span lang="en">{doc.text}</span>
+                  {doc.source ? "You picked" : "You heard"}:{" "}
+                  <span lang="en">{doc.text}</span>
+                </p>
+              )}
+              {doc.source && (
+                <p>
+                  From:{" "}
+                  <Link
+                    href={doc.source.href}
+                    className="underline underline-offset-4 hover:text-foreground"
+                  >
+                    {doc.source.title}
+                  </Link>
                 </p>
               )}
               {doc.note && (

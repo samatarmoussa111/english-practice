@@ -1,8 +1,6 @@
-import Link from "next/link"
-import { ChevronRight } from "lucide-react"
-
 import { BackLink } from "@/components/back-link"
-import { groups } from "@/lib/grammar"
+import { NavCard } from "@/components/nav-card"
+import { times } from "@/lib/grammar"
 
 export default function GrammarPage() {
   return (
@@ -12,26 +10,20 @@ export default function GrammarPage() {
         <div className="flex flex-col gap-2">
           <h1 className="text-3xl font-semibold tracking-tight">Grammar use</h1>
           <p className="text-muted-foreground">
-            When to use each tense, with short everyday stories to remember it.
+            See every pattern at a glance, then read stories and dialogues that
+            use them.
           </p>
         </div>
       </header>
 
       <ul className="flex flex-col gap-3">
-        {groups.map((g) => (
-          <li key={g.slug}>
-            <Link
-              href={`/grammar/${g.slug}`}
-              className="flex items-center gap-3 rounded-xl border p-4 transition-colors hover:bg-muted/50"
-            >
-              <div className="flex flex-1 flex-col gap-0.5">
-                <span className="text-lg font-medium">{g.title}</span>
-                <span className="text-sm text-muted-foreground">
-                  {g.summary}
-                </span>
-              </div>
-              <ChevronRight className="size-4 text-muted-foreground" />
-            </Link>
+        {times.map((t) => (
+          <li key={t.slug}>
+            <NavCard
+              href={t.structures.length ? `/grammar/${t.slug}` : undefined}
+              title={t.title}
+              summary={t.summary}
+            />
           </li>
         ))}
       </ul>

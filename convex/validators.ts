@@ -96,35 +96,16 @@ export const translationCorrection = v.object({
   }),
 })
 
-// ---- Grammar use : final conversations ----
-
-// Une réplique : l'autre personne parle, ou c'est à l'utilisateur de répondre
-export const conversationLine = v.union(
-  v.object({ speaker: v.literal("them"), text: v.string() }),
-  v.object({ speaker: v.literal("you"), hint: v.optional(v.string()) })
-)
-
-export const conversationStatus = v.union(
-  v.literal("open"), // écrite par Claude, à remplir
-  v.literal("pending"), // réponses envoyées, en attente de correction
-  v.literal("corrected")
-)
-
-// Une correction par réponse (dans l'ordre des répliques "you"),
-// + les takeaways bien réutilisés
-export const conversationCorrection = v.object({
-  answers: v.array(
-    v.object({
-      finalText: v.string(),
-      changes: v.array(writingChange),
-    })
-  ),
-  takeawaysUsed: v.array(v.string()),
-})
-
 // ---- My catches ----
 
 export const catchStatus = v.union(v.literal("pending"), v.literal("ready"))
+
+// D'où vient une expression sélectionnée sur le site
+export const catchSource = v.object({
+  title: v.string(), // titre du sujet
+  href: v.string(), // page du sujet
+  context: v.string(), // paragraphe ou réplique qui contient l'expression
+})
 
 // Fiche d'une expression entendue, en anglais sauf `french`
 export const catchCard = v.object({

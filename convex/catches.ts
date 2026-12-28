@@ -5,7 +5,7 @@ import {
   mutation,
   query,
 } from "./_generated/server"
-import { catchCard } from "./validators"
+import { catchCard, catchSource } from "./validators"
 
 // ---- Utilisé par le site ----
 
@@ -32,15 +32,30 @@ export const get = query({
 })
 
 export const add = mutation({
-  args: { text: v.string(), note: v.optional(v.string()) },
-  handler: async (ctx, { text, note }) => {
+  args: {
+    text: v.string(),
+    note: v.optional(v.string()),
+    source: v.optional(catchSource),
+  },
+  handler: async (ctx, { text, note, source }) => {
     text = text.trim()
     note = note?.trim() || undefined
     if (!text) throw new Error("Write what you want to keep first.")
     if (text.length > 500 || (note && note.length > 1000)) {
       throw new Error("That's too long.")
     }
-    return await ctx.db.insert("catches", { text, note, status: "pending" })
+    if (
+      source &&
+      (!source.href.startsWith("/grammar/") || source.context.length > 2000)
+    ) {
+      throw new Error("Invalid source.")
+    }
+    return await ctx.db.insert("catches", {
+      text,
+      note,
+      source,
+      status: "pending",
+    })
   },
 })
 
@@ -60,7 +75,12 @@ export const listPending = internalQuery({
       .query("catches")
       .withIndex("by_status", (q) => q.eq("status", "pending"))
       .take(100)
-    return rows.map((c) => ({ id: c._id, text: c.text, note: c.note }))
+    return rows.map((c) => ({
+      id: c._id,
+      text: c.text,
+      note: c.note,
+      source: c.source,
+    }))
   },
 })
 
