@@ -10,6 +10,7 @@ import { Clock, Trash2 } from "lucide-react"
 import { api } from "@/convex/_generated/api"
 import type { Id } from "@/convex/_generated/dataModel"
 import { BackLink } from "@/components/back-link"
+import { ListenButton } from "@/components/listen-button"
 import { Prose } from "@/components/prose"
 import {
   AlertDialog,
@@ -25,6 +26,13 @@ import { Button } from "@/components/ui/button"
 
 type Doc = NonNullable<FunctionReturnType<typeof api.catches.get>>
 type CatchCard = NonNullable<Doc["card"]>
+
+// Ce qu'on lit pour le titre : sans la partie à compléter
+// (« might as well + verb » → « might as well »)
+function spoken(doc: Doc) {
+  const title = doc.card?.title ?? doc.text
+  return title.replace(/\s*\+.*$/, "") || doc.text
+}
 
 export function CatchDetail({ id }: { id: string }) {
   const doc = useQuery(api.catches.get, { id })
@@ -46,6 +54,10 @@ export function CatchDetail({ id }: { id: string }) {
             >
               {doc.card?.title ?? doc.text}
             </h1>
+            <div className="flex gap-2">
+              <ListenButton text={spoken(doc)} />
+              <ListenButton text={spoken(doc)} slow />
+            </div>
             <div className="flex flex-col gap-1 border-l-2 pl-3 text-sm text-muted-foreground">
               {doc.card && (
                 <p>
@@ -105,9 +117,12 @@ function CardSections({ card }: { card: CatchCard }) {
             <li key={i} className="flex flex-col gap-1 p-4">
               <p className="font-medium">{s.title}</p>
               <Prose text={s.context} className="text-muted-foreground" />
-              <p lang="en" className="mt-1 text-lg">
-                “{s.example}”
-              </p>
+              <div className="mt-1 flex items-start gap-3">
+                <p lang="en" className="flex-1 text-lg">
+                  “{s.example}”
+                </p>
+                <ListenButton text={s.example} />
+              </div>
             </li>
           ))}
         </ul>

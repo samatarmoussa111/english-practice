@@ -34,6 +34,24 @@ const NOVELTY = new Set([
 const MALE =
   /\b(Eddy|Grandpa|Reed|Rocko|Alex|Aaron|Evan|Nathan|Tom|Guy|David|Mark|Andrew|Brian|Christopher|Eric|Roger|Steffan|Davis|Tony|Jason)\b|male/i
 
+// Le navigateur charge ses voix après le premier appel : on le fait dès
+// l'ouverture de la page pour que le premier clic ait déjà la bonne voix.
+if (typeof window !== "undefined" && "speechSynthesis" in window) {
+  window.speechSynthesis.getVoices()
+}
+
+// Voix par défaut : les plus naturelles d'abord. L'ordre du navigateur change
+// d'un appareil à l'autre et peut mettre une voix robotique en premier.
+const PREFERRED = [/Premium|Enhanced|Natural/i, /^Google US/, /^Samantha/]
+
+function bestVoice(voices: SpeechSynthesisVoice[]) {
+  for (const pattern of PREFERRED) {
+    const found = voices.find((v) => pattern.test(v.name))
+    if (found) return found
+  }
+  return voices[0]
+}
+
 function englishVoices() {
   return window.speechSynthesis
     .getVoices()
@@ -43,7 +61,7 @@ function englishVoices() {
 function pickVoice({ gender, index = 0 }: Voice) {
   const all = englishVoices()
   if (!all.length) return undefined
-  if (!gender) return all[0]
+  if (!gender) return bestVoice(all)
   const isMale = (v: SpeechSynthesisVoice) =>
     MALE.test(v.name) && !/female/i.test(v.name)
   const pool = all.filter((v) => (gender === "male" ? isMale(v) : !isMale(v)))
