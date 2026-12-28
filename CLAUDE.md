@@ -73,10 +73,13 @@ L'utilisateur note une phrase, un mot ou une structure entendu(e) en anglais (`t
    - `title` : la forme à retenir et à réutiliser (*might as well + verb*), pas forcément la phrase entendue. Si l'utilisateur a mal entendu ou mal écrit, retrouver la vraie phrase, la mettre ici et le signaler dans `goodToKnow`.
    - `meaning` : le sens et le ton, en une à trois phrases courtes.
    - `build` (optionnel) : comment construire la structure. À omettre pour un simple mot ou une phrase figée.
-   - `situations` `[{ title, context, example }]` : les cas du quotidien où il a le plus de chances de s'en resservir, bien différents les uns des autres. 3 ou 4 pour une structure, 2 suffisent pour un simple mot. `example` sans guillemets (le site les ajoute).
+   - `situations` `[{ title, context, example }]` : les cas du quotidien où il a le plus de chances de s'en resservir, bien différents les uns des autres. 3 ou 4 en général (voir « Sans note » pour un mot). `example` sans guillemets (le site les ajoute).
    - `goodToKnow` (optionnel) : ton, registre, piège, usage américain. Seulement s'il y a vraiment quelque chose à signaler, pas de remplissage.
    - `french` `{ equivalent, direct, examples: [{ english, french }] }` : **l'équivalent naturel**, ce qu'un francophone dirait vraiment dans la même situation, pas une traduction. Si la traduction est directe, presque mot à mot, la donner et mettre `direct: true`. `examples` : 1 ou 2 exemples repris des `situations`.
-   - **La note guide la fiche** : s'il ne sait pas quand le dire, insister sur les situations ; s'il ne comprend pas la construction, insister sur `build`.
+   - **La note guide la fiche** : s'il ne sait pas quand le dire, insister sur les situations ; s'il ne comprend pas la construction, insister sur `build`. Elle peut être en français ; la fiche reste en anglais.
+   - **Sans note**, l'utilisateur attend ceci :
+     - **Un mot** → une vraie entrée de dictionnaire, en simple : `meaning` donne la nature du mot (*adjective*, *verb*…) et son sens dans le passage, puis ses autres sens courants s'il en a. `situations` = ses utilisations les plus courantes, une par contexte (3 ou 4) : les contextes concrets, et **les contextes abstraits ou figurés s'il peut en décrire** (*a heavy bag*, puis *a heavy topic*). Mettre dans les exemples les mots qui l'accompagnent souvent. Ne pas inventer de sens abstrait s'il n'existe pas.
+     - **Une expression** → `meaning` donne sa signification et le ton, `situations` ses utilisations les plus courantes, avec des exemples naturels du quotidien.
    - `**gras**` et `*italique*` possibles dans `meaning`, `build`, `context` et `goodToKnow` seulement.
 3. Lien : `https://english-practice-sage.vercel.app/catches/<id>`.
 

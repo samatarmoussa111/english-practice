@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react"
 import { useMutation } from "convex/react"
-import { Check, Plus } from "lucide-react"
+import { Check, Plus, X } from "lucide-react"
 
 import { api } from "@/convex/_generated/api"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 
 const MAX = 500
 
@@ -46,6 +47,8 @@ export function Catchable({
 }) {
   const add = useMutation(api.catches.add)
   const root = useRef<HTMLDivElement>(null)
+  const bar = useRef<HTMLFormElement>(null)
+  const [note, setNote] = useState("")
   const [picked, setPicked] = useState<Picked | null>(null)
   const [state, setState] = useState<"idle" | "saving" | "saved" | "error">(
     "idle"
@@ -60,8 +63,13 @@ export function Catchable({
         setPicked(next)
         setState((s) => (s === "saving" ? s : "idle"))
       } else {
-        // Toucher le bouton peut effacer la sélection avant le clic
-        timer = setTimeout(() => setPicked(null), 400)
+        // Toucher la barre peut effacer la sélection avant le clic, et écrire
+        // dans le champ Why l'efface toujours : dans ce cas, on garde le passage
+        timer = setTimeout(() => {
+          if (bar.current?.contains(document.activeElement)) return
+          setPicked(null)
+          setNote("")
+        }, 400)
       }
     }
     document.addEventListener("selectionchange", onChange)
@@ -77,23 +85,31 @@ export function Catchable({
     return () => clearTimeout(timer)
   }, [state])
 
-  async function save() {
-    if (!picked) return
+  const tooLong = Boolean(picked && picked.text.length > MAX)
+
+  function close() {
+    window.getSelection()?.removeAllRanges()
+    setPicked(null)
+    setNote("")
+  }
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault()
+    if (!picked || tooLong || state === "saving") return
     setState("saving")
     try {
       await add({
         text: picked.text,
+        note,
         source: { title, href, context: picked.context },
       })
-      window.getSelection()?.removeAllRanges()
-      setPicked(null)
+      close()
       setState("saved")
     } catch {
       setState("error")
     }
   }
 
-  const tooLong = Boolean(picked && picked.text.length > MAX)
   const message =
     state === "saved"
       ? "Added to My catches"
@@ -117,19 +133,48 @@ export function Catchable({
             {message}
           </p>
         ) : picked ? (
-          <div className="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-xl border bg-popover p-2 pl-4 text-popover-foreground shadow-lg">
-            <p lang="en" className="min-w-0 flex-1 truncate text-sm">
-              {tooLong ? "That's too long to keep." : picked.text}
-            </p>
+          <form
+            ref={bar}
+            onSubmit={save}
+            onKeyDown={(e) => e.key === "Escape" && close()}
+            className="pointer-events-auto flex w-full max-w-md flex-col gap-2 rounded-xl border bg-popover p-3 text-popover-foreground shadow-lg"
+          >
+            <div className="flex items-start gap-2">
+              <p
+                lang="en"
+                className="line-clamp-2 min-w-0 flex-1 text-sm font-medium"
+              >
+                {tooLong ? "That's too long to keep." : picked.text}
+              </p>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label="Cancel"
+                className="-mt-1 -mr-1 shrink-0"
+                onClick={close}
+              >
+                <X />
+              </Button>
+            </div>
+            <Input
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              placeholder="Why? (optional, French is fine)"
+              aria-label="Why (optional)"
+              maxLength={1000}
+              autoComplete="off"
+              className="h-10 select-text"
+            />
             <Button
-              className="h-10 shrink-0"
+              type="submit"
+              className="h-10 w-full"
               disabled={tooLong || state === "saving"}
               onPointerDown={(e) => e.preventDefault()}
-              onClick={save}
             >
               <Plus data-icon="inline-start" /> Add to My catches
             </Button>
-          </div>
+          </form>
         ) : null}
       </div>
     </>
