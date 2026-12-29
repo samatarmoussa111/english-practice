@@ -58,9 +58,11 @@ L'utilisateur traduit en anglais des phrases françaises, une par une. Table `tr
 Contenu dans `lib/grammar.ts` : temps (Present, Past, Future) → structures → sujets. Rien en base, rien à corriger.
 
 - **Present** = 4 structures, 7 patterns, 4 formes (+, −, ?, −?) : BE (+ something, + doing + something), HAVE (+ something, + done + something, + been doing + something), DO (+ something), MODALS (can, could, may, might, should, must, have to, would + do + something). Un ordre (*Close the door*) = un pattern sans sujet. *I am going to* ira dans Future.
-- **Un sujet** = une histoire (environ 200 mots) + un dialogue (environ 15 répliques) où deux personnes ne sont pas d'accord sur cette histoire. L'utilisateur choisit les sujets. **Écrire le texte dans la conversation et attendre sa validation avant de l'ajouter au site.**
+- **Un sujet** = une histoire (environ 200 mots) + un dialogue (environ 15 répliques) entre les personnes de l'histoire, qui se parlent dans la scène. **Pas de débat, pas de collègues qui commentent l'histoire** : l'utilisateur trouve que ça fait trop IA. L'utilisateur choisit les sujets. **Écrire le texte dans la conversation et attendre sa validation avant de l'ajouter au site.**
 - **Ingrédients**, à piocher et jamais à cocher : les patterns de la structure sous différentes formes, du vocabulaire réutilisable de niveau intermédiaire tirant vers avancé (adjectifs, verbes, objets), relatives, conditionnels, causatifs, *I wish / I hope*, verbes irréguliers, *kind of, feel like, so that, as long as*, verbes pronominaux, phrasal verbs, adverbes naturels.
 - **Règle la plus importante : l'anglais reste naturel** (américain parlé, simple, pas scolaire). Ne jamais tout caser dans un même texte ; la variété se fait d'un sujet à l'autre, donc relire les sujets existants pour varier. La structure domine sans être la seule.
+- **Vocabulaire concret du quotidien** : mettre dans chaque sujet des mots que les natifs utilisent chez eux tous les jours pour décrire des gestes, des objets et leur état (*wrench, bucket, tighten, mop up, soaked, cramped*), seulement s'ils viennent naturellement, et différents d'un sujet à l'autre.
+- **Éviter les recettes d'IA** : varier la forme d'un sujet à l'autre, et ne jamais reprendre un prénom déjà utilisé dans `lib/grammar.ts` (éviter aussi les prénoms réflexes comme Marcus ou Nina). Parfois, pas de prénom du tout (*my neighbor*).
 - Pas de pièges, pas d'audio, rien de surligné.
 - Sélectionner un passage l'envoie dans My catches (`components/catchable.tsx`).
 

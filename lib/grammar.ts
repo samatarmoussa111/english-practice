@@ -1,5 +1,5 @@
 // Contenu de la page Grammar use : temps → structures → sujets.
-// Un sujet = une histoire + un dialogue où deux personnes en débattent.
+// Un sujet = une histoire + un dialogue entre des personnes de l'histoire.
 // Les sujets sont choisis et validés avec l'utilisateur avant d'être ajoutés.
 
 export type Line = { speaker: string; text: string }
@@ -8,7 +8,7 @@ export type Topic = {
   slug: string
   title: string
   story: string[]
-  dialogue: { context: string; lines: Line[] }
+  dialogue: { context?: string; lines: Line[] }
 }
 
 export type Pattern = {
@@ -84,6 +84,37 @@ const beTopics: Topic[] = [
         { speaker: "Dana", text: "Exactly. I'm not saying he's a bad guy. I just hope he figures it out before she's gone." },
         { speaker: "Chris", text: "Fair enough. So, are we getting him a gift?" },
         { speaker: "Dana", text: "Yeah. A laundry basket." },
+      ],
+    },
+  },
+  {
+    slug: "the-sink-is-leaking",
+    title: "The sink is leaking",
+    story: [
+      "It's Sunday night and the kitchen sink is leaking. It's just a slow drip, but the cabinet underneath is soaked and it's starting to smell.",
+      "Ray is lying on his back with his head under the sink. It's cramped in there, and he can barely see what he's doing. The pipe is old and kind of rusty, and the nut he's trying to tighten won't budge. Every time he pulls on the wrench, more water runs down his arm.",
+      "Denise is sitting on the floor next to him with a flashlight. Everything they keep under the sink is all over the kitchen: sponges, trash bags, three half-empty bottles of dish soap. There's a bucket under the pipe, and she has to dump it out in the bathtub every ten minutes.",
+      "The dinner dishes are still piled up on the counter. There's a plumber down the street, but he charges double on weekends.",
+    ],
+    dialogue: {
+      lines: [
+        { speaker: "Ray", text: "Can you move the light a little? No, the other way." },
+        { speaker: "Denise", text: "Like this?" },
+        { speaker: "Ray", text: "Yeah, right there. Don't move." },
+        { speaker: "Denise", text: "My arm's getting tired." },
+        { speaker: "Ray", text: "Two more minutes. Hand me that rag, would you?" },
+        { speaker: "Denise", text: "Which one? They're all wet." },
+        { speaker: "Ray", text: "Whichever one's the least wet." },
+        { speaker: "Denise", text: "Here. Is it supposed to be making that noise?" },
+        { speaker: "Ray", text: "What noise?" },
+        { speaker: "Denise", text: "That squeaking." },
+        { speaker: "Ray", text: "That's just the wrench. It keeps slipping." },
+        { speaker: "Denise", text: "Okay, well, the bucket's almost full again." },
+        { speaker: "Ray", text: "Already? I just turned the water off." },
+        { speaker: "Denise", text: "Are you sure? Because it's still dripping." },
+        { speaker: "Ray", text: "I turned the handle on the left." },
+        { speaker: "Denise", text: "Ray, that's the hot water. The cold's still on." },
+        { speaker: "Ray", text: "...Can you mop that up before I get out?" },
       ],
     },
   },

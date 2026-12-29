@@ -42,9 +42,11 @@ export default async function TopicPage({
 
         <section lang="en" className="flex flex-col gap-4">
           <h2 className="text-lg font-semibold">The dialogue</h2>
-          <p className="text-muted-foreground italic">
-            {topic.dialogue.context}
-          </p>
+          {topic.dialogue.context && (
+            <p className="text-muted-foreground italic">
+              {topic.dialogue.context}
+            </p>
+          )}
           <ul className="flex flex-col gap-4">
             {topic.dialogue.lines.map((l, i) => (
               <li key={i} className="flex flex-col gap-0.5">
