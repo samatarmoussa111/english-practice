@@ -1,5 +1,6 @@
 import Link from "next/link"
 import {
+  BookMarked,
   BookOpen,
   ChevronRight,
   Ear,
@@ -134,6 +135,24 @@ export default function HomePage() {
               <CardDescription>
                 Keep the phrases you hear, and find out when to use them
                 yourself.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        </Link>
+        <Link
+          href="/books"
+          className="rounded-xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          <Card className="h-full transition-colors hover:bg-muted/50">
+            <CardHeader>
+              <BookMarked className="mb-2 size-6 text-primary" />
+              <CardTitle className="flex items-center justify-between text-lg">
+                Learn English with books
+                <ChevronRight className="size-4 text-muted-foreground" />
+              </CardTitle>
+              <CardDescription>
+                Read a book page by page, and tap the underlined parts to
+                understand them.
               </CardDescription>
             </CardHeader>
           </Card>

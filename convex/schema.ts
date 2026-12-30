@@ -2,6 +2,8 @@ import { defineSchema, defineTable } from "convex/server"
 import { v } from "convex/values"
 
 import {
+  bookBlock,
+  bookNote,
   catchCard,
   catchSource,
   catchStatus,
@@ -106,4 +108,18 @@ export default defineSchema({
     card: v.optional(catchCard),
     readyAt: v.optional(v.number()),
   }).index("by_status", ["status"]),
+
+  // Learn English with books : protégé par un code (voir convex/books.ts)
+  books: defineTable({
+    slug: v.string(),
+    title: v.string(),
+    author: v.string(),
+  }).index("by_slug", ["slug"]),
+
+  bookPages: defineTable({
+    bookId: v.id("books"),
+    number: v.number(),
+    blocks: v.array(bookBlock),
+    notes: v.array(bookNote),
+  }).index("by_book_and_number", ["bookId", "number"]),
 })

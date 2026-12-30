@@ -85,6 +85,25 @@ L'utilisateur note une phrase, un mot ou une structure entendu(e) en anglais (`t
    - `**gras**` et `*italique*` possibles dans `meaning`, `build`, `context` et `goodToKnow` seulement.
 3. Lien : `https://english-practice-sage.vercel.app/catches/<id>`.
 
+# Learn English with books (page `/books`)
+
+L'utilisateur donne le texte d'une page de son livre ; Claude relève ce qui est utile et écrit les explications. Tables `books` et `bookPages`, fonctions `convex/books.ts`.
+
+- **Le livre est protégé par le droit d'auteur et le dépôt GitHub est public** : le texte d'une page ne va **jamais** dans le projet, seulement dans un fichier du scratchpad puis en base. Ne jamais fournir soi-même le texte du livre. La partie s'ouvre avec le code `BOOKS_CODE` (variable Convex, 8 caractères minimum), choisi et saisi par l'utilisateur : ne pas le demander ni le lire.
+
+1. `npx convex run books:overview '{"slug":"atomic-habits"}' --prod` → pages en ligne et expressions déjà expliquées. Nouveau livre : `books:saveBook` `{ slug, title, author }`.
+2. Écrire `{ slug, number, blocks, notes }` dans un fichier du scratchpad, puis `npx convex run books:savePage "$(cat …)" --prod` (remplace la page si le numéro existe).
+   - `blocks` `[{ text, heading? }]` : le texte fidèle de la page, un bloc par paragraphe.
+   - `notes` : une par passage souligné. `block` = position du paragraphe, `passage` = texte exact, présent une seule fois dans ce bloc, sans chevauchement.
+3. **Quoi relever** : comme un bon prof, vocabulaire, expressions et grammaire utiles **à partir du niveau B2**. Ne pas s'arrêter sur tout. Un mot technique rare : une note courte qui dit qu'il suffit de le reconnaître. Ne pas réexpliquer une expression déjà vue, mais y renvoyer si ça aide.
+4. **Une note**, en anglais simple et naturel :
+   - `title` : la forme à retenir, avec sa préposition (*be no stranger [[to]] something*). `kind` : *phrasal verb*, *adjective*, *grammar*…
+   - `meaning` : le sens. `here` (optionnel) : ce que ça veut dire dans ce passage.
+   - `build` `{ pattern, examples }` (optionnel) : comment construire. **Insister sur la préposition obligatoire** en l'écrivant `[[to]]` (affichée en couleur) dans `title`, `pattern` et ses exemples, et montrer ce qui la suit (nom, personne, verbe en *-ing*). Si elle change le sens, comparer (*check something* / *check on someone*). Si elle est facultative, le dire. S'il n'y en a pas, ne rien ajouter.
+   - `watchOut` (optionnel) : piège, dont celui du français (*depend on*, pas *depend of*). `examples` : 1 à 3 phrases du quotidien. `goodToKnow` (optionnel) : contraire, registre, rappel d'une page précédente. Pas de remplissage.
+   - `**gras**` et `*italique*` possibles, sans les imbriquer.
+5. Lien : `https://english-practice-sage.vercel.app/books/<slug>/<page>`.
+
 # Données
 
 - Photos à décrire : `data/pictures/pictures.json` + `public/pictures/`.

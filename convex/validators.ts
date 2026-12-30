@@ -127,3 +127,28 @@ export const catchCard = v.object({
     examples: v.array(v.object({ english: v.string(), french: v.string() })),
   }),
 })
+
+// ---- Learn English with books ----
+
+// Paragraphe ou titre d'une page de livre
+export const bookBlock = v.object({
+  text: v.string(),
+  heading: v.optional(v.boolean()),
+})
+
+// Passage souligné et son explication, en anglais. Dans `title`, `build` et
+// les exemples, [[to]] met en avant une préposition obligatoire.
+export const bookNote = v.object({
+  block: v.number(), // position du paragraphe dans la page
+  passage: v.string(), // texte exact, présent une seule fois dans ce paragraphe
+  title: v.string(),
+  kind: v.string(), // phrasal verb, adjective, grammar…
+  meaning: v.string(),
+  here: v.optional(v.string()), // le sens précis dans ce passage
+  build: v.optional(
+    v.object({ pattern: v.string(), examples: v.array(v.string()) })
+  ),
+  watchOut: v.optional(v.string()),
+  examples: v.array(v.string()),
+  goodToKnow: v.optional(v.string()),
+})
