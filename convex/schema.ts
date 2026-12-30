@@ -4,6 +4,7 @@ import { v } from "convex/values"
 import {
   bookBlock,
   bookNote,
+  bookRequest,
   catchCard,
   catchSource,
   catchStatus,
@@ -121,5 +122,9 @@ export default defineSchema({
     number: v.number(),
     blocks: v.array(bookBlock),
     notes: v.array(bookNote),
+    // Choisis par l'utilisateur, à expliquer par Claude
+    requests: v.optional(v.array(bookRequest)),
+    // Retirés par l'utilisateur : ne plus les proposer
+    removed: v.optional(v.array(bookNote)),
   }).index("by_book_and_number", ["bookId", "number"]),
 })

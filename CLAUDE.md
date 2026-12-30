@@ -91,18 +91,24 @@ L'utilisateur donne le texte d'une page de son livre ; Claude relève ce qui est
 
 - **Le livre est protégé par le droit d'auteur et le dépôt GitHub est public** : le texte d'une page ne va **jamais** dans le projet, seulement dans un fichier du scratchpad puis en base. Ne jamais fournir soi-même le texte du livre. La partie s'ouvre avec le code `BOOKS_CODE` (variable Convex, 8 caractères minimum), choisi et saisi par l'utilisateur : ne pas le demander ni le lire.
 
-1. `npx convex run books:overview '{"slug":"atomic-habits"}' --prod` → pages en ligne et expressions déjà expliquées. Nouveau livre : `books:saveBook` `{ slug, title, author }`.
+1. `npx convex run books:overview '{"slug":"atomic-habits"}' --prod` → pages en ligne, expressions déjà expliquées et passages retirés par l'utilisateur (`removed`). Nouveau livre : `books:saveBook` `{ slug, title, author }`.
 2. Écrire `{ slug, number, blocks, notes }` dans un fichier du scratchpad, puis `npx convex run books:savePage "$(cat …)" --prod` (remplace la page si le numéro existe).
    - `blocks` `[{ text, heading? }]` : le texte fidèle de la page, un bloc par paragraphe.
-   - `notes` : une par passage souligné. `block` = position du paragraphe, `passage` = texte exact, présent une seule fois dans ce bloc, sans chevauchement.
-3. **Quoi relever** : comme un bon prof, vocabulaire, expressions et grammaire utiles **à partir du niveau B2**. Ne pas s'arrêter sur tout. Un mot technique rare : une note courte qui dit qu'il suffit de le reconnaître. Ne pas réexpliquer une expression déjà vue, mais y renvoyer si ça aide.
+   - `notes` : une par passage souligné. `block` = position du paragraphe, `passage` = texte exact, sans chevauchement. S'il apparaît plusieurs fois dans le bloc, donner aussi `start` (position du premier caractère). `marker: true` = **phrase entière** : une ampoule à la fin au lieu d'un soulignement ; elle peut contenir des mots soulignés.
+   - Réécrire une page garde les demandes en attente, et refuse un passage que l'utilisateur a retiré : ne pas le remettre.
+3. **Quoi relever** : **à la fin de la page, l'utilisateur doit avoir tout compris**. Il a déjà reproché d'en laisser trop de côté. Relire phrase par phrase, et relever :
+   - **chaque mot ou expression difficile** pour un niveau intermédiaire, même médical, technique ou rare (note courte, en disant qu'il suffit de le reconnaître), et les mots simples employés dans un sens moins connu ;
+   - **chaque phrase compliquée** (longue, tournure écrite, temps difficile, sous-entendu), avec `marker: true` et `kind` = *sentence* : `meaning` la redit en anglais très simple (*In simple words: …*), `here` éclaire le contexte, `build` la structure ;
+   - la grammaire, les prépositions et la culture américaine utiles.
+   - Laisser seulement ce qui est évident. Pour une expression déjà vue, une note courte qui y renvoie.
 4. **Une note**, en anglais simple et naturel :
    - `title` : la forme à retenir, avec sa préposition (*be no stranger [[to]] something*). `kind` : *phrasal verb*, *adjective*, *grammar*…
    - `meaning` : le sens. `here` (optionnel) : ce que ça veut dire dans ce passage.
    - `build` `{ pattern, examples }` (optionnel) : comment construire. **Insister sur la préposition obligatoire** en l'écrivant `[[to]]` (affichée en couleur) dans `title`, `pattern` et ses exemples, et montrer ce qui la suit (nom, personne, verbe en *-ing*). Si elle change le sens, comparer (*check something* / *check on someone*). Si elle est facultative, le dire. S'il n'y en a pas, ne rien ajouter.
    - `watchOut` (optionnel) : piège, dont celui du français (*depend on*, pas *depend of*). `examples` : 1 à 3 phrases du quotidien. `goodToKnow` (optionnel) : contraire, registre, rappel d'une page précédente. Pas de remplissage.
    - `**gras**` et `*italique*` possibles, sans les imbriquer.
-5. Lien : `https://english-practice-sage.vercel.app/books/<slug>/<page>`.
+5. **Passages choisis par l'utilisateur** (sélectionnés sur le site) : `npx convex run books:listPending --prod` → `{ slug, number, block, start, passage, context }`. Pour chacun, écrire `{ slug, number, note }`, avec `block`, `start` et `passage` recopiés tels quels, puis `npx convex run books:saveNote "$(cat …)" --prod`. Un mot ou une expression → une note comme au point 4 ; une phrase → comme une phrase compliquée du point 3. À traiter aussi quand il demande de « corriger ses writings ».
+6. Lien : `https://english-practice-sage.vercel.app/books/<slug>/<page>`.
 
 # Données
 

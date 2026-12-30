@@ -136,11 +136,23 @@ export const bookBlock = v.object({
   heading: v.optional(v.boolean()),
 })
 
-// Passage souligné et son explication, en anglais. Dans `title`, `build` et
+// Passage d'une page, repéré par sa position dans le paragraphe
+const bookPassage = {
+  block: v.number(), // position du paragraphe dans la page
+  start: v.optional(v.number()), // calculé si le passage n'y est qu'une fois
+  passage: v.string(), // texte exact
+  // Phrase entière, ou passage qui en croise un autre : une petite ampoule à la
+  // fin au lieu d'un soulignement, pour que les mots dedans restent cliquables
+  marker: v.optional(v.boolean()),
+}
+
+// Passage choisi par l'utilisateur, en attente de son explication
+export const bookRequest = v.object(bookPassage)
+
+// Passage expliqué, en anglais. Dans `title`, `build` et
 // les exemples, [[to]] met en avant une préposition obligatoire.
 export const bookNote = v.object({
-  block: v.number(), // position du paragraphe dans la page
-  passage: v.string(), // texte exact, présent une seule fois dans ce paragraphe
+  ...bookPassage,
   title: v.string(),
   kind: v.string(), // phrasal verb, adjective, grammar…
   meaning: v.string(),
